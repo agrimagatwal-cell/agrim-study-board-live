@@ -6,6 +6,9 @@
 
 <title>Agrim Agarwal Study Board</title>
 
+<!-- Browser Tab Logo / Favicon -->
+<link rel="icon" type="image/png" href="logo.png">
+
 <style>
 
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700;800&display=swap');
@@ -29,31 +32,19 @@ body {
 
     background-size: 200% 200%;
     animation: bgMove 14s ease-in-out infinite alternate;
-
     padding: 25px;
 }
 
 @keyframes bgMove {
-
-    0% {
-        background-position: 0% 0%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 100%;
-    }
-
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 100%; }
 }
 
 .container {
     width: min(1200px, 96vw);
     margin: auto;
 }
-
 
 /* =========================
    HEADER
@@ -64,17 +55,13 @@ body {
     margin-bottom: 25px;
 }
 
-
-/* LOGO */
+/* WEBSITE LOGO */
 
 .logo {
     width: 110px;
     height: 110px;
-
     object-fit: contain;
-
     display: block;
-
     margin: 0 auto 10px;
 
     filter:
@@ -88,32 +75,25 @@ body {
     transform: scale(1.08);
 }
 
-
 /* GOLDEN NAME */
 
 .title {
-
     font-family: 'Great Vibes', cursive;
-
     font-size: clamp(45px, 7vw, 78px);
-
     margin: 0;
 
-    background:
-        linear-gradient(
-            90deg,
-            #fff0a8,
-            #ffd700,
-            #fff7b0,
-            #d99b00,
-            #fff0a8
-        );
+    background: linear-gradient(
+        90deg,
+        #fff0a8,
+        #ffd700,
+        #fff7b0,
+        #d99b00,
+        #fff0a8
+    );
 
     background-size: 300% auto;
-
     -webkit-background-clip: text;
     background-clip: text;
-
     color: transparent;
 
     animation: goldMove 5s linear infinite;
@@ -124,50 +104,33 @@ body {
 }
 
 @keyframes goldMove {
-
     to {
         background-position: 300% center;
     }
-
 }
-
 
 .subtitle {
-
     margin-top: -5px;
-
     font-size: 14px;
-
     letter-spacing: 4px;
-
     opacity: .7;
 }
-
 
 /* =========================
    MAIN GRID
 ========================= */
 
 .grid {
-
     display: grid;
-
     grid-template-columns: 1fr 1fr;
-
     gap: 24px;
 }
 
-
 .card {
-
     background: #07101dcc;
-
     border: 1px solid #ffffff22;
-
     backdrop-filter: blur(15px);
-
     border-radius: 25px;
-
     padding: 25px;
 
     box-shadow:
@@ -175,22 +138,17 @@ body {
         inset 0 1px #ffffff15;
 }
 
-
 /* =========================
    CLOCK
 ========================= */
 
 .clock {
-
     width: 310px;
     height: 310px;
-
     max-width: 100%;
-
     border-radius: 50%;
 
     margin: auto;
-
     position: relative;
 
     background:
@@ -210,44 +168,30 @@ body {
     overflow: visible;
 }
 
-
 .clock::before {
-
     content: "";
-
     position: absolute;
-
     inset: -3px;
-
     border-radius: 50%;
-
     border: 2px solid #00e5ff;
-
     pointer-events: none;
 }
-
 
 /* CLOCK NUMBERS */
 
 .number {
-
     position: absolute;
-
     font-size: 19px;
-
     font-weight: 700;
 
     width: 32px;
-
     height: 32px;
-
     line-height: 32px;
 
     text-align: center;
 
     transform: translate(-50%, -50%);
 }
-
 
 .n12 { left: 50%; top: 8%; }
 .n1  { left: 71%; top: 13%; }
@@ -262,65 +206,42 @@ body {
 .n10 { left: 14%; top: 28%; }
 .n11 { left: 29%; top: 13%; }
 
-
 /* CLOCK HANDS */
 
 .hand {
-
     position: absolute;
-
     left: 50%;
-
     bottom: 50%;
 
     transform-origin: bottom center;
-
-    transform:
-        translateX(-50%)
-        rotate(0deg);
+    transform: translateX(-50%) rotate(0deg);
 
     border-radius: 10px;
-
     z-index: 5;
 }
 
-
 .hour {
-
     width: 9px;
-
     height: 70px;
-
     background: white;
 }
 
-
 .minute {
-
     width: 6px;
-
     height: 100px;
-
     background: #dce8ff;
 }
 
-
 .second {
-
     width: 3px;
-
     height: 115px;
-
     background: #ff4f81;
 }
 
-
 .center-dot {
-
     position: absolute;
 
     width: 18px;
-
     height: 18px;
 
     border-radius: 50%;
@@ -328,111 +249,85 @@ body {
     background: #ffd700;
 
     left: 50%;
-
     top: 50%;
 
     transform: translate(-50%, -50%);
 
     z-index: 10;
 
-    box-shadow:
-        0 0 12px #ffd700;
+    box-shadow: 0 0 12px #ffd700;
 }
-
 
 /* =========================
    DIGITAL CLOCK
 ========================= */
 
 .digital {
-
     text-align: center;
-
     font-size: 36px;
-
     font-weight: 700;
 
     margin-top: 20px;
-
     letter-spacing: 3px;
 }
-
 
 .small-label {
-
     text-align: center;
-
     font-size: 11px;
-
     letter-spacing: 3px;
-
     opacity: .55;
 }
-
 
 /* =========================
    STUDY TIMER
 ========================= */
 
 .study-title {
-
     text-align: center;
-
     margin-top: 25px;
 
     font-size: 14px;
-
     opacity: .7;
 }
 
-
 .study-time {
-
     text-align: center;
-
     font-size: 55px;
-
     font-weight: 800;
 
     margin: 2px 0;
 
     font-variant-numeric: tabular-nums;
 
-    background:
-        linear-gradient(
-            90deg,
-            #00e5ff,
-            #9d4edd,
-            #ff4f81,
-            #ffd700
-        );
+    background: linear-gradient(
+        90deg,
+        #00e5ff,
+        #9d4edd,
+        #ff4f81,
+        #ffd700
+    );
 
     -webkit-background-clip: text;
-
     background-clip: text;
 
     color: transparent;
 }
 
-
-/* BUTTONS */
+/* =========================
+   BUTTONS
+========================= */
 
 .buttons {
-
     display: flex;
-
     justify-content: center;
 
     gap: 12px;
-
     flex-wrap: wrap;
 
     margin-top: 15px;
 }
 
-
 button {
-
     border: none;
 
     padding: 11px 20px;
@@ -442,64 +337,49 @@ button {
     cursor: pointer;
 
     font-family: inherit;
-
     font-weight: 700;
 
     color: #07101d;
 
-    background:
-        linear-gradient(
-            135deg,
-            #ffd700,
-            #ff8c42,
-            #ff4f81
-        );
+    background: linear-gradient(
+        135deg,
+        #ffd700,
+        #ff8c42,
+        #ff4f81
+    );
 
     transition: .2s;
 }
 
-
 button:hover {
-
     transform: translateY(-2px);
 
     box-shadow:
         0 5px 20px #ff4f8166;
 }
 
-
 /* =========================
    SPOTIFY
 ========================= */
 
 .music-title {
-
     text-align: center;
-
     font-size: 25px;
-
     margin-top: 0;
 }
 
-
 .spotify {
-
     width: 100%;
-
     height: 380px;
 
     border: 0;
-
     border-radius: 15px;
 }
 
-
 .spotify-input {
-
     width: 100%;
 
     margin-top: 12px;
-
     padding: 12px;
 
     border-radius: 10px;
@@ -507,21 +387,16 @@ button:hover {
     border: 1px solid #ffffff22;
 
     background: #00000044;
-
     color: white;
 
     outline: none;
 }
 
-
 .spotify-input::placeholder {
-
     color: #aaa;
 }
 
-
 .music-note {
-
     text-align: center;
 
     font-size: 12px;
@@ -533,13 +408,11 @@ button:hover {
     line-height: 1.5;
 }
 
-
 /* =========================
    STATUS
 ========================= */
 
 .status {
-
     text-align: center;
 
     margin-top: 20px;
@@ -549,14 +422,10 @@ button:hover {
     opacity: .65;
 }
 
-
 .status span {
-
     color: #00ff99;
-
     font-weight: bold;
 }
-
 
 /* =========================
    MOBILE
@@ -565,41 +434,28 @@ button:hover {
 @media(max-width: 800px) {
 
     .grid {
-
         grid-template-columns: 1fr;
     }
 
-
     .clock {
-
         width: 270px;
-
         height: 270px;
     }
 
-
     .digital {
-
         font-size: 28px;
     }
 
-
     .study-time {
-
         font-size: 42px;
     }
 
-
     .title {
-
         font-size: 55px;
     }
 
-
     .logo {
-
         width: 90px;
-
         height: 90px;
     }
 
@@ -608,11 +464,9 @@ button:hover {
 </style>
 </head>
 
-
 <body>
 
 <div class="container">
-
 
     <!-- =========================
          HEADER
@@ -620,42 +474,24 @@ button:hover {
 
     <header class="header">
 
-
-        <!-- YOUR LOGO -->
-
+        <!-- WEBSITE LOGO -->
         <img
             src="logo.png"
             class="logo"
             alt="Agrim Agarwal Logo"
         >
 
-
-        <!-- NAME -->
-
         <h1 class="title">
-
             Agrim Agarwal
-
         </h1>
 
-
         <div class="subtitle">
-
             STUDY BOARD • FOCUS • DISCIPLINE • ACHIEVE
-
         </div>
-
 
     </header>
 
-
-
-    <!-- =========================
-         MAIN
-    ========================== -->
-
     <main class="grid">
-
 
         <!-- =========================
              CLOCK + TIMER
@@ -663,145 +499,68 @@ button:hover {
 
         <section class="card">
 
-
             <div class="clock" id="clock">
 
-
-                <!-- CLOCK NUMBERS -->
-
                 <div class="number n12">12</div>
-
                 <div class="number n1">1</div>
-
                 <div class="number n2">2</div>
-
                 <div class="number n3">3</div>
-
                 <div class="number n4">4</div>
-
                 <div class="number n5">5</div>
-
                 <div class="number n6">6</div>
-
                 <div class="number n7">7</div>
-
                 <div class="number n8">8</div>
-
                 <div class="number n9">9</div>
-
                 <div class="number n10">10</div>
-
                 <div class="number n11">11</div>
 
-
-                <!-- HANDS -->
-
-                <div
-                    class="hand hour"
-                    id="hour">
-                </div>
-
-
-                <div
-                    class="hand minute"
-                    id="minute">
-                </div>
-
-
-                <div
-                    class="hand second"
-                    id="second">
-                </div>
-
-
-                <!-- CENTER -->
+                <div class="hand hour" id="hour"></div>
+                <div class="hand minute" id="minute"></div>
+                <div class="hand second" id="second"></div>
 
                 <div class="center-dot"></div>
 
-
             </div>
 
-
-
-            <!-- DIGITAL CLOCK -->
-
-            <div
-                class="digital"
-                id="digital">
-
+            <div class="digital" id="digital">
                 --:--:--
-
             </div>
-
 
             <div class="small-label">
-
                 CURRENT TIME
-
             </div>
-
-
-
-            <!-- STUDY TIMER -->
 
             <div class="study-title">
-
                 TOTAL STUDY TIME
-
             </div>
 
-
-            <div
-                class="study-time"
-                id="studyTime">
-
+            <div class="study-time" id="studyTime">
                 00:00:00
-
             </div>
-
-
-
-            <!-- BUTTONS -->
 
             <div class="buttons">
 
-
                 <button id="startButton">
-
                     ▶ START STUDY
-
                 </button>
-
 
                 <button id="resetButton">
-
                     ↻ RESET
-
                 </button>
 
-
             </div>
-
-
-
-            <!-- STATUS -->
 
             <div class="status">
 
                 STATUS:
 
                 <span id="status">
-
                     READY
-
                 </span>
 
             </div>
 
-
         </section>
-
-
 
         <!-- =========================
              SPOTIFY
@@ -809,13 +568,9 @@ button:hover {
 
         <section class="card">
 
-
             <h2 class="music-title">
-
                 🎵 Study Music
-
             </h2>
-
 
             <iframe
                 id="spotify"
@@ -826,40 +581,22 @@ button:hover {
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
 
                 loading="lazy">
-
             </iframe>
 
-
-
-            <!-- PLAYLIST INPUT -->
-
             <input
-
                 id="playlistInput"
-
                 class="spotify-input"
-
                 type="text"
-
                 placeholder="Paste your Spotify playlist link here"
-
             >
-
-
 
             <div class="buttons">
 
-
                 <button id="loadPlaylist">
-
                     🎵 LOAD PLAYLIST
-
                 </button>
 
-
             </div>
-
-
 
             <div class="music-note">
 
@@ -870,385 +607,206 @@ button:hover {
 
             </div>
 
-
         </section>
-
 
     </main>
 
-
 </div>
 
-
-
 <script>
-
 
 /* =========================
    LIVE CLOCK
 ========================= */
 
-
 function updateClock() {
-
 
     const now = new Date();
 
-
-    const seconds =
-        now.getSeconds();
-
-
-    const minutes =
-        now.getMinutes();
-
-
-    const hours =
-        now.getHours() % 12;
-
-
-
-    /* DIGITAL TIME */
-
+    const seconds = now.getSeconds();
+    const minutes = now.getMinutes();
+    const hours = now.getHours() % 12;
 
     document.getElementById("digital").textContent =
-
         now.toLocaleTimeString([], {
-
             hour: "2-digit",
-
             minute: "2-digit",
-
             second: "2-digit",
-
             hour12: true
-
         });
 
-
-
-    /* ANALOG HAND ANGLES */
-
-
-    const secondAngle =
-        seconds * 6;
-
+    const secondAngle = seconds * 6;
 
     const minuteAngle =
-        minutes * 6 +
-        seconds * 0.1;
-
+        minutes * 6 + seconds * 0.1;
 
     const hourAngle =
-        hours * 30 +
-        minutes * 0.5;
-
-
+        hours * 30 + minutes * 0.5;
 
     document.getElementById("second").style.transform =
-
-        `translateX(-50%)
-         rotate(${secondAngle}deg)`;
-
+        `translateX(-50%) rotate(${secondAngle}deg)`;
 
     document.getElementById("minute").style.transform =
-
-        `translateX(-50%)
-         rotate(${minuteAngle}deg)`;
-
+        `translateX(-50%) rotate(${minuteAngle}deg)`;
 
     document.getElementById("hour").style.transform =
-
-        `translateX(-50%)
-         rotate(${hourAngle}deg)`;
-
+        `translateX(-50%) rotate(${hourAngle}deg)`;
 }
-
-
 
 /* =========================
    STUDY TIMER
 ========================= */
 
-
 let studySeconds =
-
-    Number(
-        localStorage.getItem(
-            "agrimStudyTime"
-        ) || 0
-    );
-
+    Number(localStorage.getItem("agrimStudyTime") || 0);
 
 let studying = false;
 
-
-let lastTime =
-    Date.now();
-
-
+let lastTime = Date.now();
 
 function renderStudyTime() {
 
-
     const hours =
-
-        Math.floor(
-            studySeconds / 3600
-        );
-
+        Math.floor(studySeconds / 3600);
 
     const minutes =
-
-        Math.floor(
-            (studySeconds % 3600) / 60
-        );
-
+        Math.floor((studySeconds % 3600) / 60);
 
     const seconds =
-
         studySeconds % 60;
 
-
-
     const formatted =
-
         String(hours).padStart(2, "0") +
-
         ":" +
-
         String(minutes).padStart(2, "0") +
-
         ":" +
-
         String(seconds).padStart(2, "0");
 
-
-
-    document.getElementById(
-        "studyTime"
-    ).textContent = formatted;
-
+    document.getElementById("studyTime").textContent =
+        formatted;
 }
-
-
 
 /* START / PAUSE */
 
-
-document.getElementById(
-    "startButton"
-).onclick = function() {
-
+document.getElementById("startButton").onclick =
+function() {
 
     studying = !studying;
 
-
-    lastTime =
-        Date.now();
-
-
+    lastTime = Date.now();
 
     if (studying) {
-
 
         this.textContent =
             "⏸ PAUSE STUDY";
 
-
-        document.getElementById(
-            "status"
-        ).textContent =
+        document.getElementById("status").textContent =
             "STUDYING";
 
-
-    }
-
-    else {
-
+    } else {
 
         this.textContent =
             "▶ START STUDY";
 
-
-        document.getElementById(
-            "status"
-        ).textContent =
+        document.getElementById("status").textContent =
             "PAUSED";
-
     }
-
 };
-
-
 
 /* RESET */
 
-
-document.getElementById(
-    "resetButton"
-).onclick = function() {
-
+document.getElementById("resetButton").onclick =
+function() {
 
     studying = false;
 
-
     studySeconds = 0;
-
 
     localStorage.setItem(
         "agrimStudyTime",
         "0"
     );
 
-
-    document.getElementById(
-        "startButton"
-    ).textContent =
+    document.getElementById("startButton").textContent =
         "▶ START STUDY";
 
-
-    document.getElementById(
-        "status"
-    ).textContent =
+    document.getElementById("status").textContent =
         "READY";
 
-
     renderStudyTime();
-
 };
-
-
 
 /* =========================
    SPOTIFY PLAYLIST
 ========================= */
 
-
-document.getElementById(
-    "loadPlaylist"
-).onclick = function() {
-
+document.getElementById("loadPlaylist").onclick =
+function() {
 
     const url =
-
-        document.getElementById(
-            "playlistInput"
-        ).value.trim();
-
-
+        document.getElementById("playlistInput")
+        .value.trim();
 
     const match =
-
-        url.match(
-            /playlist\/([A-Za-z0-9]+)/
-        );
-
-
+        url.match(/playlist\/([A-Za-z0-9]+)/);
 
     if (!match) {
-
 
         alert(
             "Please paste a valid Spotify playlist URL."
         );
 
-
         return;
-
     }
 
+    const playlistID = match[1];
 
-
-    const playlistID =
-        match[1];
-
-
-
-    document.getElementById(
-        "spotify"
-    ).src =
-
+    document.getElementById("spotify").src =
         "https://open.spotify.com/embed/playlist/" +
-
         playlistID +
-
         "?utm_source=generator";
-
 };
-
-
 
 /* =========================
    MAIN LOOP
 ========================= */
 
-
 setInterval(function() {
-
 
     updateClock();
 
-
-
     if (studying) {
 
-
-        const now =
-            Date.now();
-
+        const now = Date.now();
 
         const elapsed =
-
             Math.floor(
                 (now - lastTime) / 1000
             );
 
-
-
         if (elapsed > 0) {
 
+            studySeconds += elapsed;
 
-            studySeconds +=
-                elapsed;
-
-
-            lastTime +=
-                elapsed * 1000;
-
-
+            lastTime += elapsed * 1000;
 
             localStorage.setItem(
-
                 "agrimStudyTime",
-
                 studySeconds
-
             );
 
-
-
             renderStudyTime();
-
         }
-
     }
-
 
 }, 250);
 
-
-
 /* INITIALIZE */
 
-
 updateClock();
-
 renderStudyTime();
 
-
 </script>
-
 
 </body>
 </html>
