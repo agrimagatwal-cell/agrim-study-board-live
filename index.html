@@ -3,112 +3,2708 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Agrim Agarwal Study Command Center</title>
+
 <link rel="icon" type="image/png" href="logo.png">
+
 <style>
+
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700;800&display=swap');
-:root{--glass:#07101dcc;--line:#ffffff22;--gold:#ffd700;--cyan:#00e5ff;--pink:#ff4f81;--green:#00ff99;--purple:#9d4edd}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Poppins,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 10% 15%,#ff006e55,transparent 25%),radial-gradient(circle at 90% 12%,#00e5ff55,transparent 25%),radial-gradient(circle at 15% 90%,#7b2cff55,transparent 28%),radial-gradient(circle at 88% 85%,#00ff9955,transparent 28%),linear-gradient(135deg,#09001f,#00152d,#18002d,#002b25);background-size:200% 200%;animation:bgMove 16s ease-in-out infinite alternate;padding:22px}
-@keyframes bgMove{0%{background-position:0 0}50%{background-position:100% 50%}100%{background-position:0 100%}}
-.container{width:min(1250px,96vw);margin:auto}.header{text-align:center;margin-bottom:22px}.logo{width:90px;height:90px;object-fit:contain;display:block;margin:0 auto 5px;filter:drop-shadow(0 0 8px #ffd700) drop-shadow(0 0 20px #ff00aa55)}.title{font-family:'Great Vibes',cursive;font-size:clamp(42px,7vw,76px);margin:0;background:linear-gradient(90deg,#fff0a8,#ffd700,#fff7b0,#d99b00,#fff0a8);background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldMove 5s linear infinite;filter:drop-shadow(0 0 5px #ffd700)}@keyframes goldMove{to{background-position:300% center}}.subtitle{font-size:12px;letter-spacing:4px;opacity:.68}.topbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0 22px}.pill{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#07101d99;backdrop-filter:blur(10px);font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(15px);border-radius:24px;padding:20px;box-shadow:0 20px 60px #0008,inset 0 1px #ffffff12}.wide{grid-column:1/-1}.section-title{margin:0 0 14px;text-align:center;font-size:20px}.clock{width:290px;height:290px;max-width:100%;border-radius:50%;margin:auto;position:relative;background:radial-gradient(circle,#101a31 0 65%,#080e1d 66%);border:8px solid #ffd84d;box-shadow:0 0 15px #ffd700,0 0 45px #ff00aa55,inset 0 0 30px #000}.clock::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--cyan)}.number{position:absolute;font-size:18px;font-weight:700;width:28px;height:28px;line-height:28px;text-align:center;transform:translate(-50%,-50%)}.n12{left:50%;top:8%}.n1{left:71%;top:13%}.n2{left:86%;top:28%}.n3{left:92%;top:50%}.n4{left:86%;top:72%}.n5{left:71%;top:87%}.n6{left:50%;top:92%}.n7{left:29%;top:87%}.n8{left:14%;top:72%}.n9{left:8%;top:50%}.n10{left:14%;top:28%}.n11{left:29%;top:13%}.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;transform:translateX(-50%) rotate(0deg);border-radius:10px;z-index:5}.hour{width:9px;height:66px;background:#fff}.minute{width:6px;height:94px;background:#dce8ff}.second{width:3px;height:108px;background:var(--pink)}.center-dot{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--gold);left:50%;top:50%;transform:translate(-50%,-50%);z-index:10;box-shadow:0 0 12px var(--gold)}.digital{text-align:center;font-size:32px;font-weight:700;letter-spacing:2px;margin-top:14px}.small-label{text-align:center;font-size:10px;letter-spacing:3px;opacity:.55}.study-time{text-align:center;font-size:48px;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}.buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}button{border:none;padding:10px 16px;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:700;color:#07101d;background:linear-gradient(135deg,#ffd700,#ff8c42,#ff4f81);transition:.18s}button:hover{transform:translateY(-2px);box-shadow:0 5px 20px #ff4f8166}button.secondary{background:#ffffff14;color:#fff;border:1px solid #ffffff22}.status{text-align:center;font-size:12px;opacity:.7;margin-top:12px}.status span{color:var(--green);font-weight:700}.spotify{width:100%;height:330px;border:0;border-radius:15px}.input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid #ffffff22;background:#00000044;color:#fff;outline:none;margin-top:10px}.input::placeholder{color:#aaa}.pom-wrap{text-align:center}.pom-time{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:2px;margin:5px 0;background:linear-gradient(90deg,#00e5ff,#7b2cff,#ff4f81);-webkit-background-clip:text;background-clip:text;color:transparent}.mode{font-size:12px;letter-spacing:3px;opacity:.7}.quick{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0}.quick button{padding:8px 12px;font-size:12px}.range-row{display:grid;grid-template-columns:90px 1fr 48px;align-items:center;gap:10px;margin:8px 0}.range-row input{width:100%}.progress{height:14px;background:#ffffff12;border-radius:999px;overflow:hidden;border:1px solid #ffffff13}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink),var(--gold));transition:width .3s}.goal-text{text-align:center;font-size:13px;opacity:.75;margin-top:8px}.task-form{display:flex;gap:8px;margin-bottom:10px}.task-form input{flex:1}.task-form button{white-space:nowrap}.tasks{list-style:none;padding:0;margin:0;max-height:255px;overflow:auto}.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff12}.task:last-child{border-bottom:0}.task input{width:18px;height:18px}.task span{flex:1;word-break:break-word}.task.done span{text-decoration:line-through;opacity:.45}.task .delete{padding:5px 9px;border-radius:8px;background:#ffffff10;color:#fff;border:1px solid #ffffff12}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:16px 10px;border-radius:16px;background:#ffffff0a;border:1px solid #ffffff12;text-align:center}.stat .value{font-size:24px;font-weight:800}.stat .label{font-size:10px;letter-spacing:1.5px;opacity:.55}.countdown{text-align:center}.count-value{font-size:52px;font-weight:800;background:linear-gradient(90deg,#ffd700,#ff8c42,#ff4f81);-webkit-background-clip:text;background-clip:text;color:transparent}.count-label{opacity:.65}.date-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.date-row input{padding:10px;border-radius:10px;border:1px solid #ffffff22;background:#00000044;color:#fff}.footer{text-align:center;opacity:.45;font-size:11px;margin:20px 0 4px}
-@media(max-width:850px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.clock{width:260px;height:260px}.stats{grid-template-columns:1fr 1fr 1fr}.pom-time{font-size:50px}}@media(max-width:520px){body{padding:12px}.card{padding:15px}.subtitle{letter-spacing:2px}.stats{grid-template-columns:1fr}.task-form{flex-direction:column}.pom-time{font-size:42px}}
+
+:root{
+    --glass:#07101dcc;
+    --line:#ffffff22;
+    --gold:#ffd700;
+    --cyan:#00e5ff;
+    --pink:#ff4f81;
+    --green:#00ff99;
+    --purple:#9d4edd;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:Poppins,Arial,sans-serif;
+    color:#fff;
+
+    background:
+        radial-gradient(circle at 10% 15%,#ff006e55,transparent 25%),
+        radial-gradient(circle at 90% 12%,#00e5ff55,transparent 25%),
+        radial-gradient(circle at 15% 90%,#7b2cff55,transparent 28%),
+        radial-gradient(circle at 88% 85%,#00ff9955,transparent 28%),
+        linear-gradient(135deg,#09001f,#00152d,#18002d,#002b25);
+
+    background-size:200% 200%;
+    animation:bgMove 16s ease-in-out infinite alternate;
+    padding:22px;
+}
+
+@keyframes bgMove{
+    0%{background-position:0 0}
+    50%{background-position:100% 50%}
+    100%{background-position:0 100%}
+}
+
+.container{
+    width:min(1250px,96vw);
+    margin:auto;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:22px;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+    display:block;
+    margin:0 auto 5px;
+
+    filter:
+        drop-shadow(0 0 8px #ffd700)
+        drop-shadow(0 0 20px #ff00aa55);
+
+    transition:transform .3s ease;
+}
+
+.logo:hover{
+    transform:scale(1.08);
+}
+
+.title{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(42px,7vw,76px);
+    margin:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fff0a8,
+            #ffd700,
+            #fff7b0,
+            #d99b00,
+            #fff0a8
+        );
+
+    background-size:300% auto;
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+
+    animation:goldMove 5s linear infinite;
+
+    filter:
+        drop-shadow(0 0 5px #ffd700);
+}
+
+@keyframes goldMove{
+    to{
+        background-position:300% center;
+    }
+}
+
+.subtitle{
+    font-size:12px;
+    letter-spacing:4px;
+    opacity:.68;
+}
+
+.topbar{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:12px 0 22px;
+}
+
+.pill{
+    padding:7px 12px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#07101d99;
+    backdrop-filter:blur(10px);
+    font-size:12px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.card{
+    background:var(--glass);
+    border:1px solid var(--line);
+    backdrop-filter:blur(15px);
+
+    border-radius:24px;
+
+    padding:20px;
+
+    box-shadow:
+        0 20px 60px #0008,
+        inset 0 1px #ffffff12;
+}
+
+.wide{
+    grid-column:1/-1;
+}
+
+.section-title{
+    margin:0 0 14px;
+    text-align:center;
+    font-size:20px;
+}
+
+
+/* CLOCK */
+
+.clock{
+    width:290px;
+    height:290px;
+    max-width:100%;
+
+    border-radius:50%;
+
+    margin:auto;
+
+    position:relative;
+
+    background:
+        radial-gradient(
+            circle,
+            #101a31 0 65%,
+            #080e1d 66%
+        );
+
+    border:8px solid #ffd84d;
+
+    box-shadow:
+        0 0 15px #ffd700,
+        0 0 45px #ff00aa55,
+        inset 0 0 30px #000;
+}
+
+.clock::before{
+    content:"";
+
+    position:absolute;
+
+    inset:-3px;
+
+    border-radius:50%;
+
+    border:2px solid var(--cyan);
+}
+
+.number{
+    position:absolute;
+
+    font-size:18px;
+    font-weight:700;
+
+    width:28px;
+    height:28px;
+
+    line-height:28px;
+
+    text-align:center;
+
+    transform:translate(-50%,-50%);
+}
+
+.n12{left:50%;top:8%}
+.n1{left:71%;top:13%}
+.n2{left:86%;top:28%}
+.n3{left:92%;top:50%}
+.n4{left:86%;top:72%}
+.n5{left:71%;top:87%}
+.n6{left:50%;top:92%}
+.n7{left:29%;top:87%}
+.n8{left:14%;top:72%}
+.n9{left:8%;top:50%}
+.n10{left:14%;top:28%}
+.n11{left:29%;top:13%}
+
+.hand{
+    position:absolute;
+
+    left:50%;
+    bottom:50%;
+
+    transform-origin:bottom center;
+
+    transform:
+        translateX(-50%)
+        rotate(0deg);
+
+    border-radius:10px;
+
+    z-index:5;
+}
+
+.hour{
+    width:9px;
+    height:66px;
+    background:#fff;
+}
+
+.minute{
+    width:6px;
+    height:94px;
+    background:#dce8ff;
+}
+
+.second{
+    width:3px;
+    height:108px;
+    background:var(--pink);
+}
+
+.center-dot{
+    position:absolute;
+
+    width:18px;
+    height:18px;
+
+    border-radius:50%;
+
+    background:var(--gold);
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    z-index:10;
+
+    box-shadow:0 0 12px var(--gold);
+}
+
+
+/* DIGITAL CLOCK */
+
+.digital{
+    text-align:center;
+
+    font-size:32px;
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    margin-top:14px;
+}
+
+.small-label{
+    text-align:center;
+
+    font-size:10px;
+
+    letter-spacing:3px;
+
+    opacity:.55;
+}
+
+
+/* STUDY TIMER */
+
+.study-time{
+    text-align:center;
+
+    font-size:48px;
+
+    font-weight:800;
+
+    font-variant-numeric:tabular-nums;
+
+    margin:4px 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan),
+            var(--purple),
+            var(--pink),
+            var(--gold)
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+}
+
+
+/* BUTTONS */
+
+.buttons{
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    margin-top:12px;
+}
+
+button{
+    border:none;
+
+    padding:10px 16px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+    font-weight:700;
+
+    color:#07101d;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffd700,
+            #ff8c42,
+            #ff4f81
+        );
+
+    transition:.18s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 5px 20px #ff4f8166;
+}
+
+button.secondary{
+    background:#ffffff14;
+
+    color:#fff;
+
+    border:1px solid #ffffff22;
+}
+
+
+/* STATUS */
+
+.status{
+    text-align:center;
+
+    font-size:12px;
+
+    opacity:.7;
+
+    margin-top:12px;
+}
+
+.status span{
+    color:var(--green);
+
+    font-weight:700;
+}
+
+
+/* SPOTIFY */
+
+.spotify{
+    width:100%;
+
+    height:330px;
+
+    border:0;
+
+    border-radius:15px;
+}
+
+.input{
+    width:100%;
+
+    padding:11px 13px;
+
+    border-radius:10px;
+
+    border:1px solid #ffffff22;
+
+    background:#00000044;
+
+    color:#fff;
+
+    outline:none;
+
+    margin-top:10px;
+}
+
+.input::placeholder{
+    color:#aaa;
+}
+
+
+/* POMODORO */
+
+.pom-wrap{
+    text-align:center;
+}
+
+.pom-time{
+    font-size:64px;
+
+    font-weight:800;
+
+    font-variant-numeric:tabular-nums;
+
+    letter-spacing:2px;
+
+    margin:5px 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00e5ff,
+            #7b2cff,
+            #ff4f81
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+}
+
+.mode{
+    font-size:12px;
+
+    letter-spacing:3px;
+
+    opacity:.7;
+}
+
+.quick{
+    display:flex;
+
+    justify-content:center;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+
+    margin:10px 0;
+}
+
+.quick button{
+    padding:8px 12px;
+
+    font-size:12px;
+}
+
+.range-row{
+    display:grid;
+
+    grid-template-columns:90px 1fr 48px;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin:8px 0;
+}
+
+.range-row input{
+    width:100%;
+}
+
+
+/* PROGRESS */
+
+.progress{
+    height:14px;
+
+    background:#ffffff12;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    border:1px solid #ffffff13;
+}
+
+.progress>div{
+    height:100%;
+
+    width:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan),
+            var(--purple),
+            var(--pink),
+            var(--gold)
+        );
+
+    transition:width .3s;
+}
+
+.goal-text{
+    text-align:center;
+
+    font-size:13px;
+
+    opacity:.75;
+
+    margin-top:8px;
+}
+
+
+/* TASKS */
+
+.task-form{
+    display:flex;
+
+    gap:8px;
+
+    margin-bottom:10px;
+}
+
+.task-form input{
+    flex:1;
+}
+
+.task-form button{
+    white-space:nowrap;
+}
+
+.tasks{
+    list-style:none;
+
+    padding:0;
+
+    margin:0;
+
+    max-height:255px;
+
+    overflow:auto;
+}
+
+.task{
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 0;
+
+    border-bottom:1px solid #ffffff12;
+}
+
+.task:last-child{
+    border-bottom:0;
+}
+
+.task input{
+    width:18px;
+
+    height:18px;
+}
+
+.task span{
+    flex:1;
+
+    word-break:break-word;
+}
+
+.task.done span{
+    text-decoration:line-through;
+
+    opacity:.45;
+}
+
+.task .delete{
+    padding:5px 9px;
+
+    border-radius:8px;
+
+    background:#ffffff10;
+
+    color:#fff;
+
+    border:1px solid #ffffff12;
+}
+
+
+/* STATS */
+
+.stats{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:10px;
+}
+
+.stat{
+    padding:16px 10px;
+
+    border-radius:16px;
+
+    background:#ffffff0a;
+
+    border:1px solid #ffffff12;
+
+    text-align:center;
+}
+
+.stat .value{
+    font-size:24px;
+
+    font-weight:800;
+}
+
+.stat .label{
+    font-size:10px;
+
+    letter-spacing:1.5px;
+
+    opacity:.55;
+}
+
+
+/* EXAM COUNTDOWN */
+
+.countdown{
+    text-align:center;
+}
+
+.count-value{
+    font-size:52px;
+
+    font-weight:800;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffd700,
+            #ff8c42,
+            #ff4f81
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+}
+
+.count-label{
+    opacity:.65;
+}
+
+.exam-list{
+    margin-top:16px;
+
+    display:grid;
+
+    gap:10px;
+}
+
+.exam-item{
+    display:grid;
+
+    grid-template-columns:
+        1fr auto auto;
+
+    gap:10px;
+
+    align-items:center;
+
+    padding:12px 14px;
+
+    border:1px solid #ffffff12;
+
+    background:#ffffff08;
+
+    border-radius:14px;
+
+    text-align:left;
+}
+
+.exam-main{
+    min-width:0;
+}
+
+.exam-name{
+    font-weight:700;
+}
+
+.exam-date{
+    font-size:11px;
+
+    opacity:.55;
+
+    margin-top:2px;
+}
+
+.exam-days{
+    font-weight:800;
+
+    white-space:nowrap;
+}
+
+.exam-days span{
+    display:block;
+
+    font-size:10px;
+
+    opacity:.55;
+
+    font-weight:500;
+
+    text-align:right;
+}
+
+.exam-delete{
+    padding:7px 10px;
+
+    background:#ff4f8122;
+
+    color:#fff;
+
+    border:1px solid #ff4f8144;
+}
+
+.exam-focus{
+    border-color:#ffd70066;
+
+    box-shadow:
+        0 0 18px #ffd70022;
+}
+
+.date-row{
+    display:flex;
+
+    gap:8px;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    margin-top:10px;
+}
+
+.date-row input{
+    padding:10px;
+
+    border-radius:10px;
+
+    border:1px solid #ffffff22;
+
+    background:#00000044;
+
+    color:#fff;
+}
+
+.music-note{
+    text-align:center;
+
+    font-size:12px;
+
+    opacity:.55;
+
+    margin-top:12px;
+
+    line-height:1.5;
+}
+
+.footer{
+    text-align:center;
+
+    opacity:.45;
+
+    font-size:11px;
+
+    margin:20px 0 4px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:850px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .wide{
+        grid-column:auto;
+    }
+
+    .clock{
+        width:260px;
+        height:260px;
+    }
+
+    .stats{
+        grid-template-columns:
+            1fr 1fr 1fr;
+    }
+
+    .pom-time{
+        font-size:50px;
+    }
+}
+
+@media(max-width:520px){
+
+    body{
+        padding:12px;
+    }
+
+    .card{
+        padding:15px;
+    }
+
+    .subtitle{
+        letter-spacing:2px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .task-form{
+        flex-direction:column;
+    }
+
+    .pom-time{
+        font-size:42px;
+    }
+}
+
 </style>
 </head>
+
+
 <body>
+
 <div class="container">
+
+
 <header class="header">
-<img src="logo.png" class="logo" alt="Agrim Agarwal Logo" onerror="this.style.display='none'">
-<h1 class="title">Agrim Agarwal</h1>
-<div class="subtitle">STUDY COMMAND CENTER • FOCUS • DISCIPLINE • ACHIEVE</div>
-<div class="topbar"><div class="pill">📅 <span id="dateText">Loading date...</span></div><div class="pill">🔥 Streak: <span id="streakText">0</span> days</div><div class="pill">✅ Tasks: <span id="taskCount">0/0</span></div></div>
+
+    <img
+        src="logo.png"
+        class="logo"
+        alt="Agrim Agarwal Logo"
+        onerror="this.style.display='none'"
+    >
+
+    <h1 class="title">
+        Agrim Agarwal
+    </h1>
+
+    <div class="subtitle">
+        STUDY COMMAND CENTER • FOCUS • DISCIPLINE • ACHIEVE
+    </div>
+
+    <div class="topbar">
+
+        <div class="pill">
+            📅 <span id="dateText">
+                Loading date...
+            </span>
+        </div>
+
+        <div class="pill">
+            🔥 Streak:
+            <span id="streakText">0</span>
+            days
+        </div>
+
+        <div class="pill">
+            ✅ Tasks:
+            <span id="taskCount">0/0</span>
+        </div>
+
+    </div>
+
 </header>
 
+
 <main class="grid">
-<section class="card">
-<h2 class="section-title">🕐 Live Clock & Study Time</h2>
-<div class="clock">
-<div class="number n12">12</div><div class="number n1">1</div><div class="number n2">2</div><div class="number n3">3</div><div class="number n4">4</div><div class="number n5">5</div><div class="number n6">6</div><div class="number n7">7</div><div class="number n8">8</div><div class="number n9">9</div><div class="number n10">10</div><div class="number n11">11</div>
-<div class="hand hour" id="hour"></div><div class="hand minute" id="minute"></div><div class="hand second" id="second"></div><div class="center-dot"></div>
-</div>
-<div class="digital" id="digital">--:--:--</div><div class="small-label">CURRENT TIME</div>
-<div class="study-time" id="studyTime">00:00:00</div><div class="small-label">TOTAL STUDY TIME</div>
-<div class="buttons"><button id="startButton">▶ START STUDY</button><button id="resetStudy" class="secondary">↻ RESET</button></div>
-<div class="status">STATUS: <span id="status">READY</span></div>
-</section>
+
+
+<!-- CLOCK -->
 
 <section class="card">
-<h2 class="section-title">🎵 Study Music</h2>
-<iframe id="spotify" class="spotify" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-<input id="playlistInput" class="input" placeholder="Paste your Spotify playlist URL here">
-<div class="buttons"><button id="loadPlaylist">🎵 LOAD PLAYLIST</button></div>
+
+    <h2 class="section-title">
+        🕐 Live Clock & Study Time
+    </h2>
+
+
+    <div class="clock">
+
+        <div class="number n12">12</div>
+        <div class="number n1">1</div>
+        <div class="number n2">2</div>
+        <div class="number n3">3</div>
+        <div class="number n4">4</div>
+        <div class="number n5">5</div>
+        <div class="number n6">6</div>
+        <div class="number n7">7</div>
+        <div class="number n8">8</div>
+        <div class="number n9">9</div>
+        <div class="number n10">10</div>
+        <div class="number n11">11</div>
+
+        <div
+            class="hand hour"
+            id="hour">
+        </div>
+
+        <div
+            class="hand minute"
+            id="minute">
+        </div>
+
+        <div
+            class="hand second"
+            id="second">
+        </div>
+
+        <div class="center-dot"></div>
+
+    </div>
+
+
+    <div
+        class="digital"
+        id="digital">
+
+        --:--:--
+
+    </div>
+
+    <div class="small-label">
+        CURRENT TIME
+    </div>
+
+
+    <div
+        class="study-time"
+        id="studyTime">
+
+        00:00:00
+
+    </div>
+
+    <div class="small-label">
+        TOTAL STUDY TIME
+    </div>
+
+
+    <div class="buttons">
+
+        <button id="startButton">
+            ▶ START STUDY
+        </button>
+
+        <button
+            id="resetStudy"
+            class="secondary">
+
+            ↻ RESET
+
+        </button>
+
+    </div>
+
+
+    <div class="status">
+
+        STATUS:
+        <span id="status">
+            READY
+        </span>
+
+    </div>
+
 </section>
+
+
+<!-- SPOTIFY -->
+
+<section class="card">
+
+    <h2 class="section-title">
+        🎵 Study Music
+    </h2>
+
+
+    <iframe
+        id="spotify"
+        class="spotify"
+
+        src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator"
+
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+
+        loading="lazy">
+    </iframe>
+
+
+    <input
+        id="playlistInput"
+        class="input"
+
+        placeholder="Paste your Spotify playlist URL here"
+    >
+
+
+    <div class="buttons">
+
+        <button id="loadPlaylist">
+            🎵 LOAD PLAYLIST
+        </button>
+
+    </div>
+
+
+    <div class="music-note">
+
+        Spotify controls such as play,
+        next, previous and the music
+        progress bar are provided by
+        Spotify's embedded player.
+
+    </div>
+
+</section>
+
+
+<!-- POMODORO -->
 
 <section class="card wide">
-<h2 class="section-title">⏱️ Pomodoro Focus Timer</h2>
-<div class="pom-wrap"><div class="pom-time" id="pomTime">50:00</div><div class="mode" id="pomMode">FOCUS</div>
-<div class="quick"><button data-min="25">25 min</button><button data-min="50">50 min</button><button data-min="90">90 min</button><button data-min="5">5 min break</button></div>
-<div class="buttons"><button id="pomStart">▶ START</button><button id="pomPause" class="secondary">⏸ PAUSE</button><button id="pomReset" class="secondary">↻ RESET</button></div>
-<div class="range-row"><label>Custom</label><input id="customRange" type="range" min="5" max="120" value="50"><span id="customValue">50m</span></div>
-</div>
+
+    <h2 class="section-title">
+        ⏱️ Pomodoro Timer
+    </h2>
+
+
+    <div class="pom-wrap">
+
+
+        <div
+            class="pom-time"
+            id="pomTime">
+
+            50:00
+
+        </div>
+
+
+        <div
+            class="mode"
+            id="pomMode">
+
+            FOCUS
+
+        </div>
+
+
+        <div class="quick">
+
+            <button
+                data-min="25">
+                25 min Focus
+            </button>
+
+            <button
+                data-min="50">
+                50 min Focus
+            </button>
+
+            <button
+                data-min="5">
+                5 min Break
+            </button>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button id="pomStart">
+                ▶ START
+            </button>
+
+            <button
+                id="pomPause"
+                class="secondary">
+
+                ⏸ PAUSE
+
+            </button>
+
+            <button
+                id="pomReset"
+                class="secondary">
+
+                ↻ RESET
+
+            </button>
+
+        </div>
+
+
+        <div class="range-row">
+
+            <label>
+                Custom
+            </label>
+
+            <input
+                id="customRange"
+                type="range"
+                min="5"
+                max="120"
+                value="50"
+            >
+
+            <span id="customValue">
+                50m
+            </span>
+
+        </div>
+
+    </div>
+
 </section>
 
-<section class="card">
-<h2 class="section-title">✅ Today's Tasks</h2>
-<div class="task-form"><input id="taskInput" class="input" style="margin-top:0" placeholder="Add a chapter / task..."><button id="addTask">ADD</button></div>
-<ul id="tasks" class="tasks"></ul>
-</section>
+
+<!-- TASKS -->
 
 <section class="card">
-<h2 class="section-title">🎯 Daily Goal</h2>
-<div class="goal-text"><span id="goalDone">0h 0m</span> / <span id="goalTarget">6h 0m</span></div>
-<div class="progress" style="margin-top:12px"><div id="goalBar"></div></div>
-<div class="range-row" style="margin-top:14px"><label>Goal</label><input id="goalRange" type="range" min="1" max="12" value="6"><span id="goalValue">6h</span></div>
-<div class="stats"><div class="stat"><div class="value" id="statSessions">0</div><div class="label">SESSIONS</div></div><div class="stat"><div class="value" id="statTasks">0</div><div class="label">DONE TODAY</div></div><div class="stat"><div class="value" id="statStreak">0</div><div class="label">DAY STREAK</div></div></div>
+
+    <h2 class="section-title">
+        ✅ Today's Tasks
+    </h2>
+
+
+    <div class="task-form">
+
+        <input
+            id="taskInput"
+            class="input"
+            style="margin-top:0"
+            placeholder="Add a chapter / task..."
+        >
+
+        <button id="addTask">
+            ADD
+        </button>
+
+    </div>
+
+
+    <ul
+        id="tasks"
+        class="tasks">
+    </ul>
+
 </section>
+
+
+<!-- DAILY GOAL -->
+
+<section class="card">
+
+    <h2 class="section-title">
+        🎯 Daily Goal
+    </h2>
+
+
+    <div class="goal-text">
+
+        <span id="goalDone">
+            0h 0m
+        </span>
+
+        /
+
+        <span id="goalTarget">
+            6h 0m
+        </span>
+
+    </div>
+
+
+    <div
+        class="progress"
+        style="margin-top:12px">
+
+        <div id="goalBar"></div>
+
+    </div>
+
+
+    <div
+        class="range-row"
+        style="margin-top:14px">
+
+        <label>
+            Goal
+        </label>
+
+        <input
+            id="goalRange"
+            type="range"
+            min="1"
+            max="12"
+            value="6"
+        >
+
+        <span id="goalValue">
+            6h
+        </span>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <div
+                class="value"
+                id="statSessions">
+
+                0
+
+            </div>
+
+            <div class="label">
+                SESSIONS
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div
+                class="value"
+                id="statTasks">
+
+                0
+
+            </div>
+
+            <div class="label">
+                DONE TODAY
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div
+                class="value"
+                id="statStreak">
+
+                0
+
+            </div>
+
+            <div class="label">
+                DAY STREAK
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EXAMS -->
 
 <section class="card wide">
-<h2 class="section-title">📅 Exam Countdown</h2>
-<div class="countdown"><div class="count-value" id="countValue">—</div><div class="count-label" id="countLabel">Set an exam date</div>
-<div class="date-row"><input id="examName" placeholder="Exam name"><input id="examDate" type="date"><button id="saveExam">SAVE COUNTDOWN</button><button id="clearExam" class="secondary">CLEAR</button></div></div>
+
+    <h2 class="section-title">
+        📅 Exam Countdown
+    </h2>
+
+
+    <div class="countdown">
+
+
+        <div
+            class="count-value"
+            id="countValue">
+
+            —
+
+        </div>
+
+
+        <div
+            class="count-label"
+            id="countLabel">
+
+            Add an exam below
+
+        </div>
+
+
+        <div class="date-row">
+
+            <input
+                id="examName"
+                placeholder="Exam name"
+            >
+
+            <input
+                id="examDate"
+                type="date"
+            >
+
+            <button id="saveExam">
+                ADD EXAM
+            </button>
+
+        </div>
+
+
+        <div
+            id="examList"
+            class="exam-list">
+        </div>
+
+
+    </div>
+
 </section>
+
+
 </main>
-<div class="footer">Saved automatically in this browser • Agrim Study Command Center</div>
+
+
+<div class="footer">
+    Saved automatically in this browser •
+    Agrim Study Command Center
 </div>
+
+
+</div>
+
+
 <script>
-const $=id=>document.getElementById(id);
-const todayKey=()=>new Date().toISOString().slice(0,10);
 
-function updateClock(){const now=new Date(),s=now.getSeconds(),m=now.getMinutes(),h=now.getHours()%12; $('digital').textContent=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}); $('dateText').textContent=now.toLocaleDateString([],{weekday:'long',day:'numeric',month:'short',year:'numeric'}); $('second').style.transform=`translateX(-50%) rotate(${s*6}deg)`; $('minute').style.transform=`translateX(-50%) rotate(${m*6+s*.1}deg)`; $('hour').style.transform=`translateX(-50%) rotate(${h*30+m*.5}deg)`;}
 
-let studySeconds=Number(localStorage.getItem('agrimStudyTime')||0), studying=false,lastTime=Date.now();
-let sessions=Number(localStorage.getItem('agrimSessions')||0);
-function hm(sec){const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return `${h}h ${m}m`}
-function renderStudy(){const h=String(Math.floor(studySeconds/3600)).padStart(2,'0'),m=String(Math.floor(studySeconds%3600/60)).padStart(2,'0'),s=String(studySeconds%60).padStart(2,'0');$('studyTime').textContent=`${h}:${m}:${s}`;renderGoal();$('statSessions').textContent=sessions;}
-$('startButton').onclick=()=>{studying=!studying;lastTime=Date.now();$('startButton').textContent=studying?'⏸ PAUSE STUDY':'▶ START STUDY';$('status').textContent=studying?'STUDYING':'PAUSED';};
-$('resetStudy').onclick=()=>{studying=false;studySeconds=0;sessions=0;localStorage.setItem('agrimStudyTime',0);localStorage.setItem('agrimSessions',0);$('startButton').textContent='▶ START STUDY';$('status').textContent='READY';renderStudy();};
+/* =========================
+   SHORT SELECTOR
+========================= */
 
-let pomSeconds=Number(localStorage.getItem('pomSeconds')||3000),pomRunning=false;let pomFocus=true;function renderPom(){const mm=String(Math.floor(pomSeconds/60)).padStart(2,'0'),ss=String(pomSeconds%60).padStart(2,'0');$('pomTime').textContent=`${mm}:${ss}`;$('pomMode').textContent=pomFocus?'FOCUS':'BREAK';}
-$('pomStart').onclick=()=>{pomRunning=true};$('pomPause').onclick=()=>{pomRunning=false};$('pomReset').onclick=()=>{pomRunning=false;pomSeconds=pomFocus?Number($('customRange').value)*60:300;renderPom()};
-document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{pomRunning=false;pomFocus=b.dataset.min!=='5';pomSeconds=Number(b.dataset.min)*60;renderPom()});
-$('customRange').oninput=e=>{$('customValue').textContent=e.target.value+'m';if(!pomRunning){pomFocus=true;pomSeconds=Number(e.target.value)*60;renderPom()}};
+const $ = id =>
+    document.getElementById(id);
 
-let tasks=JSON.parse(localStorage.getItem('agrimTasks')||'[]');function saveTasks(){localStorage.setItem('agrimTasks',JSON.stringify(tasks))}
-function renderTasks(){const ul=$('tasks');ul.innerHTML='';let done=0;tasks.forEach((t,i)=>{if(t.done)done++;const li=document.createElement('li');li.className='task'+(t.done?' done':'');li.innerHTML=`<input type="checkbox" ${t.done?'checked':''}><span></span><button class="delete">✕</button>`;li.querySelector('span').textContent=t.text;li.querySelector('input').onchange=e=>{t.done=e.target.checked;saveTasks();renderTasks()};li.querySelector('.delete').onclick=()=>{tasks.splice(i,1);saveTasks();renderTasks()};ul.appendChild(li)});$('taskCount').textContent=`${done}/${tasks.length}`;$('statTasks').textContent=done;}
-$('addTask').onclick=()=>{const v=$('taskInput').value.trim();if(!v)return;tasks.push({text:v,done:false});$('taskInput').value='';saveTasks();renderTasks()};$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
 
-let goalHours=Number(localStorage.getItem('agrimGoalHours')||6);$('goalRange').value=goalHours;$('goalValue').textContent=goalHours+'h';$('goalTarget').textContent=hm(goalHours*3600);function renderGoal(){const pct=Math.min(100,studySeconds/(goalHours*3600)*100);$('goalBar').style.width=pct+'%';$('goalDone').textContent=hm(studySeconds);$('goalTarget').textContent=hm(goalHours*3600);$('goalValue').textContent=goalHours+'h'};$('goalRange').oninput=e=>{goalHours=Number(e.target.value);localStorage.setItem('agrimGoalHours',goalHours);renderGoal()};
+/* =========================
+   LIVE CLOCK
+========================= */
 
-let streak=Number(localStorage.getItem('agrimStreak')||0),lastStudyDate=localStorage.getItem('agrimLastStudyDate')||'';function markStudyDay(){const t=todayKey();if(lastStudyDate===t)return;const y=new Date();y.setDate(y.getDate()-1);const yd=y.toISOString().slice(0,10);streak=lastStudyDate===yd?streak+1:1;lastStudyDate=t;localStorage.setItem('agrimStreak',streak);localStorage.setItem('agrimLastStudyDate',t)}
-function renderStreak(){$('streakText').textContent=streak;$('statStreak').textContent=streak}
+function updateClock(){
 
-let exam=JSON.parse(localStorage.getItem('agrimExam')||'null');function renderExam(){if(!exam){$('countValue').textContent='—';$('countLabel').textContent='Set an exam date';return}const diff=Math.ceil((new Date(exam.date+'T23:59:59')-new Date())/86400000);$('countValue').textContent=Math.max(0,diff);$('countLabel').textContent=diff<0?exam.name+' • finished':exam.name+' • days remaining'}
-$('saveExam').onclick=()=>{const name=$('examName').value.trim()||'Exam';const date=$('examDate').value;if(!date)return;exam={name,date};localStorage.setItem('agrimExam',JSON.stringify(exam));renderExam()};$('clearExam').onclick=()=>{exam=null;localStorage.removeItem('agrimExam');renderExam()};
-if(exam){$('examName').value=exam.name;$('examDate').value=exam.date}
+    const now = new Date();
 
-setInterval(()=>{updateClock();if(studying){const now=Date.now(),e=Math.floor((now-lastTime)/1000);if(e>0){studySeconds+=e;lastTime+=e*1000;localStorage.setItem('agrimStudyTime',studySeconds);markStudyDay();if(sessions===0||studySeconds===e){sessions++;localStorage.setItem('agrimSessions',sessions)}renderStudy();renderStreak()}}if(pomRunning){pomSeconds--;localStorage.setItem('pomSeconds',pomSeconds);if(pomSeconds<=0){pomFocus=!pomFocus;pomSeconds=pomFocus?Number($('customRange').value)*60:300;renderPom()}}},1000);
-$('loadPlaylist').onclick=()=>{const url=$('playlistInput').value.trim(),m=url.match(/playlist\/([A-Za-z0-9]+)/);if(!m){alert('Please paste a valid Spotify playlist URL.');return} $('spotify').src=`https://open.spotify.com/embed/playlist/${m[1]}?utm_source=generator`};
-updateClock();renderStudy();renderPom();renderTasks();renderStreak();renderExam();
+    const s =
+        now.getSeconds();
+
+    const m =
+        now.getMinutes();
+
+    const h =
+        now.getHours() % 12;
+
+
+    $("digital").textContent =
+
+        now.toLocaleTimeString(
+            [],
+            {
+                hour:"2-digit",
+                minute:"2-digit",
+                second:"2-digit",
+                hour12:true
+            }
+        );
+
+
+    $("dateText").textContent =
+
+        now.toLocaleDateString(
+            [],
+            {
+                weekday:"long",
+                day:"numeric",
+                month:"short",
+                year:"numeric"
+            }
+        );
+
+
+    $("second").style.transform =
+
+        `translateX(-50%)
+         rotate(${s * 6}deg)`;
+
+
+    $("minute").style.transform =
+
+        `translateX(-50%)
+         rotate(${m * 6 + s * .1}deg)`;
+
+
+    $("hour").style.transform =
+
+        `translateX(-50%)
+         rotate(${h * 30 + m * .5}deg)`;
+
+}
+
+
+/* =========================
+   STUDY TIMER
+========================= */
+
+let studySeconds =
+
+    Number(
+        localStorage.getItem(
+            "agrimStudyTime"
+        ) || 0
+    );
+
+
+let studying = false;
+
+let lastTime = Date.now();
+
+
+function hm(sec){
+
+    const h =
+        Math.floor(sec / 3600);
+
+    const m =
+        Math.floor(
+            sec % 3600 / 60
+        );
+
+    return `${h}h ${m}m`;
+}
+
+
+function renderStudy(){
+
+    const h =
+
+        String(
+            Math.floor(
+                studySeconds / 3600
+            )
+        ).padStart(2,"0");
+
+
+    const m =
+
+        String(
+            Math.floor(
+                studySeconds % 3600 / 60
+            )
+        ).padStart(2,"0");
+
+
+    const s =
+
+        String(
+            studySeconds % 60
+        ).padStart(2,"0");
+
+
+    $("studyTime").textContent =
+        `${h}:${m}:${s}`;
+
+
+    renderGoal();
+
+    $("statSessions").textContent =
+        sessions;
+
+}
+
+
+$("startButton").onclick = () => {
+
+    studying = !studying;
+
+    lastTime = Date.now();
+
+
+    $("startButton").textContent =
+
+        studying
+            ? "⏸ PAUSE STUDY"
+            : "▶ START STUDY";
+
+
+    $("status").textContent =
+
+        studying
+            ? "STUDYING"
+            : "PAUSED";
+
+};
+
+
+$("resetStudy").onclick = () => {
+
+    studying = false;
+
+    studySeconds = 0;
+
+    sessions = 0;
+
+
+    localStorage.setItem(
+        "agrimStudyTime",
+        0
+    );
+
+
+    localStorage.setItem(
+        "agrimSessions",
+        0
+    );
+
+
+    $("startButton").textContent =
+        "▶ START STUDY";
+
+    $("status").textContent =
+        "READY";
+
+
+    renderStudy();
+
+};
+
+
+/* =========================
+   POMODORO
+========================= */
+
+let pomSeconds =
+
+    Number(
+        localStorage.getItem(
+            "pomSeconds"
+        ) || 3000
+    );
+
+
+let pomRunning = false;
+
+let pomFocus = true;
+
+let lastPomTick = Date.now();
+
+
+function renderPom(){
+
+    const mm =
+
+        String(
+            Math.floor(
+                pomSeconds / 60
+            )
+        ).padStart(2,"0");
+
+
+    const ss =
+
+        String(
+            pomSeconds % 60
+        ).padStart(2,"0");
+
+
+    $("pomTime").textContent =
+        `${mm}:${ss}`;
+
+
+    $("pomMode").textContent =
+        pomFocus
+            ? "FOCUS"
+            : "BREAK";
+
+}
+
+
+function setPom(
+    seconds,
+    focus = true
+){
+
+    pomRunning = false;
+
+    pomFocus = focus;
+
+    pomSeconds =
+        Math.max(
+            0,
+            Math.floor(seconds)
+        );
+
+    lastPomTick =
+        Date.now();
+
+
+    localStorage.setItem(
+        "pomSeconds",
+        pomSeconds
+    );
+
+
+    renderPom();
+
+}
+
+
+/* POM START */
+
+$("pomStart").onclick = () => {
+
+    if(pomSeconds <= 0){
+
+        setPom(
+            Number(
+                $("customRange").value
+            ) * 60,
+
+            true
+        );
+
+    }
+
+    pomRunning = true;
+
+    lastPomTick = Date.now();
+
+};
+
+
+/* POM PAUSE */
+
+$("pomPause").onclick = () => {
+
+    pomRunning = false;
+
+    localStorage.setItem(
+        "pomSeconds",
+        pomSeconds
+    );
+
+};
+
+
+/* POM RESET */
+
+$("pomReset").onclick = () => {
+
+    setPom(
+
+        (
+            pomFocus
+
+            ?
+
+            Number(
+                $("customRange").value
+            )
+
+            :
+
+            5
+
+        ) * 60,
+
+        pomFocus
+
+    );
+
+};
+
+
+/* QUICK BUTTONS */
+
+document
+    .querySelectorAll(
+        "[data-min]"
+    )
+    .forEach(
+        b => {
+
+            b.onclick = () => {
+
+                const mins =
+                    Number(
+                        b.dataset.min
+                    );
+
+
+                setPom(
+                    mins * 60,
+                    mins !== 5
+                );
+
+            };
+
+        }
+    );
+
+
+/* CUSTOM RANGE */
+
+$("customRange").oninput = e => {
+
+    $("customValue").textContent =
+        e.target.value + "m";
+
+
+    if(!pomRunning){
+
+        setPom(
+            Number(
+                e.target.value
+            ) * 60,
+
+            true
+        );
+
+    }
+
+};
+
+
+/* =========================
+   TASKS
+========================= */
+
+let tasks =
+
+    JSON.parse(
+        localStorage.getItem(
+            "agrimTasks"
+        ) || "[]"
+    );
+
+
+function saveTasks(){
+
+    localStorage.setItem(
+        "agrimTasks",
+        JSON.stringify(tasks)
+    );
+
+}
+
+
+function renderTasks(){
+
+    const ul =
+        $("tasks");
+
+    ul.innerHTML = "";
+
+
+    let done = 0;
+
+
+    tasks.forEach(
+        (t,i) => {
+
+            if(t.done)
+                done++;
+
+
+            const li =
+                document.createElement(
+                    "li"
+                );
+
+
+            li.className =
+                "task" +
+                (t.done
+                    ? " done"
+                    : "");
+
+
+            li.innerHTML = `
+
+                <input
+                    type="checkbox"
+                    ${t.done ? "checked" : ""}
+                >
+
+                <span></span>
+
+                <button class="delete">
+                    ✕
+                </button>
+
+            `;
+
+
+            li.querySelector(
+                "span"
+            ).textContent =
+                t.text;
+
+
+            li.querySelector(
+                "input"
+            ).onchange = e => {
+
+                t.done =
+                    e.target.checked;
+
+                saveTasks();
+
+                renderTasks();
+
+            };
+
+
+            li.querySelector(
+                ".delete"
+            ).onclick = () => {
+
+                tasks.splice(
+                    i,
+                    1
+                );
+
+                saveTasks();
+
+                renderTasks();
+
+            };
+
+
+            ul.appendChild(li);
+
+        }
+    );
+
+
+    $("taskCount").textContent =
+        `${done}/${tasks.length}`;
+
+
+    $("statTasks").textContent =
+        done;
+
+}
+
+
+$("addTask").onclick = () => {
+
+    const v =
+        $("taskInput")
+        .value
+        .trim();
+
+
+    if(!v)
+        return;
+
+
+    tasks.push({
+
+        text:v,
+
+        done:false
+
+    });
+
+
+    $("taskInput").value = "";
+
+
+    saveTasks();
+
+    renderTasks();
+
+};
+
+
+$("taskInput")
+    .addEventListener(
+        "keydown",
+
+        e => {
+
+            if(
+                e.key === "Enter"
+            ){
+
+                $("addTask").click();
+
+            }
+
+        }
+    );
+
+
+/* =========================
+   DAILY GOAL
+========================= */
+
+let goalHours =
+
+    Number(
+        localStorage.getItem(
+            "agrimGoalHours"
+        ) || 6
+    );
+
+
+$("goalRange").value =
+    goalHours;
+
+
+$("goalValue").textContent =
+    goalHours + "h";
+
+
+$("goalTarget").textContent =
+    hm(goalHours * 3600);
+
+
+function renderGoal(){
+
+    const pct =
+
+        Math.min(
+            100,
+            studySeconds /
+            (goalHours * 3600) *
+            100
+        );
+
+
+    $("goalBar").style.width =
+        pct + "%";
+
+
+    $("goalDone").textContent =
+        hm(studySeconds);
+
+
+    $("goalTarget").textContent =
+        hm(goalHours * 3600);
+
+
+    $("goalValue").textContent =
+        goalHours + "h";
+
+}
+
+
+$("goalRange").oninput = e => {
+
+    goalHours =
+        Number(
+            e.target.value
+        );
+
+
+    localStorage.setItem(
+        "agrimGoalHours",
+        goalHours
+    );
+
+
+    renderGoal();
+
+};
+
+
+/* =========================
+   STREAK
+========================= */
+
+let streak =
+
+    Number(
+        localStorage.getItem(
+            "agrimStreak"
+        ) || 0
+    );
+
+
+let lastStudyDate =
+
+    localStorage.getItem(
+        "agrimLastStudyDate"
+    ) || "";
+
+
+function localKey(
+    d = new Date()
+){
+
+    const y =
+        d.getFullYear();
+
+
+    const m =
+        String(
+            d.getMonth() + 1
+        ).padStart(2,"0");
+
+
+    const day =
+        String(
+            d.getDate()
+        ).padStart(2,"0");
+
+
+    return `${y}-${m}-${day}`;
+
+}
+
+
+function markStudyDay(){
+
+    const today =
+        localKey();
+
+
+    if(
+        lastStudyDate ===
+        today
+    )
+        return;
+
+
+    const yesterday =
+        new Date();
+
+
+    yesterday.setDate(
+        yesterday.getDate() - 1
+    );
+
+
+    const yd =
+        localKey(yesterday);
+
+
+    streak =
+
+        lastStudyDate === yd
+
+            ?
+
+        streak + 1
+
+            :
+
+        1;
+
+
+    lastStudyDate =
+        today;
+
+
+    localStorage.setItem(
+        "agrimStreak",
+        streak
+    );
+
+
+    localStorage.setItem(
+        "agrimLastStudyDate",
+        today
+    );
+
+}
+
+
+function renderStreak(){
+
+    $("streakText").textContent =
+        streak;
+
+
+    $("statStreak").textContent =
+        streak;
+
+}
+
+
+let sessions =
+
+    Number(
+        localStorage.getItem(
+            "agrimSessions"
+        ) || 0
+    );
+
+
+/* =========================
+   EXAMS
+========================= */
+
+let exams =
+
+    JSON.parse(
+        localStorage.getItem(
+            "agrimExams"
+        ) || "[]"
+    );
+
+
+function daysRemaining(date){
+
+    const target =
+        new Date(
+            date + "T23:59:59"
+        );
+
+
+    return Math.ceil(
+        (target - new Date()) /
+        86400000
+    );
+
+}
+
+
+function renderExam(){
+
+    const list =
+        $("examList");
+
+
+    list.innerHTML = "";
+
+
+    const sorted =
+
+        [...exams]
+        .sort(
+            (a,b) =>
+                a.date.localeCompare(
+                    b.date
+                )
+        );
+
+
+    const upcoming =
+
+        sorted.filter(
+            e =>
+                daysRemaining(
+                    e.date
+                ) >= 0
+        );
+
+
+    if(upcoming.length){
+
+        const e =
+            upcoming[0];
+
+
+        const d =
+            daysRemaining(
+                e.date
+            );
+
+
+        $("countValue").textContent =
+            d;
+
+
+        $("countLabel").textContent =
+
+            `${e.name} • ${
+                new Date(
+                    e.date +
+                    "T00:00:00"
+                ).toLocaleDateString(
+                    [],
+                    {
+                        day:"numeric",
+                        month:"short",
+                        year:"numeric"
+                    }
+                )
+            }`;
+
+    }
+
+    else{
+
+        $("countValue").textContent =
+            "—";
+
+        $("countLabel").textContent =
+            "No upcoming exams";
+
+    }
+
+
+    if(!sorted.length){
+
+        list.innerHTML = `
+
+            <div class="music-note">
+
+                No exams saved yet.
+                Add up to 10 exams.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    sorted
+        .slice(0,10)
+        .forEach(
+            e => {
+
+                const d =
+                    daysRemaining(
+                        e.date
+                    );
+
+
+                const item =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                item.className =
+                    "exam-item";
+
+
+                if(
+                    upcoming[0] &&
+                    upcoming[0].name ===
+                        e.name &&
+                    upcoming[0].date ===
+                        e.date
+                ){
+
+                    item.classList.add(
+                        "exam-focus"
+                    );
+
+                }
+
+
+                item.innerHTML = `
+
+                    <div class="exam-main">
+
+                        <div
+                            class="exam-name">
+                        </div>
+
+                        <div
+                            class="exam-date">
+                        </div>
+
+                    </div>
+
+
+                    <div class="exam-days">
+
+                        ${
+                            d < 0
+                                ? "Passed"
+                                : d
+                        }
+
+                        <span>
+                            ${d < 0
+                                ? ""
+                                : "days"}
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="exam-delete">
+
+                        ✕
+
+                    </button>
+
+                `;
+
+
+                item.querySelector(
+                    ".exam-name"
+                ).textContent =
+                    e.name;
+
+
+                item.querySelector(
+                    ".exam-date"
+                ).textContent =
+
+                    new Date(
+                        e.date +
+                        "T00:00:00"
+                    ).toLocaleDateString(
+                        [],
+                        {
+                            weekday:"short",
+                            day:"numeric",
+                            month:"short",
+                            year:"numeric"
+                        }
+                    );
+
+
+                item.querySelector(
+                    ".exam-delete"
+                ).onclick = () => {
+
+                    exams.splice(
+                        exams.indexOf(e),
+                        1
+                    );
+
+
+                    localStorage.setItem(
+                        "agrimExams",
+                        JSON.stringify(exams)
+                    );
+
+
+                    renderExam();
+
+                };
+
+
+                list.appendChild(
+                    item
+                );
+
+            }
+        );
+
+}
+
+
+$("saveExam").onclick = () => {
+
+    const name =
+
+        $("examName")
+        .value
+        .trim() || "Exam";
+
+
+    const date =
+        $("examDate").value;
+
+
+    if(!date)
+        return;
+
+
+    if(
+        exams.length >= 10
+    ){
+
+        alert(
+            "You can save up to 10 exams. Delete one first to add another."
+        );
+
+        return;
+
+    }
+
+
+    exams.push({
+
+        name:name,
+
+        date:date,
+
+        id:Date.now()
+
+    });
+
+
+    localStorage.setItem(
+        "agrimExams",
+        JSON.stringify(exams)
+    );
+
+
+    $("examName").value = "";
+
+    $("examDate").value = "";
+
+
+    renderExam();
+
+};
+
+
+/* =========================
+   MAIN LOOP
+========================= */
+
+setInterval(
+    () => {
+
+        updateClock();
+
+
+        /* STUDY TIMER */
+
+        if(studying){
+
+            const now =
+                Date.now();
+
+
+            const e =
+
+                Math.floor(
+                    (now - lastTime) /
+                    1000
+                );
+
+
+            if(e > 0){
+
+                studySeconds += e;
+
+
+                lastTime +=
+                    e * 1000;
+
+
+                localStorage.setItem(
+                    "agrimStudyTime",
+                    studySeconds
+                );
+
+
+                markStudyDay();
+
+
+                renderStudy();
+
+                renderStreak();
+
+            }
+
+        }
+
+
+        /* POMODORO LIVE COUNTDOWN */
+
+        if(pomRunning){
+
+            const now =
+                Date.now();
+
+
+            const e =
+
+                Math.floor(
+                    (now - lastPomTick) /
+                    1000
+                );
+
+
+            if(e > 0){
+
+                pomSeconds =
+                    Math.max(
+                        0,
+                        pomSeconds - e
+                    );
+
+
+                lastPomTick +=
+                    e * 1000;
+
+
+                localStorage.setItem(
+                    "pomSeconds",
+                    pomSeconds
+                );
+
+
+                renderPom();
+
+
+                /* SWITCH FOCUS/BREAK */
+
+                if(
+                    pomSeconds === 0
+                ){
+
+                    pomRunning = false;
+
+
+                    alert(
+                        pomFocus
+
+                        ?
+
+                        "Focus session complete! Time for a break."
+
+                        :
+
+                        "Break complete! Back to focus."
+                    );
+
+
+                    pomFocus =
+                        !pomFocus;
+
+
+                    pomSeconds =
+
+                        (
+                            pomFocus
+
+                                ?
+
+                            Number(
+                                $("customRange")
+                                .value
+                            )
+
+                                :
+
+                            5
+
+                        ) * 60;
+
+
+                    localStorage.setItem(
+                        "pomSeconds",
+                        pomSeconds
+                    );
+
+
+                    renderPom();
+
+                }
+
+            }
+
+        }
+
+
+        renderExam();
+
+    },
+
+    250
+);
+
+
+/* =========================
+   SPOTIFY PLAYLIST
+========================= */
+
+$("loadPlaylist").onclick = () => {
+
+    const url =
+        $("playlistInput")
+        .value
+        .trim();
+
+
+    const m =
+        url.match(
+            /playlist\/([A-Za-z0-9]+)/
+        );
+
+
+    if(!m){
+
+        alert(
+            "Please paste a valid Spotify playlist URL."
+        );
+
+        return;
+
+    }
+
+
+    $("spotify").src =
+
+        `https://open.spotify.com/embed/playlist/${m[1]}?utm_source=generator`;
+
+};
+
+
+/* =========================
+   INITIALIZE
+========================= */
+
+updateClock();
+
+renderStudy();
+
+renderPom();
+
+renderTasks();
+
+renderStreak();
+
+renderExam();
+
 </script>
+
 </body>
 </html>
