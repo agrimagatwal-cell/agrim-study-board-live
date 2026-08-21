@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 
 <title>Agrim Agarwal Study Board</title>
+
+<!-- FAVICON -->
+<link rel="icon" type="image/png" href="logo.png">
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -62,6 +66,12 @@ body{
     filter:
         drop-shadow(0 0 8px #ffd700)
         drop-shadow(0 0 20px #ff00aa55);
+
+    transition:.3s;
+}
+
+.logo:hover{
+    transform:scale(1.08);
 }
 
 .title{
@@ -100,7 +110,7 @@ body{
     opacity:.7;
 }
 
-/* NAVIGATION */
+/* NAV */
 
 .nav{
     display:flex;
@@ -196,19 +206,15 @@ button:hover{
         inset 0 1px #ffffff15;
 }
 
-/* ZONE BADGE */
+/* BADGE */
 
 .zone-badge{
     text-align:center;
-
     margin:10px auto;
-
     padding:8px 14px;
-
     border-radius:20px;
 
     background:#00e5ff18;
-
     border:1px solid #00e5ff55;
 
     width:max-content;
@@ -222,9 +228,7 @@ button:hover{
     max-width:100%;
 
     border-radius:50%;
-
     margin:auto;
-
     position:relative;
 
     background:
@@ -242,18 +246,21 @@ button:hover{
         inset 0 0 30px #000;
 }
 
+.clock::before{
+    content:"";
+    position:absolute;
+    inset:-3px;
+    border-radius:50%;
+    border:2px solid #00e5ff;
+}
+
 .number{
     position:absolute;
-
     font-size:18px;
     font-weight:700;
-
     width:32px;
-
     text-align:center;
-
-    transform:
-        translate(-50%,-50%);
+    transform:translate(-50%,-50%);
 }
 
 .n12{left:50%;top:8%}
@@ -275,11 +282,10 @@ button:hover{
     bottom:50%;
 
     transform-origin:bottom center;
-
-    transform:
-        translateX(-50%);
+    transform:translateX(-50%);
 
     border-radius:10px;
+    z-index:5;
 }
 
 .hour{
@@ -307,56 +313,44 @@ button:hover{
     height:18px;
 
     border-radius:50%;
-
     background:#ffd700;
 
     left:50%;
     top:50%;
 
-    transform:
-        translate(-50%,-50%);
+    transform:translate(-50%,-50%);
 
-    box-shadow:
-        0 0 12px #ffd700;
+    box-shadow:0 0 12px #ffd700;
+    z-index:10;
 }
 
-/* DIGITAL CLOCK */
+/* DIGITAL */
 
 .digital{
     text-align:center;
-
     font-size:34px;
-
     font-weight:700;
-
     margin-top:16px;
 }
 
 .label{
     text-align:center;
-
     font-size:11px;
-
     letter-spacing:3px;
-
     opacity:.55;
 }
 
-/* TIMER */
+/* TIMERS */
 
 .study-title{
     text-align:center;
-
     margin-top:20px;
-
     opacity:.7;
 }
 
 .timer{
     text-align:center;
-
     font-size:50px;
-
     font-weight:800;
 
     background:
@@ -370,19 +364,16 @@ button:hover{
 
     -webkit-background-clip:text;
     background-clip:text;
-
     color:transparent;
+
+    font-variant-numeric:tabular-nums;
 }
 
 .buttons{
     display:flex;
-
     justify-content:center;
-
     gap:10px;
-
     flex-wrap:wrap;
-
     margin-top:14px;
 }
 
@@ -391,19 +382,15 @@ button:hover{
 .input,
 .task{
     width:100%;
-
     padding:12px;
 
     border-radius:10px;
-
     border:1px solid #ffffff22;
 
     background:#0005;
-
     color:white;
 
     margin-top:10px;
-
     outline:none;
 }
 
@@ -416,17 +403,13 @@ button:hover{
 
 .music-title{
     text-align:center;
-
     font-size:25px;
 }
 
 .spotify{
     width:100%;
-
     height:380px;
-
     border:0;
-
     border-radius:15px;
 }
 
@@ -434,21 +417,17 @@ button:hover{
 
 .hero{
     text-align:center;
-
     padding:50px 20px;
 }
 
 .focus-card{
     max-width:700px;
-
     margin:auto;
 }
 
 .focus-timer{
     font-size:85px;
-
     font-weight:800;
-
     margin:15px 0;
 
     background:
@@ -461,40 +440,31 @@ button:hover{
         );
 
     -webkit-background-clip:text;
-
     background-clip:text;
-
     color:transparent;
+
+    font-variant-numeric:tabular-nums;
 }
 
 /* STATS */
 
 .stats{
     display:grid;
-
-    grid-template-columns:
-        repeat(3,1fr);
-
+    grid-template-columns:repeat(3,1fr);
     gap:14px;
 }
 
 .stat{
     padding:20px;
-
     border-radius:18px;
-
     background:#ffffff0c;
-
     text-align:center;
-
     border:1px solid #ffffff15;
 }
 
 .stat b{
     display:block;
-
     font-size:28px;
-
     margin-top:5px;
 }
 
@@ -502,7 +472,6 @@ button:hover{
 
 .chart-wrap{
     height:360px;
-
     margin-top:25px;
 }
 
@@ -510,9 +479,7 @@ button:hover{
 
 .exam-row{
     display:flex;
-
     gap:8px;
-
     margin:8px 0;
 }
 
@@ -526,23 +493,18 @@ button:hover{
 
 .exam{
     padding:10px;
-
     background:#ffffff0b;
-
     border-radius:10px;
-
     margin:7px 0;
 
     display:flex;
-
     justify-content:space-between;
-
     align-items:center;
+    gap:10px;
 }
 
 .small{
     font-size:12px;
-
     opacity:.6;
 }
 
@@ -581,7 +543,6 @@ button:hover{
 
 <div class="container">
 
-
 <!-- HEADER -->
 
 <header class="header">
@@ -607,25 +568,20 @@ button:hover{
 
 <nav class="nav">
 
-<button
-    data-page="study"
-    class="active">
-    🧠 Study Zone
+<button data-page="study" class="active">
+🧠 Study Zone
 </button>
 
-<button
-    data-page="music">
-    🎵 Music + Study
+<button data-page="music">
+🎵 Music + Study
 </button>
 
-<button
-    data-page="deep">
-    🔥 Deep Focus
+<button data-page="deep">
+🔥 Deep Focus
 </button>
 
-<button
-    data-page="analytics">
-    📊 Analytics
+<button data-page="analytics">
+📊 Analytics
 </button>
 
 </nav>
@@ -635,12 +591,9 @@ button:hover{
      STUDY ZONE
 ================================================== -->
 
-<section
-    id="study"
-    class="page active">
+<section id="study" class="page active">
 
 <div class="grid">
-
 
 <!-- CLOCK -->
 
@@ -649,7 +602,6 @@ button:hover{
 <div class="zone-badge">
 🧠 NORMAL STUDY ZONE
 </div>
-
 
 <div class="clock">
 
@@ -666,47 +618,29 @@ button:hover{
 <div class="number n10">10</div>
 <div class="number n11">11</div>
 
-<div
-    class="hand hour"
-    id="hour">
-</div>
-
-<div
-    class="hand minute"
-    id="minute">
-</div>
-
-<div
-    class="hand second"
-    id="second">
-</div>
+<div class="hand hour" id="hour"></div>
+<div class="hand minute" id="minute"></div>
+<div class="hand second" id="second"></div>
 
 <div class="dot"></div>
 
 </div>
 
-
-<div
-    class="digital"
-    id="digital">
-    --:--:--
+<div class="digital" id="digital">
+--:--:--
 </div>
 
 <div class="label">
 CURRENT TIME
 </div>
 
-
 <div class="study-title">
 NORMAL STUDY TIME
 </div>
 
-<div
-    class="timer"
-    id="mainTimer">
-    00:00:00
+<div class="timer" id="mainTimer">
+00:00:00
 </div>
-
 
 <div class="buttons">
 
@@ -714,9 +648,7 @@ NORMAL STUDY TIME
 ▶ START STUDY
 </button>
 
-<button
-    class="secondary"
-    id="mainReset">
+<button class="secondary" id="mainReset">
 ↻ RESET
 </button>
 
@@ -725,7 +657,7 @@ NORMAL STUDY TIME
 </div>
 
 
-<!-- TASK + POMODORO -->
+<!-- TASK + POMODORO + EXAMS -->
 
 <div class="card">
 
@@ -739,17 +671,13 @@ NORMAL STUDY TIME
     placeholder="Current task / chapter"
 >
 
-
 <div class="study-title">
-POMODORO
+🍅 POMODORO
 </div>
 
-<div
-    class="timer"
-    id="pom">
-    25:00
+<div class="timer" id="pom">
+25:00
 </div>
-
 
 <div class="buttons">
 
@@ -757,9 +685,7 @@ POMODORO
 ▶ START
 </button>
 
-<button
-    class="secondary"
-    id="pomReset">
+<button class="secondary" id="pomReset">
 ↻ RESET
 </button>
 
@@ -790,10 +716,7 @@ POMODORO
 
 </div>
 
-<div
-    class="exam-list"
-    id="exams">
-</div>
+<div class="exam-list" id="exams"></div>
 
 </div>
 
@@ -803,9 +726,7 @@ POMODORO
 <div class="buttons">
 
 <button data-go="music">
-
 🎵 MOVE TO MUSIC + STUDY ZONE →
-
 </button>
 
 </div>
@@ -817,12 +738,9 @@ POMODORO
      MUSIC + STUDY
 ================================================== -->
 
-<section
-    id="music"
-    class="page">
+<section id="music" class="page">
 
 <div class="grid">
-
 
 <div class="card">
 
@@ -834,23 +752,18 @@ POMODORO
 Study Music
 </h2>
 
-
 <iframe
     id="spotify"
     class="spotify"
-
     src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator"
-
     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
 </iframe>
-
 
 <input
     class="input"
     id="playlist"
     placeholder="Paste Spotify playlist link"
 >
-
 
 <div class="buttons">
 
@@ -863,20 +776,15 @@ Study Music
 </div>
 
 
-<div
-    class="card"
-    style="text-align:center">
+<div class="card" style="text-align:center">
 
 <h2>
 🎵 Music Study Timer
 </h2>
 
-<div
-    class="timer"
-    id="musicTimer">
-    00:00:00
+<div class="timer" id="musicTimer">
+00:00:00
 </div>
-
 
 <div class="buttons">
 
@@ -884,18 +792,14 @@ Study Music
 ▶ START
 </button>
 
-<button
-    class="secondary"
-    id="musicReset">
+<button class="secondary" id="musicReset">
 ↻ RESET
 </button>
 
 </div>
 
-
 <p class="small">
-Music + Study time is recorded separately
-in Analytics.
+Music + Study time is recorded separately in Analytics.
 </p>
 
 </div>
@@ -906,17 +810,11 @@ in Analytics.
 <div class="buttons">
 
 <button data-go="deep">
-
 🔥 MOVE TO DEEP FOCUSED STUDY ZONE →
-
 </button>
 
-<button
-    class="secondary"
-    data-go="study">
-
+<button class="secondary" data-go="study">
 ← STUDY ZONE
-
 </button>
 
 </div>
@@ -928,25 +826,17 @@ in Analytics.
      DEEP FOCUS
 ================================================== -->
 
-<section
-    id="deep"
-    class="page">
+<section id="deep" class="page">
 
-
-<div
-    class="card focus-card hero">
+<div class="card focus-card hero">
 
 <div class="zone-badge">
-
 🔥 DEEP FOCUSED STUDY ZONE
-
 </div>
-
 
 <div class="small">
 CURRENT TASK
 </div>
-
 
 <input
     class="task"
@@ -954,55 +844,36 @@ CURRENT TASK
     placeholder="What are you focusing on?"
 >
 
-
-<div
-    class="focus-timer"
-    id="deepTimer">
-    50:00
+<div class="focus-timer" id="deepTimer">
+50:00
 </div>
-
 
 <div class="buttons">
 
 <button id="deepStart">
-
 ▶ START DEEP FOCUS
-
 </button>
 
-<button
-    class="secondary"
-    id="deepReset">
-
+<button class="secondary" id="deepReset">
 ↻ RESET
-
 </button>
 
 </div>
 
-
 <p>
-Distraction-free mode •
-Deep Focus time is tracked separately.
+Distraction-free mode • Deep Focus time is tracked separately.
 </p>
 
 </div>
 
-
 <div class="buttons">
 
 <button data-go="analytics">
-
 📊 VIEW STUDY ANALYTICS →
-
 </button>
 
-<button
-    class="secondary"
-    data-go="music">
-
+<button class="secondary" data-go="music">
 ← MUSIC + STUDY
-
 </button>
 
 </div>
@@ -1014,58 +885,37 @@ Deep Focus time is tracked separately.
      ANALYTICS
 ================================================== -->
 
-<section
-    id="analytics"
-    class="page">
-
+<section id="analytics" class="page">
 
 <div class="card">
 
 <h2 style="text-align:center">
-
 📊 Study Analytics
-
 </h2>
-
 
 <div class="stats">
 
+<div class="stat">
+🧠 Normal Study
+<b id="normalTotal">0m</b>
+</div>
 
 <div class="stat">
-
 🔥 Deep Focus
-
-<b id="deepTotal">
-0m
-</b>
-
+<b id="deepTotal">0m</b>
 </div>
 
-
 <div class="stat">
-
 🎵 Music + Study
-
-<b id="musicTotal">
-0m
-</b>
+<b id="musicTotal">0m</b>
+</div>
 
 </div>
 
-
-<div class="stat">
-
-🧠 Total Tracked
-
-<b id="allTotal">
-0m
-</b>
-
+<div class="stat" style="margin-top:14px">
+📚 TOTAL STUDY
+<b id="allTotal">0m</b>
 </div>
-
-
-</div>
-
 
 <div class="chart-wrap">
 
@@ -1073,31 +923,21 @@ Deep Focus time is tracked separately.
 
 </div>
 
-
 <p class="small">
-
-Daily tracked hours •
-Deep Focus + Music + Study.
-
+Daily tracked hours • Normal + Deep Focus + Music + Study.
+<br>
 Data is stored locally in this browser.
-
 </p>
-
 
 <div class="buttons">
 
-<button
-    class="danger"
-    id="clearData">
-
+<button class="danger" id="clearData">
 ⚠ CLEAR ANALYTICS DATA
-
 </button>
 
 </div>
 
 </div>
-
 
 <div class="buttons">
 
@@ -1117,14 +957,13 @@ Data is stored locally in this browser.
 
 </section>
 
-
 </div>
 
 
 <script>
 
 /* ==================================================
-   BASIC HELPERS
+   HELPERS
 ================================================== */
 
 const $ = id =>
@@ -1133,10 +972,19 @@ const $ = id =>
 
 function today(){
 
-    return new Date()
-        .toISOString()
-        .slice(0,10);
+    const d = new Date();
 
+    const year = d.getFullYear();
+
+    const month =
+        String(d.getMonth()+1)
+        .padStart(2,"0");
+
+    const day =
+        String(d.getDate())
+        .padStart(2,"0");
+
+    return `${year}-${month}-${day}`;
 }
 
 
@@ -1154,13 +1002,9 @@ function formatTime(seconds){
         seconds % 60;
 
     return [
-
         String(h).padStart(2,"0"),
-
         String(m).padStart(2,"0"),
-
         String(s).padStart(2,"0")
-
     ].join(":");
 
 }
@@ -1171,9 +1015,8 @@ function formatTime(seconds){
 ================================================== */
 
 let currentPage =
-    localStorage.getItem(
-        "agrimStudyPage"
-    ) || "study";
+    localStorage.getItem("agrimStudyPage")
+    || "study";
 
 
 function go(page){
@@ -1181,12 +1024,12 @@ function go(page){
     document
         .querySelectorAll(".page")
         .forEach(
-            p => p.classList.remove("active")
+            p =>
+            p.classList.remove("active")
         );
 
 
-    $(page)
-        .classList.add("active");
+    $(page).classList.add("active");
 
 
     document
@@ -1210,9 +1053,7 @@ function go(page){
 
 
     if(page === "analytics"){
-
         drawChart();
-
     }
 
 }
@@ -1242,24 +1083,19 @@ document
 
 function updateClock(){
 
-    const now =
-        new Date();
-
+    const now = new Date();
 
     const seconds =
         now.getSeconds();
 
-
     const minutes =
         now.getMinutes();
-
 
     const hours =
         now.getHours() % 12;
 
 
     $("digital").textContent =
-
         now.toLocaleTimeString(
             [],
             {
@@ -1272,21 +1108,15 @@ function updateClock(){
 
 
     $("second").style.transform =
-
-        `translateX(-50%)
-         rotate(${seconds * 6}deg)`;
+        `translateX(-50%) rotate(${seconds*6}deg)`;
 
 
     $("minute").style.transform =
-
-        `translateX(-50%)
-         rotate(${minutes * 6 + seconds * .1}deg)`;
+        `translateX(-50%) rotate(${minutes*6 + seconds*.1}deg)`;
 
 
     $("hour").style.transform =
-
-        `translateX(-50%)
-         rotate(${hours * 30 + minutes * .5}deg)`;
+        `translateX(-50%) rotate(${hours*30 + minutes*.5}deg)`;
 
 }
 
@@ -1296,7 +1126,6 @@ function updateClock(){
 ================================================== */
 
 let zoneData =
-
     JSON.parse(
         localStorage.getItem(
             "agrimZoneData"
@@ -1314,31 +1143,33 @@ function saveData(){
 }
 
 
-function addStudyData(
-    zone,
-    seconds
-){
+function addStudyData(zone,seconds){
 
-    const date =
-        today();
+    const date = today();
 
 
     if(!zoneData[date]){
 
         zoneData[date] = {
-
-            deep:0,
+            normal:0,
             music:0,
-            normal:0
-
+            deep:0
         };
 
     }
 
 
-    zoneData[date][zone] +=
-        seconds;
+    if(
+        typeof zoneData[date][zone]
+        !== "number"
+    ){
 
+        zoneData[date][zone] = 0;
+
+    }
+
+
+    zoneData[date][zone] += seconds;
 
     saveData();
 
@@ -1346,48 +1177,20 @@ function addStudyData(
 
 
 /* ==================================================
-   NORMAL STUDY TIMER
+   TIMER STATES
 ================================================== */
 
 let normalTime = 0;
-
 let normalRunning = false;
 
-
-/* ==================================================
-   MUSIC STUDY TIMER
-================================================== */
-
 let musicTime = 0;
-
 let musicRunning = false;
 
-
-/* ==================================================
-   DEEP FOCUS TIMER
-================================================== */
-
 let deepTime = 50 * 60;
-
 let deepRunning = false;
 
-
-/* ==================================================
-   POMODORO
-================================================== */
-
-let pomodoro =
-    25 * 60;
-
+let pomodoro = 25 * 60;
 let pomRunning = false;
-
-
-/* ==================================================
-   LAST UPDATE
-================================================== */
-
-let lastUpdate =
-    Date.now();
 
 
 /* ==================================================
@@ -1405,17 +1208,13 @@ function renderTimers(){
 
 
     const pm =
-        Math.floor(
-            pomodoro / 60
-        );
-
+        Math.floor(pomodoro / 60);
 
     const ps =
         pomodoro % 60;
 
 
     $("pom").textContent =
-
         String(pm).padStart(2,"0")
         + ":"
         +
@@ -1423,17 +1222,13 @@ function renderTimers(){
 
 
     const dm =
-        Math.floor(
-            deepTime / 60
-        );
-
+        Math.floor(deepTime / 60);
 
     const ds =
         deepTime % 60;
 
 
     $("deepTimer").textContent =
-
         String(dm).padStart(2,"0")
         + ":"
         +
@@ -1460,6 +1255,8 @@ function(){
 
 };
 
+
+/* RESET NORMAL */
 
 $("mainReset").onclick =
 function(){
@@ -1517,6 +1314,11 @@ function(){
 $("deepStart").onclick =
 function(){
 
+    if(deepTime <= 0){
+        deepTime = 50 * 60;
+    }
+
+
     deepRunning =
         !deepRunning;
 
@@ -1532,8 +1334,7 @@ function(){
 $("deepReset").onclick =
 function(){
 
-    deepTime =
-        50 * 60;
+    deepTime = 50 * 60;
 
     deepRunning = false;
 
@@ -1552,6 +1353,11 @@ function(){
 $("pomStart").onclick =
 function(){
 
+    if(pomodoro <= 0){
+        pomodoro = 25 * 60;
+    }
+
+
     pomRunning =
         !pomRunning;
 
@@ -1567,8 +1373,7 @@ function(){
 $("pomReset").onclick =
 function(){
 
-    pomodoro =
-        25 * 60;
+    pomodoro = 25 * 60;
 
     pomRunning = false;
 
@@ -1649,7 +1454,6 @@ function(){
 
 
     $("spotify").src =
-
         "https://open.spotify.com/embed/playlist/"
         +
         match[1]
@@ -1664,7 +1468,6 @@ function(){
 ================================================== */
 
 let exams =
-
     JSON.parse(
         localStorage.getItem(
             "agrimExams"
@@ -1674,9 +1477,7 @@ let exams =
 
 function renderExams(){
 
-    const list =
-        $("exams");
-
+    const list = $("exams");
 
     list.innerHTML = "";
 
@@ -1685,31 +1486,62 @@ function renderExams(){
         (exam,index)=>{
 
             const examDate =
-                new Date(exam.date);
+                new Date(
+                    exam.date + "T00:00:00"
+                );
 
 
-            const now =
-                new Date();
+            const now = new Date();
 
 
-            const days =
+            const todayDate =
+                new Date(
+                    now.getFullYear(),
+                    now.getMonth(),
+                    now.getDate()
+                );
 
+
+            const diff =
                 Math.ceil(
                     (
-                        examDate - now
-                    ) /
-                    86400000
+                        examDate -
+                        todayDate
+                    ) / 86400000
                 );
 
 
             const div =
-                document.createElement(
-                    "div"
-                );
+                document.createElement("div");
 
 
-            div.className =
-                "exam";
+            div.className = "exam";
+
+
+            let countdown;
+
+
+            if(diff < 0){
+
+                countdown = "Passed";
+
+            }
+            else if(diff === 0){
+
+                countdown = "🔥 TODAY";
+
+            }
+            else if(diff === 1){
+
+                countdown = "⚡ TOMORROW";
+
+            }
+            else{
+
+                countdown =
+                    diff + " days left";
+
+            }
 
 
             div.innerHTML = `
@@ -1717,25 +1549,18 @@ function renderExams(){
                 <span>
 
                     📅 <b>
-                    ${exam.name}
+                    ${escapeHTML(exam.name)}
                     </b>
 
                     <br>
 
                     <small>
-
                     ${exam.date}
                     •
-                    ${
-                        days < 0
-                        ? "Passed"
-                        : days + " days left"
-                    }
-
+                    ${countdown}
                     </small>
 
                 </span>
-
 
                 <button
                     class="danger"
@@ -1756,13 +1581,22 @@ function renderExams(){
 }
 
 
+function escapeHTML(text){
+
+    const div =
+        document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+
+}
+
+
 window.deleteExam =
 function(index){
 
-    exams.splice(
-        index,
-        1
-    );
+    exams.splice(index,1);
 
 
     localStorage.setItem(
@@ -1775,6 +1609,8 @@ function(index){
 
 };
 
+
+/* MAX 10 EXAMS */
 
 $("addExam").onclick =
 function(){
@@ -1801,11 +1637,20 @@ function(){
     }
 
 
-    exams.push({
+    if(exams.length >= 10){
 
+        alert(
+            "You can save maximum 10 exams."
+        );
+
+        return;
+
+    }
+
+
+    exams.push({
         name:name,
         date:date
-
     });
 
 
@@ -1816,7 +1661,6 @@ function(){
 
 
     $("examName").value = "";
-
     $("examDate").value = "";
 
 
@@ -1835,30 +1679,38 @@ let chart;
 function drawChart(){
 
     const labels = [];
-
+    const normalHours = [];
     const deepHours = [];
-
     const musicHours = [];
 
 
-    for(
-        let i = 6;
-        i >= 0;
-        i--
-    ){
+    for(let i=6;i>=0;i--){
 
-        const d =
-            new Date();
-
+        const d = new Date();
 
         d.setDate(
-            d.getDate() - i
+            d.getDate()-i
         );
 
 
+        const year =
+            d.getFullYear();
+
+
+        const month =
+            String(
+                d.getMonth()+1
+            ).padStart(2,"0");
+
+
+        const day =
+            String(
+                d.getDate()
+            ).padStart(2,"0");
+
+
         const key =
-            d.toISOString()
-             .slice(0,10);
+            `${year}-${month}-${day}`;
 
 
         const value =
@@ -1866,7 +1718,15 @@ function drawChart(){
 
 
         labels.push(
-            key.slice(5)
+            `${month}/${day}`
+        );
+
+
+        normalHours.push(
+            (
+                (value.normal || 0)
+                / 3600
+            ).toFixed(2)
         );
 
 
@@ -1889,9 +1749,7 @@ function drawChart(){
 
 
     if(chart){
-
         chart.destroy();
-
     }
 
 
@@ -1909,29 +1767,21 @@ function drawChart(){
                     datasets:[
 
                         {
-
-                            label:
-                                "Deep Focus (hours)",
-
-                            data:
-                                deepHours,
-
-                            backgroundColor:
-                                "#ff4f81"
-
+                            label:"Normal Study",
+                            data:normalHours,
+                            backgroundColor:"#ffd700"
                         },
 
                         {
+                            label:"Deep Focus",
+                            data:deepHours,
+                            backgroundColor:"#ff4f81"
+                        },
 
-                            label:
-                                "Music + Study (hours)",
-
-                            data:
-                                musicHours,
-
-                            backgroundColor:
-                                "#00e5ff"
-
+                        {
+                            label:"Music + Study",
+                            data:musicHours,
+                            backgroundColor:"#00e5ff"
                         }
 
                     ]
@@ -1954,7 +1804,13 @@ function drawChart(){
 
                             stacked:true,
 
-                            beginAtZero:true
+                            beginAtZero:true,
+
+                            title:{
+                                display:true,
+                                text:"Hours",
+                                color:"#fff"
+                            }
 
                         }
 
@@ -1963,11 +1819,9 @@ function drawChart(){
                     plugins:{
 
                         legend:{
-
                             labels:{
                                 color:"#fff"
                             }
-
                         }
 
                     }
@@ -1978,14 +1832,17 @@ function drawChart(){
         );
 
 
+    let normalTotal = 0;
     let deepTotal = 0;
-
     let musicTotal = 0;
 
 
     Object.values(zoneData)
         .forEach(
-            day => {
+            day=>{
+
+                normalTotal +=
+                    day.normal || 0;
 
                 deepTotal +=
                     day.deep || 0;
@@ -1995,6 +1852,10 @@ function drawChart(){
 
             }
         );
+
+
+    $("normalTotal").textContent =
+        formatTime(normalTotal);
 
 
     $("deepTotal").textContent =
@@ -2007,6 +1868,7 @@ function drawChart(){
 
     $("allTotal").textContent =
         formatTime(
+            normalTotal +
             deepTotal +
             musicTotal
         );
@@ -2039,8 +1901,12 @@ function(){
 
 
 /* ==================================================
-   MAIN LOOP
+   MAIN TIMER LOOP
 ================================================== */
+
+let lastUpdate =
+    Date.now();
+
 
 setInterval(
 function(){
@@ -2052,6 +1918,13 @@ function(){
         Date.now();
 
 
+    /*
+       IMPORTANT:
+       Calculate elapsed time from the
+       previous loop instead of relying
+       on exactly 250ms intervals.
+    */
+
     const elapsed =
         Math.floor(
             (
@@ -2061,125 +1934,137 @@ function(){
         );
 
 
-    if(elapsed > 0){
+    if(elapsed <= 0){
+        return;
+    }
 
 
-        /* NORMAL */
+    /*
+       NORMAL STUDY
+    */
 
-        if(normalRunning){
+    if(normalRunning){
 
-            normalTime +=
-                elapsed;
+        normalTime += elapsed;
 
-
-            addStudyData(
-                "normal",
-                elapsed
-            );
-
-        }
-
-
-        /* MUSIC */
-
-        if(musicRunning){
-
-            musicTime +=
-                elapsed;
-
-
-            addStudyData(
-                "music",
-                elapsed
-            );
-
-        }
-
-
-        /* DEEP */
-
-        if(deepRunning){
-
-            deepTime =
-                Math.max(
-                    0,
-                    deepTime -
-                    elapsed
-                );
-
-
-            addStudyData(
-                "deep",
-                elapsed
-            );
-
-
-            if(
-                deepTime === 0
-            ){
-
-                deepRunning =
-                    false;
-
-
-                $("deepStart").textContent =
-                    "▶ START DEEP FOCUS";
-
-
-                alert(
-                    "🔥 DEEP FOCUS SESSION COMPLETE!"
-                );
-
-            }
-
-        }
-
-
-        /* POMODORO */
-
-        if(pomRunning){
-
-            pomodoro--;
-
-            if(
-                pomodoro <= 0
-            ){
-
-                pomodoro =
-                    25 * 60;
-
-
-                pomRunning =
-                    false;
-
-
-                $("pomStart").textContent =
-                    "▶ START";
-
-
-                alert(
-                    "🍅 Pomodoro complete! Take a break."
-                );
-
-            }
-
-        }
-
-
-        lastUpdate +=
-            elapsed * 1000;
-
-
-        renderTimers();
+        addStudyData(
+            "normal",
+            elapsed
+        );
 
     }
 
+
+    /*
+       MUSIC STUDY
+    */
+
+    if(musicRunning){
+
+        musicTime += elapsed;
+
+        addStudyData(
+            "music",
+            elapsed
+        );
+
+    }
+
+
+    /*
+       DEEP FOCUS COUNTDOWN
+    */
+
+    if(deepRunning){
+
+        const before =
+            deepTime;
+
+
+        deepTime =
+            Math.max(
+                0,
+                deepTime -
+                elapsed
+            );
+
+
+        const actualDeepSeconds =
+            before -
+            deepTime;
+
+
+        if(actualDeepSeconds > 0){
+
+            addStudyData(
+                "deep",
+                actualDeepSeconds
+            );
+
+        }
+
+
+        if(deepTime === 0){
+
+            deepRunning = false;
+
+            $("deepStart").textContent =
+                "▶ START DEEP FOCUS";
+
+
+            alert(
+                "🔥 DEEP FOCUS SESSION COMPLETE!"
+            );
+
+        }
+
+    }
+
+
+    /*
+       POMODORO COUNTDOWN
+    */
+
+    if(pomRunning){
+
+        pomodoro =
+            Math.max(
+                0,
+                pomodoro -
+                elapsed
+            );
+
+
+        if(pomodoro === 0){
+
+            pomRunning = false;
+
+            $("pomStart").textContent =
+                "▶ START";
+
+
+            alert(
+                "🍅 Pomodoro complete! Take a break."
+            );
+
+        }
+
+    }
+
+
+    lastUpdate = now;
+
+
+    renderTimers();
+
+
 },
-250);
+250
+);
 
 
 /* ==================================================
-   START
+   INITIALIZE
 ================================================== */
 
 updateClock();
@@ -2189,6 +2074,16 @@ renderTimers();
 renderExams();
 
 go(currentPage);
+
+
+/*
+   Refresh exam countdown every minute
+*/
+
+setInterval(
+    renderExams,
+    60000
+);
 
 </script>
 
