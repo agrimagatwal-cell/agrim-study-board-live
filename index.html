@@ -508,6 +508,108 @@ button:hover{
     opacity:.6;
 }
 
+/* GOALS */
+
+.goal-input-row{
+    display:flex;
+    gap:8px;
+    align-items:stretch;
+    margin-top:10px;
+}
+
+.goal-input-row .task{
+    margin-top:0;
+    flex:1;
+}
+
+.goal-input-row button{
+    white-space:nowrap;
+}
+
+.goal-progress-info{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    margin-top:18px;
+    margin-bottom:7px;
+}
+
+.goal-progress-container{
+    width:100%;
+    height:14px;
+    background:#ffffff12;
+    border:1px solid #ffffff20;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.goal-progress{
+    width:0%;
+    height:100%;
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00e5ff,
+            #9d4edd,
+            #ff4f81,
+            #ffd700
+        );
+
+    transition:width .4s ease;
+}
+
+.goals-list{
+    margin-top:15px;
+}
+
+.goal-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:11px;
+
+    margin:7px 0;
+
+    border-radius:12px;
+
+    background:#ffffff0b;
+    border:1px solid #ffffff15;
+
+    transition:.2s;
+}
+
+.goal-item:hover{
+    background:#ffffff12;
+}
+
+.goal-checkbox{
+    width:18px;
+    height:18px;
+    accent-color:#ffd700;
+    cursor:pointer;
+    flex-shrink:0;
+}
+
+.goal-text{
+    flex:1;
+    word-break:break-word;
+    transition:.2s;
+}
+
+.goal-text.completed{
+    text-decoration:line-through;
+    opacity:.5;
+}
+
+.goal-delete{
+    padding:7px 10px;
+    font-size:11px;
+}
+
 /* MOBILE */
 
 @media(max-width:800px){
@@ -531,6 +633,14 @@ button:hover{
 
     .focus-timer{
         font-size:60px;
+    }
+
+    .goal-input-row{
+        flex-direction:column;
+    }
+
+    .goal-input-row button{
+        width:100%;
     }
 
 }
@@ -657,19 +767,60 @@ NORMAL STUDY TIME
 </div>
 
 
-<!-- TASK + POMODORO + EXAMS -->
+<!-- TODAY'S GOALS + POMODORO + EXAMS -->
 
 <div class="card">
 
 <h2>
-📚 Today's Plan
+🎯 Today's Goals
 </h2>
+
+<div class="goal-input-row">
 
 <input
     class="task"
-    id="task"
-    placeholder="Current task / chapter"
+    id="goalInput"
+    placeholder="Enter today's goal..."
 >
+
+<button id="addGoal">
+＋ ADD GOAL
+</button>
+
+</div>
+
+
+<!-- GOAL PROGRESS -->
+
+<div class="goal-progress-info">
+
+<span>
+🎯 Goal Completion
+</span>
+
+<span id="goalCount">
+0 / 0
+</span>
+
+</div>
+
+<div class="goal-progress-container">
+
+<div
+    class="goal-progress"
+    id="goalProgress">
+</div>
+
+</div>
+
+
+<!-- GOALS LIST -->
+
+<div
+    class="goals-list"
+    id="goalsList">
+</div>
+
 
 <div class="study-title">
 🍅 POMODORO
@@ -1386,25 +1537,250 @@ function(){
 
 
 /* ==================================================
-   TASK SAVING
+   TODAY'S GOALS
 ================================================== */
 
-$("task").value =
-    localStorage.getItem(
-        "agrimCurrentTask"
-    ) || "";
+let goals =
+    JSON.parse(
+        localStorage.getItem(
+            "agrimTodaysGoals"
+        ) || "[]"
+    );
 
 
-$("task").oninput =
-function(){
+function saveGoals(){
 
     localStorage.setItem(
-        "agrimCurrentTask",
-        this.value
+        "agrimTodaysGoals",
+        JSON.stringify(goals)
     );
+
+}
+
+
+function renderGoals(){
+
+    const list =
+        $("goalsList");
+
+    list.innerHTML = "";
+
+
+    let completed = 0;
+
+
+    goals.forEach(
+        (goal,index)=>{
+
+            if(goal.completed){
+                completed++;
+            }
+
+
+            const div =
+                document.createElement("div");
+
+
+            div.className =
+                "goal-item";
+
+
+            const checkbox =
+                document.createElement("input");
+
+
+            checkbox.type =
+                "checkbox";
+
+            checkbox.className =
+                "goal-checkbox";
+
+            checkbox.checked =
+                goal.completed;
+
+
+            checkbox.addEventListener(
+                "change",
+                function(){
+
+                    toggleGoal(index);
+
+                }
+            );
+
+
+            const text =
+                document.createElement("span");
+
+
+            text.className =
+                "goal-text";
+
+
+            text.textContent =
+                goal.text;
+
+
+            if(goal.completed){
+
+                text.classList.add(
+                    "completed"
+                );
+
+            }
+
+
+            const deleteButton =
+                document.createElement("button");
+
+
+            deleteButton.className =
+                "danger goal-delete";
+
+
+            deleteButton.textContent =
+                "✕";
+
+
+            deleteButton.addEventListener(
+                "click",
+                function(){
+
+                    deleteGoal(index);
+
+                }
+            );
+
+
+            div.appendChild(checkbox);
+
+            div.appendChild(text);
+
+            div.appendChild(deleteButton);
+
+            list.appendChild(div);
+
+        }
+    );
+
+
+    const total =
+        goals.length;
+
+
+    const percentage =
+        total === 0
+        ? 0
+        : Math.round(
+            (completed / total) * 100
+        );
+
+
+    $("goalCount").textContent =
+        `${completed} / ${total}`;
+
+
+    $("goalProgress").style.width =
+        percentage + "%";
+
+}
+
+
+/* ADD GOAL */
+
+$("addGoal").onclick =
+function(){
+
+    const input =
+        $("goalInput");
+
+
+    const text =
+        input.value.trim();
+
+
+    if(!text){
+
+        alert(
+            "Please enter a goal."
+        );
+
+        input.focus();
+
+        return;
+
+    }
+
+
+    goals.push({
+
+        text:text,
+
+        completed:false
+
+    });
+
+
+    saveGoals();
+
+    renderGoals();
+
+
+    input.value = "";
+
+    input.focus();
 
 };
 
+
+/* ENTER KEY = ADD GOAL */
+
+$("goalInput").addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Enter"){
+
+            $("addGoal").click();
+
+        }
+
+    }
+);
+
+
+/* COMPLETE / UNCOMPLETE GOAL */
+
+function toggleGoal(index){
+
+    goals[index].completed =
+        !goals[index].completed;
+
+
+    saveGoals();
+
+    renderGoals();
+
+}
+
+
+/* DELETE GOAL */
+
+function deleteGoal(index){
+
+    goals.splice(index,1);
+
+
+    saveGoals();
+
+    renderGoals();
+
+}
+
+
+/* ==================================================
+   DEEP TASK
+================================================== */
 
 $("deepTask").value =
     localStorage.getItem(
@@ -2070,6 +2446,8 @@ function(){
 updateClock();
 
 renderTimers();
+
+renderGoals();
 
 renderExams();
 
