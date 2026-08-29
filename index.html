@@ -450,7 +450,7 @@ button:hover{
 
 .stats{
     display:grid;
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:repeat(4,1fr);
     gap:14px;
 }
 
@@ -686,6 +686,10 @@ button:hover{
 🎵 Music + Study
 </button>
 
+<button data-page="youtube">
+🎙️ YouTube Podcast + Study
+</button>
+
 <button data-page="deep">
 🔥 Deep Focus
 </button>
@@ -880,6 +884,10 @@ NORMAL STUDY TIME
 🎵 MOVE TO MUSIC + STUDY ZONE →
 </button>
 
+<button data-go="youtube">
+🎙️ MOVE TO YOUTUBE PODCAST + STUDY ZONE →
+</button>
+
 </div>
 
 </section>
@@ -960,8 +968,106 @@ Music + Study time is recorded separately in Analytics.
 
 <div class="buttons">
 
+<button data-go="youtube">
+🎙️ MOVE TO YOUTUBE PODCAST + STUDY ZONE →
+</button>
+
+<button class="secondary" data-go="study">
+← STUDY ZONE
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+     YOUTUBE PODCAST + STUDY
+================================================== -->
+
+<section id="youtube" class="page">
+
+<div class="grid">
+
+<div class="card">
+
+<div class="zone-badge">
+🎙️ YOUTUBE PODCAST + STUDY ZONE
+</div>
+
+<h2 class="music-title">
+YouTube Podcast / Study
+</h2>
+
+<iframe
+    id="youtubePlayer"
+    class="spotify"
+    src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+    title="YouTube Podcast / Study"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share"
+    allowfullscreen>
+</iframe>
+
+<input
+    class="input"
+    id="youtubeLink"
+    placeholder="Paste YouTube podcast / study video link"
+>
+
+<div class="buttons">
+
+<button id="loadYoutube">
+🎙️ LOAD & PLAY PODCAST
+</button>
+
+</div>
+
+<p class="small" style="text-align:center">
+Paste a YouTube video or podcast link above and press LOAD & PLAY PODCAST.
+</p>
+
+</div>
+
+
+<div class="card" style="text-align:center">
+
+<h2>
+🎙️ YouTube Study Timer
+</h2>
+
+<div class="timer" id="youtubeTimer">
+00:00:00
+</div>
+
+<div class="buttons">
+
+<button id="youtubeStart">
+▶ START
+</button>
+
+<button class="secondary" id="youtubeReset">
+↻ RESET
+</button>
+
+</div>
+
+<p class="small">
+YouTube Podcast + Study time is recorded separately in Analytics.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="buttons">
+
 <button data-go="deep">
 🔥 MOVE TO DEEP FOCUSED STUDY ZONE →
+</button>
+
+<button class="secondary" data-go="music">
+← MUSIC + STUDY
 </button>
 
 <button class="secondary" data-go="study">
@@ -1023,8 +1129,8 @@ Distraction-free mode • Deep Focus time is tracked separately.
 📊 VIEW STUDY ANALYTICS →
 </button>
 
-<button class="secondary" data-go="music">
-← MUSIC + STUDY
+<button class="secondary" data-go="youtube">
+🎙️ YOUTUBE PODCAST + STUDY
 </button>
 
 </div>
@@ -1061,6 +1167,11 @@ Distraction-free mode • Deep Focus time is tracked separately.
 <b id="musicTotal">0m</b>
 </div>
 
+<div class="stat">
+🎙️ YouTube Podcast + Study
+<b id="youtubeTotal">0m</b>
+</div>
+
 </div>
 
 <div class="stat" style="margin-top:14px">
@@ -1075,7 +1186,7 @@ Distraction-free mode • Deep Focus time is tracked separately.
 </div>
 
 <p class="small">
-Daily tracked hours • Normal + Deep Focus + Music + Study.
+Daily tracked hours • Normal + Deep Focus + Music + YouTube Podcast + Study.
 <br>
 Data is stored locally in this browser.
 </p>
@@ -1098,6 +1209,10 @@ Data is stored locally in this browser.
 
 <button data-go="music">
 🎵 MUSIC ZONE
+</button>
+
+<button data-go="youtube">
+🎙️ YOUTUBE PODCAST + STUDY
 </button>
 
 <button data-go="deep">
@@ -1304,6 +1419,7 @@ function addStudyData(zone,seconds){
         zoneData[date] = {
             normal:0,
             music:0,
+            youtube:0,
             deep:0
         };
 
@@ -1337,6 +1453,9 @@ let normalRunning = false;
 let musicTime = 0;
 let musicRunning = false;
 
+let youtubeTime = 0;
+let youtubeRunning = false;
+
 let deepTime = 50 * 60;
 let deepRunning = false;
 
@@ -1356,6 +1475,10 @@ function renderTimers(){
 
     $("musicTimer").textContent =
         formatTime(musicTime);
+
+
+    $("youtubeTimer").textContent =
+        formatTime(youtubeTime);
 
 
     const pm =
@@ -1454,6 +1577,125 @@ function(){
         "▶ START";
 
     renderTimers();
+
+};
+
+
+/* ==================================================
+   YOUTUBE PODCAST + STUDY
+================================================== */
+
+$("youtubeStart").onclick =
+function(){
+
+    youtubeRunning =
+        !youtubeRunning;
+
+
+    this.textContent =
+        youtubeRunning
+        ? "⏸ PAUSE"
+        : "▶ START";
+
+};
+
+
+$("youtubeReset").onclick =
+function(){
+
+    youtubeTime = 0;
+
+    youtubeRunning = false;
+
+    $("youtubeStart").textContent =
+        "▶ START";
+
+    renderTimers();
+
+};
+
+
+/* LOAD YOUTUBE PODCAST / STUDY VIDEO */
+
+$("loadYoutube").onclick =
+function(){
+
+    const url =
+        $("youtubeLink")
+        .value
+        .trim();
+
+    let videoId = null;
+
+
+    const watchMatch =
+        url.match(
+            /[?&]v=([A-Za-z0-9_-]{11})/
+        );
+
+
+    const shortMatch =
+        url.match(
+            /youtu\.be\/([A-Za-z0-9_-]{11})/
+        );
+
+
+    const embedMatch =
+        url.match(
+            /youtube\.com\/embed\/([A-Za-z0-9_-]{11})/
+        );
+
+
+    const shortsMatch =
+        url.match(
+            /youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/
+        );
+
+
+    if(watchMatch){
+
+        videoId =
+            watchMatch[1];
+
+    }
+
+    else if(shortMatch){
+
+        videoId =
+            shortMatch[1];
+
+    }
+
+    else if(embedMatch){
+
+        videoId =
+            embedMatch[1];
+
+    }
+
+    else if(shortsMatch){
+
+        videoId =
+            shortsMatch[1];
+
+    }
+
+
+    if(!videoId){
+
+        alert(
+            "Please paste a valid YouTube video or podcast URL."
+        );
+
+        return;
+
+    }
+
+
+    $("youtubePlayer").src =
+        "https://www.youtube.com/embed/"
+        + videoId
+        + "?autoplay=1";
 
 };
 
@@ -1565,7 +1807,6 @@ function renderGoals(){
 
     list.innerHTML = "";
 
-
     let completed = 0;
 
 
@@ -1580,14 +1821,12 @@ function renderGoals(){
             const div =
                 document.createElement("div");
 
-
             div.className =
                 "goal-item";
 
 
             const checkbox =
                 document.createElement("input");
-
 
             checkbox.type =
                 "checkbox";
@@ -1612,10 +1851,8 @@ function renderGoals(){
             const text =
                 document.createElement("span");
 
-
             text.className =
                 "goal-text";
-
 
             text.textContent =
                 goal.text;
@@ -1633,10 +1870,8 @@ function renderGoals(){
             const deleteButton =
                 document.createElement("button");
 
-
             deleteButton.className =
                 "danger goal-delete";
-
 
             deleteButton.textContent =
                 "✕";
@@ -1902,16 +2137,19 @@ function renderExams(){
                 countdown = "Passed";
 
             }
+
             else if(diff === 0){
 
                 countdown = "🔥 TODAY";
 
             }
+
             else if(diff === 1){
 
                 countdown = "⚡ TOMORROW";
 
             }
+
             else{
 
                 countdown =
@@ -2025,8 +2263,10 @@ function(){
 
 
     exams.push({
+
         name:name,
         date:date
+
     });
 
 
@@ -2037,6 +2277,7 @@ function(){
 
 
     $("examName").value = "";
+
     $("examDate").value = "";
 
 
@@ -2055,9 +2296,14 @@ let chart;
 function drawChart(){
 
     const labels = [];
+
     const normalHours = [];
+
     const deepHours = [];
+
     const musicHours = [];
+
+    const youtubeHours = [];
 
 
     for(let i=6;i>=0;i--){
@@ -2121,6 +2367,14 @@ function drawChart(){
             ).toFixed(2)
         );
 
+
+        youtubeHours.push(
+            (
+                (value.youtube || 0)
+                / 3600
+            ).toFixed(2)
+        );
+
     }
 
 
@@ -2143,26 +2397,49 @@ function drawChart(){
                     datasets:[
 
                         {
+
                             label:"Normal Study",
+
                             data:normalHours,
+
                             backgroundColor:"#ffd700"
+
                         },
 
                         {
+
                             label:"Deep Focus",
+
                             data:deepHours,
+
                             backgroundColor:"#ff4f81"
+
                         },
 
                         {
+
                             label:"Music + Study",
+
                             data:musicHours,
+
                             backgroundColor:"#00e5ff"
+
+                        },
+
+                        {
+
+                            label:"YouTube Podcast + Study",
+
+                            data:youtubeHours,
+
+                            backgroundColor:"#ff0000"
+
                         }
 
                     ]
 
                 },
+
 
                 options:{
 
@@ -2170,11 +2447,15 @@ function drawChart(){
 
                     maintainAspectRatio:false,
 
+
                     scales:{
 
                         x:{
+
                             stacked:true
+
                         },
+
 
                         y:{
 
@@ -2183,21 +2464,30 @@ function drawChart(){
                             beginAtZero:true,
 
                             title:{
+
                                 display:true,
+
                                 text:"Hours",
+
                                 color:"#fff"
+
                             }
 
                         }
 
                     },
 
+
                     plugins:{
 
                         legend:{
+
                             labels:{
+
                                 color:"#fff"
+
                             }
+
                         }
 
                     }
@@ -2205,12 +2495,17 @@ function drawChart(){
                 }
 
             }
+
         );
 
 
     let normalTotal = 0;
+
     let deepTotal = 0;
+
     let musicTotal = 0;
+
+    let youtubeTotal = 0;
 
 
     Object.values(zoneData)
@@ -2225,6 +2520,9 @@ function drawChart(){
 
                 musicTotal +=
                     day.music || 0;
+
+                youtubeTotal +=
+                    day.youtube || 0;
 
             }
         );
@@ -2242,11 +2540,18 @@ function drawChart(){
         formatTime(musicTotal);
 
 
+    $("youtubeTotal").textContent =
+        formatTime(youtubeTotal);
+
+
     $("allTotal").textContent =
         formatTime(
+
             normalTotal +
             deepTotal +
-            musicTotal
+            musicTotal +
+            youtubeTotal
+
         );
 
 }
@@ -2341,6 +2646,22 @@ function(){
 
         addStudyData(
             "music",
+            elapsed
+        );
+
+    }
+
+
+    /*
+       YOUTUBE PODCAST + STUDY
+    */
+
+    if(youtubeRunning){
+
+        youtubeTime += elapsed;
+
+        addStudyData(
+            "youtube",
             elapsed
         );
 
