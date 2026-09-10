@@ -20,36 +20,173 @@
     box-sizing:border-box;
 }
 
+:root{
+    --gold:#ffd700;
+    --gold2:#ffb700;
+    --cyan:#00e5ff;
+    --pink:#ff4f81;
+    --purple:#9d4edd;
+    --green:#00ff99;
+    --blue:#247cff;
+
+    --bg1:#050816;
+    --bg2:#10152d;
+    --bg3:#160b2d;
+
+    --card:#07101dcc;
+    --text:#ffffff;
+    --muted:#aeb8cc;
+
+    --border:#ffffff22;
+}
+
 body{
     margin:0;
     min-height:100vh;
+
     font-family:'Poppins',sans-serif;
-    color:white;
+    color:var(--text);
 
     background:
-        radial-gradient(circle at 10% 20%,#ff006e55,transparent 28%),
-        radial-gradient(circle at 90% 15%,#00e5ff55,transparent 28%),
-        radial-gradient(circle at 20% 90%,#7b2cff55,transparent 30%),
-        radial-gradient(circle at 85% 85%,#00ff9955,transparent 30%),
-        linear-gradient(135deg,#09001f,#00152d,#18002d,#002b25);
+        radial-gradient(
+            circle at 8% 12%,
+            #00e5ff42,
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 92% 12%,
+            #7b2cff45,
+            transparent 27%
+        ),
+        radial-gradient(
+            circle at 15% 90%,
+            #ff006e38,
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 88% 88%,
+            #00ff9930,
+            transparent 27%
+        ),
+        linear-gradient(
+            135deg,
+            var(--bg1),
+            var(--bg2),
+            var(--bg3),
+            #001c28
+        );
 
     background-size:200% 200%;
-    animation:bgMove 14s ease-in-out infinite alternate;
+    animation:bgMove 18s ease-in-out infinite alternate;
+
     padding:20px;
+
+    overflow-x:hidden;
 }
 
 @keyframes bgMove{
-    0%{background-position:0% 0%}
-    50%{background-position:100% 50%}
-    100%{background-position:0% 100%}
+
+    0%{
+        background-position:0% 0%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 100%;
+    }
+
 }
+
+
+/* ==================================================
+   THEMES
+================================================== */
+
+body.theme-midnight{
+    --gold:#ffd700;
+    --cyan:#00e5ff;
+    --pink:#ff4f81;
+    --purple:#9d4edd;
+
+    --bg1:#050816;
+    --bg2:#10152d;
+    --bg3:#160b2d;
+}
+
+body.theme-ocean{
+    --gold:#ffe066;
+    --cyan:#00f5ff;
+    --pink:#00b4d8;
+    --purple:#4361ee;
+
+    --bg1:#001219;
+    --bg2:#003049;
+    --bg3:#001f2d;
+}
+
+body.theme-royal{
+    --gold:#ffd166;
+    --cyan:#8ecae6;
+    --pink:#ff70a6;
+    --purple:#8338ec;
+
+    --bg1:#10002b;
+    --bg2:#240046;
+    --bg3:#3c096c;
+}
+
+body.theme-forest{
+    --gold:#d9ed92;
+    --cyan:#76c893;
+    --pink:#52b788;
+    --purple:#40916c;
+
+    --bg1:#081c15;
+    --bg2:#1b4332;
+    --bg3:#2d6a4f;
+}
+
+
+/* ==================================================
+   SCROLLBAR
+================================================== */
+
+::-webkit-scrollbar{
+    width:9px;
+}
+
+::-webkit-scrollbar-track{
+    background:#0005;
+}
+
+::-webkit-scrollbar-thumb{
+    background:
+        linear-gradient(
+            var(--cyan),
+            var(--purple),
+            var(--pink)
+        );
+
+    border-radius:20px;
+}
+
+
+/* ==================================================
+   CONTAINER
+================================================== */
 
 .container{
     width:min(1200px,96vw);
     margin:auto;
 }
 
-/* HEADER */
+
+/* ==================================================
+   HEADER
+================================================== */
 
 .header{
     text-align:center;
@@ -59,33 +196,43 @@ body{
 .logo{
     width:90px;
     height:90px;
+
     object-fit:contain;
     display:block;
     margin:auto;
 
     filter:
-        drop-shadow(0 0 8px #ffd700)
+        drop-shadow(0 0 8px var(--gold))
         drop-shadow(0 0 20px #ff00aa55);
 
     transition:.3s;
 }
 
 .logo:hover{
-    transform:scale(1.08);
+    transform:
+        scale(1.08)
+        rotate(2deg);
 }
 
 .title{
     font-family:'Great Vibes',cursive;
-    font-size:clamp(48px,7vw,78px);
+
+    font-size:
+        clamp(
+            48px,
+            7vw,
+            78px
+        );
+
     margin:0;
 
     background:
         linear-gradient(
             90deg,
             #fff0a8,
-            #ffd700,
+            var(--gold),
             #fff7b0,
-            #d99b00,
+            var(--gold2),
             #fff0a8
         );
 
@@ -93,15 +240,19 @@ body{
 
     -webkit-background-clip:text;
     background-clip:text;
+
     color:transparent;
 
-    animation:goldMove 5s linear infinite;
+    animation:
+        goldMove 5s linear infinite;
 }
 
 @keyframes goldMove{
+
     to{
         background-position:300% center;
     }
+
 }
 
 .subtitle{
@@ -110,20 +261,87 @@ body{
     opacity:.7;
 }
 
-/* NAV */
+
+/* ==================================================
+   TOP STATUS BAR
+================================================== */
+
+.top-status{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    margin:15px auto;
+
+    max-width:900px;
+}
+
+.status-pill{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    padding:8px 13px;
+
+    border-radius:30px;
+
+    background:#ffffff0c;
+    border:1px solid #ffffff18;
+
+    font-size:12px;
+}
+
+.status-dot{
+    width:9px;
+    height:9px;
+
+    border-radius:50%;
+
+    background:#777;
+
+    box-shadow:
+        0 0 10px #777;
+}
+
+.status-dot.active{
+    background:#00ff99;
+
+    box-shadow:
+        0 0 12px #00ff99;
+}
+
+.status-dot.warning{
+    background:#ffd700;
+
+    box-shadow:
+        0 0 12px #ffd700;
+}
+
+
+/* ==================================================
+   NAV
+================================================== */
 
 .nav{
     display:flex;
     gap:10px;
+
     justify-content:center;
     flex-wrap:wrap;
+
     margin:18px 0;
 }
 
 button{
     border:0;
+
     padding:11px 17px;
+
     border-radius:12px;
+
     cursor:pointer;
 
     font-family:'Poppins',sans-serif;
@@ -132,24 +350,34 @@ button{
     background:
         linear-gradient(
             135deg,
-            #ffd700,
+            var(--gold),
             #ff8c42,
-            #ff4f81
+            var(--pink)
         );
 
     color:#07101d;
 
-    transition:.2s;
+    transition:
+        transform .2s,
+        box-shadow .2s,
+        filter .2s;
 }
 
 button:hover{
     transform:translateY(-2px);
-    box-shadow:0 5px 20px #ff4f8166;
+
+    box-shadow:
+        0 5px 20px #ff4f8166;
+}
+
+button:active{
+    transform:translateY(0);
 }
 
 .nav button{
-    background:#ffffff14;
+    background:#ffffff10;
     color:white;
+
     border:1px solid #ffffff30;
 }
 
@@ -157,110 +385,233 @@ button:hover{
     background:
         linear-gradient(
             135deg,
-            #ffd700,
-            #ff4f81
+            var(--gold),
+            var(--pink)
         );
 
     color:#07101d;
+
+    box-shadow:
+        0 5px 25px #ff4f8140;
 }
 
 .secondary{
     background:#ffffff16;
     color:white;
+
     border:1px solid #ffffff25;
 }
 
 .danger{
     background:#ff335522;
     color:white;
+
     border:1px solid #ff335555;
 }
 
-/* PAGES */
+.success{
+    background:#00ff9920;
+    color:white;
+
+    border:1px solid #00ff9950;
+}
+
+
+/* ==================================================
+   PAGES
+================================================== */
 
 .page{
     display:none;
+
+    animation:
+        pageIn .25s ease;
 }
 
 .page.active{
     display:block;
 }
 
-/* GRID */
+@keyframes pageIn{
+
+    from{
+        opacity:0;
+        transform:translateY(8px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* ==================================================
+   GRID
+================================================== */
 
 .grid{
     display:grid;
-    grid-template-columns:1fr 1fr;
+
+    grid-template-columns:
+        1fr 1fr;
+
     gap:20px;
 }
 
 .card{
-    background:#07101dcc;
-    border:1px solid #ffffff22;
-    backdrop-filter:blur(15px);
+    background:var(--card);
+
+    border:
+        1px solid
+        var(--border);
+
+    backdrop-filter:blur(18px);
+
     border-radius:24px;
+
     padding:22px;
 
     box-shadow:
         0 20px 60px #0008,
         inset 0 1px #ffffff15;
+
+    transition:
+        transform .2s,
+        border-color .2s;
 }
 
-/* BADGE */
+.card:hover{
+    border-color:#ffffff30;
+}
+
+
+/* ==================================================
+   SECTION HEADERS
+================================================== */
+
+.section-heading{
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    gap:10px;
+}
+
+.section-heading h2{
+    margin:0;
+}
+
+
+/* ==================================================
+   BADGE
+================================================== */
 
 .zone-badge{
     text-align:center;
+
     margin:10px auto;
+
     padding:8px 14px;
+
     border-radius:20px;
 
-    background:#00e5ff18;
-    border:1px solid #00e5ff55;
+    background:
+        linear-gradient(
+            135deg,
+            #00e5ff18,
+            #9d4edd18
+        );
+
+    border:
+        1px solid
+        #00e5ff55;
 
     width:max-content;
+
+    font-size:12px;
+    font-weight:700;
+
+    letter-spacing:.5px;
 }
 
-/* CLOCK */
+
+/* ==================================================
+   CLOCK
+================================================== */
 
 .clock{
     width:300px;
     height:300px;
+
     max-width:100%;
 
     border-radius:50%;
+
     margin:auto;
+
     position:relative;
 
     background:
         radial-gradient(
             circle,
-            #101a31 0 65%,
-            #080e1d 66%
+            #111b34 0 65%,
+            #070c19 66%
         );
 
-    border:8px solid #ffd84d;
+    border:
+        8px solid
+        var(--gold);
 
     box-shadow:
-        0 0 15px #ffd700,
+        0 0 15px var(--gold),
         0 0 45px #ff00aa55,
         inset 0 0 30px #000;
 }
 
 .clock::before{
     content:"";
+
     position:absolute;
+
     inset:-3px;
+
     border-radius:50%;
-    border:2px solid #00e5ff;
+
+    border:
+        2px solid
+        var(--cyan);
+
+    animation:
+        clockGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes clockGlow{
+
+    from{
+        opacity:.35;
+    }
+
+    to{
+        opacity:1;
+    }
+
 }
 
 .number{
     position:absolute;
+
     font-size:18px;
     font-weight:700;
+
     width:32px;
+
     text-align:center;
-    transform:translate(-50%,-50%);
+
+    transform:
+        translate(-50%,-50%);
 }
 
 .n12{left:50%;top:8%}
@@ -278,32 +629,40 @@ button:hover{
 
 .hand{
     position:absolute;
+
     left:50%;
     bottom:50%;
 
-    transform-origin:bottom center;
-    transform:translateX(-50%);
+    transform-origin:
+        bottom center;
+
+    transform:
+        translateX(-50%);
 
     border-radius:10px;
+
     z-index:5;
 }
 
 .hour{
     width:9px;
     height:68px;
+
     background:white;
 }
 
 .minute{
     width:6px;
     height:98px;
+
     background:#dce8ff;
 }
 
 .second{
     width:3px;
     height:112px;
-    background:#ff4f81;
+
+    background:var(--pink);
 }
 
 .dot{
@@ -313,173 +672,387 @@ button:hover{
     height:18px;
 
     border-radius:50%;
-    background:#ffd700;
+
+    background:var(--gold);
 
     left:50%;
     top:50%;
 
-    transform:translate(-50%,-50%);
+    transform:
+        translate(-50%,-50%);
 
-    box-shadow:0 0 12px #ffd700;
+    box-shadow:
+        0 0 12px var(--gold);
+
     z-index:10;
 }
 
-/* DIGITAL */
+
+/* ==================================================
+   DIGITAL CLOCK
+================================================== */
 
 .digital{
     text-align:center;
+
     font-size:34px;
     font-weight:700;
+
     margin-top:16px;
+
+    font-variant-numeric:
+        tabular-nums;
 }
 
 .label{
     text-align:center;
+
     font-size:11px;
+
     letter-spacing:3px;
+
     opacity:.55;
 }
 
-/* TIMERS */
+
+/* ==================================================
+   TIMERS
+================================================== */
 
 .study-title{
     text-align:center;
+
     margin-top:20px;
+
     opacity:.7;
+
+    font-size:13px;
 }
 
 .timer{
     text-align:center;
+
     font-size:50px;
+
     font-weight:800;
 
     background:
         linear-gradient(
             90deg,
-            #00e5ff,
-            #9d4edd,
-            #ff4f81,
-            #ffd700
+            var(--cyan),
+            var(--purple),
+            var(--pink),
+            var(--gold)
         );
 
     -webkit-background-clip:text;
     background-clip:text;
+
     color:transparent;
 
-    font-variant-numeric:tabular-nums;
+    font-variant-numeric:
+        tabular-nums;
 }
 
 .buttons{
     display:flex;
+
     justify-content:center;
+
     gap:10px;
+
     flex-wrap:wrap;
+
     margin-top:14px;
 }
 
-/* INPUTS */
+
+/* ==================================================
+   TIMER STATUS
+================================================== */
+
+.timer-status{
+    text-align:center;
+
+    margin-top:7px;
+
+    min-height:20px;
+
+    font-size:12px;
+
+    color:var(--muted);
+}
+
+.timer-status.running{
+    color:#00ff99;
+
+    text-shadow:
+        0 0 10px #00ff9955;
+}
+
+
+/* ==================================================
+   INPUTS
+================================================== */
 
 .input,
-.task{
+.task,
+textarea{
     width:100%;
+
     padding:12px;
 
     border-radius:10px;
-    border:1px solid #ffffff22;
+
+    border:
+        1px solid
+        #ffffff22;
 
     background:#0005;
+
     color:white;
 
     margin-top:10px;
+
     outline:none;
+
+    font-family:'Poppins',sans-serif;
+
+    transition:
+        border-color .2s,
+        box-shadow .2s;
+}
+
+.input:focus,
+.task:focus,
+textarea:focus{
+    border-color:
+        var(--cyan);
+
+    box-shadow:
+        0 0 0 3px
+        #00e5ff12;
 }
 
 .input::placeholder,
-.task::placeholder{
+.task::placeholder,
+textarea::placeholder{
     color:#aaa;
 }
 
-/* SPOTIFY */
+textarea{
+    resize:vertical;
+
+    min-height:110px;
+}
+
+
+/* ==================================================
+   SPOTIFY / YOUTUBE
+================================================== */
 
 .music-title{
     text-align:center;
+
     font-size:25px;
 }
 
 .spotify{
     width:100%;
     height:380px;
+
     border:0;
+
     border-radius:15px;
+
+    background:#000;
 }
 
-/* DEEP FOCUS */
+
+/* ==================================================
+   DEEP FOCUS
+================================================== */
 
 .hero{
     text-align:center;
+
     padding:50px 20px;
 }
 
 .focus-card{
     max-width:700px;
+
     margin:auto;
 }
 
 .focus-timer{
     font-size:85px;
+
     font-weight:800;
+
     margin:15px 0;
 
     background:
         linear-gradient(
             90deg,
-            #00e5ff,
+            var(--cyan),
             #fff,
-            #ff4f81,
-            #ffd700
+            var(--pink),
+            var(--gold)
         );
 
     -webkit-background-clip:text;
     background-clip:text;
+
     color:transparent;
 
-    font-variant-numeric:tabular-nums;
+    font-variant-numeric:
+        tabular-nums;
+
+    text-shadow:
+        0 0 25px #00e5ff20;
 }
 
-/* STATS */
+.deep-running{
+    animation:
+        focusPulse 2s ease-in-out infinite;
+}
+
+@keyframes focusPulse{
+
+    0%,100%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:.75;
+    }
+
+}
+
+
+/* ==================================================
+   DEEP FOCUS CONTROLS
+================================================== */
+
+.focus-settings{
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    margin-top:15px;
+}
+
+.focus-duration{
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    font-size:12px;
+
+    color:#bbb;
+}
+
+.duration-select{
+    padding:8px 10px;
+
+    border-radius:9px;
+
+    background:#0006;
+
+    color:white;
+
+    border:1px solid #ffffff25;
+
+    outline:none;
+}
+
+
+/* ==================================================
+   STATS
+================================================== */
 
 .stats{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+
+    grid-template-columns:
+        repeat(4,1fr);
+
     gap:14px;
 }
 
 .stat{
     padding:20px;
+
     border-radius:18px;
+
     background:#ffffff0c;
+
     text-align:center;
+
     border:1px solid #ffffff15;
+
+    transition:.2s;
+}
+
+.stat:hover{
+    transform:translateY(-2px);
+
+    background:#ffffff12;
 }
 
 .stat b{
     display:block;
-    font-size:28px;
+
+    font-size:24px;
+
     margin-top:5px;
 }
 
-/* CHART */
+.today-stat{
+    margin-top:14px;
+
+    border:
+        1px solid
+        #00e5ff30;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00e5ff0c,
+            #9d4edd0c
+        );
+}
+
+
+/* ==================================================
+   CHART
+================================================== */
 
 .chart-wrap{
     height:360px;
+
     margin-top:25px;
 }
 
-/* EXAMS */
+
+/* ==================================================
+   EXAMS
+================================================== */
 
 .exam-row{
     display:flex;
+
     gap:8px;
+
     margin:8px 0;
 }
 
@@ -493,32 +1066,60 @@ button:hover{
 
 .exam{
     padding:10px;
+
     background:#ffffff0b;
+
     border-radius:10px;
+
     margin:7px 0;
 
     display:flex;
+
     justify-content:space-between;
+
     align-items:center;
+
     gap:10px;
+
+    border:
+        1px solid
+        #ffffff10;
+}
+
+.exam-near{
+    border-color:#ffd70066;
+
+    background:#ffd7000b;
+}
+
+.exam-passed{
+    opacity:.55;
 }
 
 .small{
     font-size:12px;
+
     opacity:.6;
 }
 
-/* GOALS */
+
+/* ==================================================
+   GOALS
+================================================== */
 
 .goal-input-row{
     display:flex;
+
     gap:8px;
+
     align-items:stretch;
+
     margin-top:10px;
 }
 
 .goal-input-row .task{
     margin-top:0;
+
     flex:1;
 }
 
@@ -528,37 +1129,52 @@ button:hover{
 
 .goal-progress-info{
     display:flex;
+
     justify-content:space-between;
+
     align-items:center;
+
     font-size:13px;
+
     margin-top:18px;
+
     margin-bottom:7px;
 }
 
 .goal-progress-container{
     width:100%;
+
     height:14px;
+
     background:#ffffff12;
-    border:1px solid #ffffff20;
+
+    border:
+        1px solid
+        #ffffff20;
+
     border-radius:20px;
+
     overflow:hidden;
 }
 
 .goal-progress{
     width:0%;
+
     height:100%;
+
     border-radius:20px;
 
     background:
         linear-gradient(
             90deg,
-            #00e5ff,
-            #9d4edd,
-            #ff4f81,
-            #ffd700
+            var(--cyan),
+            var(--purple),
+            var(--pink),
+            var(--gold)
         );
 
-    transition:width .4s ease;
+    transition:
+        width .4s ease;
 }
 
 .goals-list{
@@ -567,7 +1183,9 @@ button:hover{
 
 .goal-item{
     display:flex;
+
     align-items:center;
+
     gap:10px;
 
     padding:11px;
@@ -577,7 +1195,10 @@ button:hover{
     border-radius:12px;
 
     background:#ffffff0b;
-    border:1px solid #ffffff15;
+
+    border:
+        1px solid
+        #ffffff15;
 
     transition:.2s;
 }
@@ -589,36 +1210,408 @@ button:hover{
 .goal-checkbox{
     width:18px;
     height:18px;
-    accent-color:#ffd700;
+
+    accent-color:
+        var(--gold);
+
     cursor:pointer;
+
     flex-shrink:0;
 }
 
 .goal-text{
     flex:1;
+
     word-break:break-word;
+
     transition:.2s;
 }
 
 .goal-text.completed{
-    text-decoration:line-through;
+    text-decoration:
+        line-through;
+
     opacity:.5;
 }
 
 .goal-delete{
     padding:7px 10px;
+
     font-size:11px;
 }
 
-/* MOBILE */
+.no-goals{
+    text-align:center;
+
+    opacity:.45;
+
+    font-size:12px;
+
+    padding:12px;
+}
+
+
+/* ==================================================
+   DAILY NOTE
+================================================== */
+
+.note-card{
+    margin-top:20px;
+}
+
+.note-header{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+.note-saved{
+    font-size:11px;
+
+    color:#00ff99;
+
+    opacity:.8;
+}
+
+
+/* ==================================================
+   SETTINGS
+================================================== */
+
+.settings-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:14px;
+
+    margin-top:15px;
+}
+
+.setting-box{
+    padding:16px;
+
+    background:#ffffff09;
+
+    border:
+        1px solid
+        #ffffff15;
+
+    border-radius:15px;
+}
+
+.setting-box h3{
+    margin-top:0;
+}
+
+.theme-buttons{
+    display:flex;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+}
+
+.theme-btn{
+    flex:1;
+
+    min-width:100px;
+
+    background:#ffffff12;
+
+    color:white;
+
+    border:
+        1px solid
+        #ffffff25;
+}
+
+.theme-btn.selected{
+    background:
+        linear-gradient(
+            135deg,
+            var(--cyan),
+            var(--purple)
+        );
+}
+
+
+/* ==================================================
+   MODAL / ALARM
+================================================== */
+
+.alarm-overlay{
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:#000b;
+
+    backdrop-filter:blur(12px);
+
+    z-index:9999;
+}
+
+.alarm-overlay.show{
+    display:flex;
+
+    animation:
+        alarmFade .25s ease;
+}
+
+@keyframes alarmFade{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+.alarm-box{
+    width:min(600px,95vw);
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    border-radius:28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #07101d,
+            #11142d
+        );
+
+    border:
+        1px solid
+        #ffd70066;
+
+    box-shadow:
+        0 0 80px #ffd70030,
+        0 25px 100px #000;
+
+    animation:
+        alarmPop .35s ease;
+}
+
+@keyframes alarmPop{
+
+    from{
+        transform:
+            scale(.8)
+            translateY(20px);
+
+        opacity:0;
+    }
+
+    to{
+        transform:
+            scale(1)
+            translateY(0);
+
+        opacity:1;
+    }
+
+}
+
+.alarm-icon{
+    font-size:65px;
+
+    animation:
+        alarmShake .5s infinite;
+}
+
+@keyframes alarmShake{
+
+    0%,100%{
+        transform:rotate(0);
+    }
+
+    25%{
+        transform:rotate(-8deg);
+    }
+
+    75%{
+        transform:rotate(8deg);
+    }
+
+}
+
+.alarm-box h2{
+    font-size:32px;
+
+    margin:8px 0;
+}
+
+.alarm-task{
+    color:#ffd700;
+
+    font-weight:700;
+
+    font-size:17px;
+
+    margin:10px 0 20px;
+}
+
+
+/* ==================================================
+   TOAST
+================================================== */
+
+.toast-container{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    z-index:10000;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+}
+
+.toast{
+    min-width:250px;
+    max-width:350px;
+
+    padding:13px 16px;
+
+    border-radius:14px;
+
+    background:#07101df2;
+
+    border:
+        1px solid
+        #ffffff22;
+
+    box-shadow:
+        0 15px 40px #0008;
+
+    animation:
+        toastIn .25s ease;
+
+    font-size:13px;
+}
+
+@keyframes toastIn{
+
+    from{
+        transform:
+            translateX(30px);
+
+        opacity:0;
+    }
+
+    to{
+        transform:
+            translateX(0);
+
+        opacity:1;
+    }
+
+}
+
+
+/* ==================================================
+   KEYBOARD SHORTCUTS
+================================================== */
+
+.shortcut-list{
+    display:grid;
+
+    gap:8px;
+}
+
+.shortcut{
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    padding:8px 0;
+
+    border-bottom:
+        1px solid
+        #ffffff10;
+
+    font-size:13px;
+}
+
+kbd{
+    padding:3px 7px;
+
+    border-radius:5px;
+
+    background:#ffffff16;
+
+    border:
+        1px solid
+        #ffffff25;
+
+    font-family:monospace;
+
+    color:#fff;
+}
+
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+.footer{
+    text-align:center;
+
+    margin:30px 0 10px;
+
+    opacity:.45;
+
+    font-size:11px;
+
+    letter-spacing:1px;
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
 
 @media(max-width:800px){
+
+    body{
+        padding:12px;
+    }
 
     .grid{
         grid-template-columns:1fr;
     }
 
     .stats{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .settings-grid{
         grid-template-columns:1fr;
     }
 
@@ -643,6 +1636,62 @@ button:hover{
         width:100%;
     }
 
+    .exam-row{
+        flex-wrap:wrap;
+    }
+
+    .exam-row input{
+        min-width:0;
+    }
+
+    .toast-container{
+        left:12px;
+        right:12px;
+        bottom:12px;
+    }
+
+    .toast{
+        width:100%;
+        max-width:none;
+    }
+
+}
+
+@media(max-width:450px){
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .clock{
+        width:245px;
+        height:245px;
+    }
+
+    .focus-timer{
+        font-size:48px;
+    }
+
+    .title{
+        font-size:50px;
+    }
+
+}
+
+
+/* ==================================================
+   ACCESSIBILITY
+================================================== */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible{
+    outline:
+        2px solid
+        var(--cyan);
+
+    outline-offset:2px;
 }
 
 </style>
@@ -653,7 +1702,9 @@ button:hover{
 
 <div class="container">
 
-<!-- HEADER -->
+<!-- ==================================================
+     HEADER
+================================================== -->
 
 <header class="header">
 
@@ -674,28 +1725,78 @@ button:hover{
 </header>
 
 
-<!-- NAVIGATION -->
+<!-- ==================================================
+     TOP STATUS
+================================================== -->
+
+<div class="top-status">
+
+<div class="status-pill">
+
+<span
+    class="status-dot"
+    id="systemStatusDot">
+</span>
+
+<span id="systemStatus">
+    Ready to study
+</span>
+
+</div>
+
+<div class="status-pill">
+
+🕐
+
+<span id="quickTime">
+    --:--:--
+</span>
+
+</div>
+
+<div class="status-pill">
+
+📚 Today:
+
+<strong id="todayQuickTotal">
+    0m
+</strong>
+
+</div>
+
+</div>
+
+
+<!-- ==================================================
+     NAVIGATION
+================================================== -->
 
 <nav class="nav">
 
-<button data-page="study" class="active">
-🧠 Study Zone
+<button
+    data-page="study"
+    class="active">
+    🧠 Study Zone
 </button>
 
 <button data-page="music">
-🎵 Music + Study
+    🎵 Music + Study
 </button>
 
 <button data-page="youtube">
-🎙️ YouTube Podcast + Study
+    🎙️ YouTube Podcast + Study
 </button>
 
 <button data-page="deep">
-🔥 Deep Focus
+    🔥 Deep Focus
 </button>
 
 <button data-page="analytics">
-📊 Analytics
+    📊 Analytics
+</button>
+
+<button data-page="settings">
+    ⚙️ Settings
 </button>
 
 </nav>
@@ -705,16 +1806,21 @@ button:hover{
      STUDY ZONE
 ================================================== -->
 
-<section id="study" class="page active">
+<section
+    id="study"
+    class="page active">
 
 <div class="grid">
 
-<!-- CLOCK -->
+
+<!-- ==================================================
+     CLOCK
+================================================== -->
 
 <div class="card">
 
 <div class="zone-badge">
-🧠 NORMAL STUDY ZONE
+    🧠 NORMAL STUDY ZONE
 </div>
 
 <div class="clock">
@@ -732,38 +1838,63 @@ button:hover{
 <div class="number n10">10</div>
 <div class="number n11">11</div>
 
-<div class="hand hour" id="hour"></div>
-<div class="hand minute" id="minute"></div>
-<div class="hand second" id="second"></div>
+<div
+    class="hand hour"
+    id="hour">
+</div>
+
+<div
+    class="hand minute"
+    id="minute">
+</div>
+
+<div
+    class="hand second"
+    id="second">
+</div>
 
 <div class="dot"></div>
 
 </div>
 
-<div class="digital" id="digital">
---:--:--
+
+<div
+    class="digital"
+    id="digital">
+    --:--:--
 </div>
 
 <div class="label">
-CURRENT TIME
+    CURRENT TIME
 </div>
+
 
 <div class="study-title">
-NORMAL STUDY TIME
+    NORMAL STUDY TIME
 </div>
 
-<div class="timer" id="mainTimer">
-00:00:00
+<div
+    class="timer"
+    id="mainTimer">
+    00:00:00
+</div>
+
+<div
+    class="timer-status"
+    id="normalStatus">
+    Ready
 </div>
 
 <div class="buttons">
 
 <button id="mainStart">
-▶ START STUDY
+    ▶ START STUDY
 </button>
 
-<button class="secondary" id="mainReset">
-↻ RESET
+<button
+    class="secondary"
+    id="mainReset">
+    ↻ RESET
 </button>
 
 </div>
@@ -771,13 +1902,26 @@ NORMAL STUDY TIME
 </div>
 
 
-<!-- TODAY'S GOALS + POMODORO + EXAMS -->
+<!-- ==================================================
+     GOALS + POMODORO + EXAMS
+================================================== -->
 
 <div class="card">
 
+<div class="section-heading">
+
 <h2>
-🎯 Today's Goals
+    🎯 Today's Goals
 </h2>
+
+<span
+    class="small"
+    id="goalMiniStatus">
+    0%
+</span>
+
+</div>
+
 
 <div class="goal-input-row">
 
@@ -788,22 +1932,20 @@ NORMAL STUDY TIME
 >
 
 <button id="addGoal">
-＋ ADD GOAL
+    ＋ ADD GOAL
 </button>
 
 </div>
 
 
-<!-- GOAL PROGRESS -->
-
 <div class="goal-progress-info">
 
 <span>
-🎯 Goal Completion
+    🎯 Goal Completion
 </span>
 
 <span id="goalCount">
-0 / 0
+    0 / 0
 </span>
 
 </div>
@@ -818,8 +1960,6 @@ NORMAL STUDY TIME
 </div>
 
 
-<!-- GOALS LIST -->
-
 <div
     class="goals-list"
     id="goalsList">
@@ -827,28 +1967,38 @@ NORMAL STUDY TIME
 
 
 <div class="study-title">
-🍅 POMODORO
+    🍅 POMODORO
 </div>
 
-<div class="timer" id="pom">
-25:00
+<div
+    class="timer"
+    id="pom">
+    25:00
+</div>
+
+<div
+    class="timer-status"
+    id="pomStatus">
+    Ready
 </div>
 
 <div class="buttons">
 
 <button id="pomStart">
-▶ START
+    ▶ START
 </button>
 
-<button class="secondary" id="pomReset">
-↻ RESET
+<button
+    class="secondary"
+    id="pomReset">
+    ↻ RESET
 </button>
 
 </div>
 
 
 <h3>
-📝 Exam Countdown
+    📝 Exam Countdown
 </h3>
 
 <div class="exam-row">
@@ -866,14 +2016,45 @@ NORMAL STUDY TIME
 >
 
 <button id="addExam">
-＋
+    ＋
 </button>
 
 </div>
 
-<div class="exam-list" id="exams"></div>
+<div
+    class="exam-list"
+    id="exams">
+</div>
 
 </div>
+
+</div>
+
+
+<!-- ==================================================
+     DAILY NOTE
+================================================== -->
+
+<div class="card note-card">
+
+<div class="note-header">
+
+<h3>
+    📓 Today's Study Note
+</h3>
+
+<span
+    class="note-saved"
+    id="noteSaved">
+    Auto-saved locally
+</span>
+
+</div>
+
+<textarea
+    id="dailyNote"
+    placeholder="Write today's progress, problems, tomorrow's targets, or a quick diary entry..."
+></textarea>
 
 </div>
 
@@ -881,11 +2062,15 @@ NORMAL STUDY TIME
 <div class="buttons">
 
 <button data-go="music">
-🎵 MOVE TO MUSIC + STUDY ZONE →
+    🎵 MOVE TO MUSIC + STUDY ZONE →
 </button>
 
 <button data-go="youtube">
-🎙️ MOVE TO YOUTUBE PODCAST + STUDY ZONE →
+    🎙️ MOVE TO YOUTUBE PODCAST + STUDY ZONE →
+</button>
+
+<button data-go="deep">
+    🔥 DEEP FOCUS →
 </button>
 
 </div>
@@ -897,18 +2082,20 @@ NORMAL STUDY TIME
      MUSIC + STUDY
 ================================================== -->
 
-<section id="music" class="page">
+<section
+    id="music"
+    class="page">
 
 <div class="grid">
 
 <div class="card">
 
 <div class="zone-badge">
-🎵 MUSIC + STUDY ZONE
+    🎵 MUSIC + STUDY ZONE
 </div>
 
 <h2 class="music-title">
-Study Music
+    Study Music
 </h2>
 
 <iframe
@@ -927,7 +2114,7 @@ Study Music
 <div class="buttons">
 
 <button id="loadSpotify">
-🎵 LOAD PLAYLIST
+    🎵 LOAD PLAYLIST
 </button>
 
 </div>
@@ -935,30 +2122,42 @@ Study Music
 </div>
 
 
-<div class="card" style="text-align:center">
+<div
+    class="card"
+    style="text-align:center">
 
 <h2>
-🎵 Music Study Timer
+    🎵 Music Study Timer
 </h2>
 
-<div class="timer" id="musicTimer">
-00:00:00
+<div
+    class="timer"
+    id="musicTimer">
+    00:00:00
+</div>
+
+<div
+    class="timer-status"
+    id="musicStatus">
+    Ready
 </div>
 
 <div class="buttons">
 
 <button id="musicStart">
-▶ START
+    ▶ START
 </button>
 
-<button class="secondary" id="musicReset">
-↻ RESET
+<button
+    class="secondary"
+    id="musicReset">
+    ↻ RESET
 </button>
 
 </div>
 
 <p class="small">
-Music + Study time is recorded separately in Analytics.
+    Music + Study time is recorded separately in Analytics.
 </p>
 
 </div>
@@ -969,11 +2168,17 @@ Music + Study time is recorded separately in Analytics.
 <div class="buttons">
 
 <button data-go="youtube">
-🎙️ MOVE TO YOUTUBE PODCAST + STUDY ZONE →
+    🎙️ MOVE TO YOUTUBE PODCAST + STUDY ZONE →
 </button>
 
-<button class="secondary" data-go="study">
-← STUDY ZONE
+<button data-go="deep">
+    🔥 DEEP FOCUS →
+</button>
+
+<button
+    class="secondary"
+    data-go="study">
+    ← STUDY ZONE
 </button>
 
 </div>
@@ -985,18 +2190,20 @@ Music + Study time is recorded separately in Analytics.
      YOUTUBE PODCAST + STUDY
 ================================================== -->
 
-<section id="youtube" class="page">
+<section
+    id="youtube"
+    class="page">
 
 <div class="grid">
 
 <div class="card">
 
 <div class="zone-badge">
-🎙️ YOUTUBE PODCAST + STUDY ZONE
+    🎙️ YOUTUBE PODCAST + STUDY ZONE
 </div>
 
 <h2 class="music-title">
-YouTube Podcast / Study
+    YouTube Podcast / Study
 </h2>
 
 <iframe
@@ -1017,42 +2224,59 @@ YouTube Podcast / Study
 <div class="buttons">
 
 <button id="loadYoutube">
-🎙️ LOAD & PLAY PODCAST
+    🎙️ LOAD & PLAY PODCAST
 </button>
 
 </div>
 
-<p class="small" style="text-align:center">
-Paste a YouTube video or podcast link above and press LOAD & PLAY PODCAST.
+<p
+    class="small"
+    style="text-align:center">
+
+    Paste a YouTube video or podcast link above and press
+    LOAD & PLAY PODCAST.
+
 </p>
 
 </div>
 
 
-<div class="card" style="text-align:center">
+<div
+    class="card"
+    style="text-align:center">
 
 <h2>
-🎙️ YouTube Study Timer
+    🎙️ YouTube Study Timer
 </h2>
 
-<div class="timer" id="youtubeTimer">
-00:00:00
+<div
+    class="timer"
+    id="youtubeTimer">
+    00:00:00
+</div>
+
+<div
+    class="timer-status"
+    id="youtubeStatus">
+    Ready
 </div>
 
 <div class="buttons">
 
 <button id="youtubeStart">
-▶ START
+    ▶ START
 </button>
 
-<button class="secondary" id="youtubeReset">
-↻ RESET
+<button
+    class="secondary"
+    id="youtubeReset">
+    ↻ RESET
 </button>
 
 </div>
 
 <p class="small">
-YouTube Podcast + Study time is recorded separately in Analytics.
+    YouTube Podcast + Study time is recorded separately in Analytics.
 </p>
 
 </div>
@@ -1063,15 +2287,19 @@ YouTube Podcast + Study time is recorded separately in Analytics.
 <div class="buttons">
 
 <button data-go="deep">
-🔥 MOVE TO DEEP FOCUSED STUDY ZONE →
+    🔥 MOVE TO DEEP FOCUSED STUDY ZONE →
 </button>
 
-<button class="secondary" data-go="music">
-← MUSIC + STUDY
+<button
+    class="secondary"
+    data-go="music">
+    ← MUSIC + STUDY
 </button>
 
-<button class="secondary" data-go="study">
-← STUDY ZONE
+<button
+    class="secondary"
+    data-go="study">
+    ← STUDY ZONE
 </button>
 
 </div>
@@ -1083,16 +2311,19 @@ YouTube Podcast + Study time is recorded separately in Analytics.
      DEEP FOCUS
 ================================================== -->
 
-<section id="deep" class="page">
+<section
+    id="deep"
+    class="page">
 
-<div class="card focus-card hero">
+<div
+    class="card focus-card hero">
 
 <div class="zone-badge">
-🔥 DEEP FOCUSED STUDY ZONE
+    🔥 DEEP FOCUSED STUDY ZONE
 </div>
 
 <div class="small">
-CURRENT TASK
+    CURRENT TASK
 </div>
 
 <input
@@ -1101,36 +2332,102 @@ CURRENT TASK
     placeholder="What are you focusing on?"
 >
 
-<div class="focus-timer" id="deepTimer">
-50:00
+<div
+    class="focus-timer"
+    id="deepTimer">
+    50:00
+</div>
+
+<div
+    class="timer-status"
+    id="deepStatus">
+    Ready for deep work
 </div>
 
 <div class="buttons">
 
 <button id="deepStart">
-▶ START DEEP FOCUS
+    ▶ START DEEP FOCUS
 </button>
 
-<button class="secondary" id="deepReset">
-↻ RESET
+<button
+    class="secondary"
+    id="deepReset">
+    ↻ RESET
 </button>
 
 </div>
+
+
+<div class="focus-settings">
+
+<div class="focus-duration">
+
+⏱️ Duration:
+
+<select
+    class="duration-select"
+    id="deepDuration">
+
+<option value="25">
+    25 min
+</option>
+
+<option value="40">
+    40 min
+</option>
+
+<option
+    value="50"
+    selected>
+    50 min
+</option>
+
+<option value="60">
+    60 min
+</option>
+
+<option value="90">
+    90 min
+</option>
+
+</select>
+
+</div>
+
+</div>
+
 
 <p>
-Distraction-free mode • Deep Focus time is tracked separately.
+    Distraction-free mode • Deep Focus time is tracked separately.
 </p>
 
+<div class="small">
+    🔔 Completion alarm:
+    <strong id="alarmStateText">
+        ON
+    </strong>
 </div>
+
+</div>
+
 
 <div class="buttons">
 
 <button data-go="analytics">
-📊 VIEW STUDY ANALYTICS →
+    📊 VIEW STUDY ANALYTICS →
 </button>
 
-<button class="secondary" data-go="youtube">
-🎙️ YOUTUBE PODCAST + STUDY
+<button
+    class="secondary"
+    data-go="youtube">
+    🎙️ YOUTUBE PODCAST + STUDY
+</button>
+
+<button
+    class="secondary"
+    data-go="study">
+    ← STUDY ZONE
 </button>
 
 </div>
@@ -1142,42 +2439,86 @@ Distraction-free mode • Deep Focus time is tracked separately.
      ANALYTICS
 ================================================== -->
 
-<section id="analytics" class="page">
+<section
+    id="analytics"
+    class="page">
 
 <div class="card">
 
 <h2 style="text-align:center">
-📊 Study Analytics
+    📊 Study Analytics
 </h2>
+
 
 <div class="stats">
 
 <div class="stat">
+
 🧠 Normal Study
-<b id="normalTotal">0m</b>
+
+<b id="normalTotal">
+    0m
+</b>
+
 </div>
 
+
 <div class="stat">
+
 🔥 Deep Focus
-<b id="deepTotal">0m</b>
+
+<b id="deepTotal">
+    0m
+</b>
+
 </div>
 
+
 <div class="stat">
+
 🎵 Music + Study
-<b id="musicTotal">0m</b>
+
+<b id="musicTotal">
+    0m
+</b>
+
 </div>
+
 
 <div class="stat">
+
 🎙️ YouTube Podcast + Study
-<b id="youtubeTotal">0m</b>
-</div>
+
+<b id="youtubeTotal">
+    0m
+</b>
 
 </div>
 
-<div class="stat" style="margin-top:14px">
-📚 TOTAL STUDY
-<b id="allTotal">0m</b>
 </div>
+
+
+<div class="stat today-stat">
+
+📅 TODAY'S TOTAL STUDY
+
+<b id="analyticsToday">
+    0m
+</b>
+
+</div>
+
+
+<div class="stat today-stat">
+
+📚 ALL-TIME TOTAL STUDY
+
+<b id="allTotal">
+    0m
+</b>
+
+</div>
+
 
 <div class="chart-wrap">
 
@@ -1185,51 +2526,352 @@ Distraction-free mode • Deep Focus time is tracked separately.
 
 </div>
 
+
 <p class="small">
-Daily tracked hours • Normal + Deep Focus + Music + YouTube Podcast + Study.
-<br>
-Data is stored locally in this browser.
+
+    Daily tracked hours • Normal + Deep Focus + Music +
+    YouTube Podcast + Study.
+
+    <br>
+
+    Data is stored locally in this browser.
+
 </p>
+
 
 <div class="buttons">
 
-<button class="danger" id="clearData">
-⚠ CLEAR ANALYTICS DATA
+<button
+    class="danger"
+    id="clearData">
+    ⚠ CLEAR ANALYTICS DATA
 </button>
 
 </div>
 
 </div>
+
 
 <div class="buttons">
 
 <button data-go="study">
-← STUDY ZONE
+    ← STUDY ZONE
 </button>
 
 <button data-go="music">
-🎵 MUSIC ZONE
+    🎵 MUSIC ZONE
 </button>
 
 <button data-go="youtube">
-🎙️ YOUTUBE PODCAST + STUDY
+    🎙️ YOUTUBE PODCAST + STUDY
 </button>
 
 <button data-go="deep">
-🔥 DEEP FOCUS
+    🔥 DEEP FOCUS
 </button>
 
 </div>
 
 </section>
 
+
+<!-- ==================================================
+     SETTINGS
+================================================== -->
+
+<section
+    id="settings"
+    class="page">
+
+<div class="card">
+
+<h2 style="text-align:center">
+    ⚙️ Study Board Settings
+</h2>
+
+<div class="settings-grid">
+
+
+<div class="setting-box">
+
+<h3>
+    🎨 Theme
+</h3>
+
+<p class="small">
+    Change the visual atmosphere of your Study Board.
+</p>
+
+<div class="theme-buttons">
+
+<button
+    class="theme-btn"
+    data-theme="midnight">
+    🌌 Midnight
+</button>
+
+<button
+    class="theme-btn"
+    data-theme="ocean">
+    🌊 Ocean
+</button>
+
+<button
+    class="theme-btn"
+    data-theme="royal">
+    👑 Royal
+</button>
+
+<button
+    class="theme-btn"
+    data-theme="forest">
+    🌲 Forest
+</button>
+
+</div>
+
+</div>
+
+
+<div class="setting-box">
+
+<h3>
+    🔔 Deep Focus Alarm
+</h3>
+
+<p class="small">
+    A sound plays automatically when your Deep Focus countdown reaches zero.
+</p>
+
+<label style="display:flex;gap:8px;align-items:center;margin:12px 0;">
+
+<input
+    type="checkbox"
+    id="alarmEnabled"
+    checked>
+
+<span>
+    Enable completion alarm
+</span>
+
+</label>
+
+<div class="buttons" style="justify-content:flex-start">
+
+<button id="testAlarm">
+    🔊 TEST ALARM
+</button>
+
+</div>
+
+</div>
+
+
+<div class="setting-box">
+
+<h3>
+    🔔 Browser Notifications
+</h3>
+
+<p class="small">
+    Allow the Study Board to show a desktop notification when Deep Focus finishes.
+</p>
+
+<div class="buttons" style="justify-content:flex-start">
+
+<button id="notificationPermission">
+    🔔 ENABLE NOTIFICATIONS
+</button>
+
+</div>
+
+<div
+    class="small"
+    id="notificationStatus">
+    Permission not requested
+</div>
+
+</div>
+
+
+<div class="setting-box">
+
+<h3>
+    ⌨️ Keyboard Shortcuts
+</h3>
+
+<div class="shortcut-list">
+
+<div class="shortcut">
+    <span>Start / pause current timer</span>
+    <kbd>Space</kbd>
+</div>
+
+<div class="shortcut">
+    <span>Study Zone</span>
+    <kbd>1</kbd>
+</div>
+
+<div class="shortcut">
+    <span>Music Zone</span>
+    <kbd>2</kbd>
+</div>
+
+<div class="shortcut">
+    <span>YouTube Zone</span>
+    <kbd>3</kbd>
+</div>
+
+<div class="shortcut">
+    <span>Deep Focus</span>
+    <kbd>4</kbd>
+</div>
+
+<div class="shortcut">
+    <span>Analytics</span>
+    <kbd>5</kbd>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="setting-box">
+
+<h3>
+    💾 Local Data
+</h3>
+
+<p class="small">
+    Goals, exams, notes, timers and analytics are stored in your browser's local storage.
+</p>
+
+<div class="buttons" style="justify-content:flex-start">
+
+<button
+    class="secondary"
+    id="exportData">
+    📦 EXPORT DATA
+</button>
+
+<button
+    class="danger"
+    id="resetEverything">
+    ⚠ RESET EVERYTHING
+</button>
+
+</div>
+
+</div>
+
+
+<div class="setting-box">
+
+<h3>
+    🧠 Focus Philosophy
+</h3>
+
+<p class="small">
+    Work hard for perfection, not for greed.
+    Study by your heart, not for showing.
+</p>
+
+<p class="small">
+    Change comes slowly, but in a positive way —
+    positive attitude, not overconfidence.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="buttons">
+
+<button data-go="study">
+    ← STUDY ZONE
+</button>
+
+<button data-go="deep">
+    🔥 DEEP FOCUS
+</button>
+
+</div>
+
+</section>
+
+
+<div class="footer">
+    AGRIM AGARWAL STUDY BOARD • LOCAL • PRIVATE • BUILT FOR FOCUS
+</div>
+
+</div>
+
+
+<!-- ==================================================
+     ALARM OVERLAY
+================================================== -->
+
+<div
+    class="alarm-overlay"
+    id="alarmOverlay">
+
+<div class="alarm-box">
+
+<div class="alarm-icon">
+    🔥
+</div>
+
+<h2>
+    DEEP FOCUS COMPLETE!
+</h2>
+
+<div
+    class="alarm-task"
+    id="alarmTask">
+    Session completed.
+</div>
+
+<p>
+    Excellent work. Your Deep Focus session has been recorded.
+</p>
+
+<div class="buttons">
+
+<button id="dismissAlarm">
+    ✅ I'M DONE
+</button>
+
+<button
+    class="secondary"
+    id="startAnotherFocus">
+    🔥 START ANOTHER
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ==================================================
+     TOAST CONTAINER
+================================================== -->
+
+<div
+    class="toast-container"
+    id="toastContainer">
 </div>
 
 
 <script>
 
 /* ==================================================
-   HELPERS
+   HELPER
 ================================================== */
 
 const $ = id =>
@@ -1240,24 +2882,36 @@ function today(){
 
     const d = new Date();
 
-    const year = d.getFullYear();
+    const year =
+        d.getFullYear();
 
     const month =
-        String(d.getMonth()+1)
-        .padStart(2,"0");
+        String(
+            d.getMonth()+1
+        ).padStart(2,"0");
 
     const day =
-        String(d.getDate())
-        .padStart(2,"0");
+        String(
+            d.getDate()
+        ).padStart(2,"0");
 
     return `${year}-${month}-${day}`;
+
 }
 
 
 function formatTime(seconds){
 
+    seconds =
+        Math.max(
+            0,
+            Math.floor(seconds)
+        );
+
     const h =
-        Math.floor(seconds / 3600);
+        Math.floor(
+            seconds / 3600
+        );
 
     const m =
         Math.floor(
@@ -1268,10 +2922,87 @@ function formatTime(seconds){
         seconds % 60;
 
     return [
-        String(h).padStart(2,"0"),
-        String(m).padStart(2,"0"),
-        String(s).padStart(2,"0")
+
+        String(h)
+            .padStart(2,"0"),
+
+        String(m)
+            .padStart(2,"0"),
+
+        String(s)
+            .padStart(2,"0")
+
     ].join(":");
+
+}
+
+
+function formatShortTime(seconds){
+
+    seconds =
+        Math.max(
+            0,
+            Math.floor(seconds)
+        );
+
+    const h =
+        Math.floor(
+            seconds / 3600
+        );
+
+    const m =
+        Math.floor(
+            (seconds % 3600) / 60
+        );
+
+    if(h > 0){
+
+        return `${h}h ${m}m`;
+
+    }
+
+    return `${m}m`;
+
+}
+
+
+/* ==================================================
+   TOAST
+================================================== */
+
+function showToast(message){
+
+    const container =
+        $("toastContainer");
+
+    const toast =
+        document.createElement("div");
+
+    toast.className =
+        "toast";
+
+    toast.textContent =
+        message;
+
+    container.appendChild(toast);
+
+    setTimeout(
+        () => {
+
+            toast.style.opacity =
+                "0";
+
+            toast.style.transform =
+                "translateX(30px)";
+
+            setTimeout(
+                () => toast.remove(),
+                250
+            );
+
+        },
+        3000
+    );
 
 }
 
@@ -1281,21 +3012,34 @@ function formatTime(seconds){
 ================================================== */
 
 let currentPage =
-    localStorage.getItem("agrimStudyPage")
-    || "study";
+    localStorage.getItem(
+        "agrimStudyPage"
+    ) || "study";
 
 
 function go(page){
+
+    const target =
+        $(page);
+
+    if(!target){
+        page = "study";
+    }
+
 
     document
         .querySelectorAll(".page")
         .forEach(
             p =>
-            p.classList.remove("active")
+            p.classList.remove(
+                "active"
+            )
         );
 
 
-    $(page).classList.add("active");
+    $(page).classList.add(
+        "active"
+    );
 
 
     document
@@ -1309,7 +3053,8 @@ function go(page){
         );
 
 
-    currentPage = page;
+    currentPage =
+        page;
 
 
     localStorage.setItem(
@@ -1319,7 +3064,9 @@ function go(page){
 
 
     if(page === "analytics"){
+
         drawChart();
+
     }
 
 }
@@ -1328,18 +3075,30 @@ function go(page){
 document
     .querySelectorAll("[data-page]")
     .forEach(
-        button =>
-        button.onclick =
-        () => go(button.dataset.page)
+        button => {
+
+            button.onclick =
+                () =>
+                go(
+                    button.dataset.page
+                );
+
+        }
     );
 
 
 document
     .querySelectorAll("[data-go]")
     .forEach(
-        button =>
-        button.onclick =
-        () => go(button.dataset.go)
+        button => {
+
+            button.onclick =
+                () =>
+                go(
+                    button.dataset.go
+                );
+
+        }
     );
 
 
@@ -1349,10 +3108,14 @@ document
 
 function updateClock(){
 
-    const now = new Date();
+    const now =
+        new Date();
 
     const seconds =
         now.getSeconds();
+
+    const milliseconds =
+        now.getMilliseconds();
 
     const minutes =
         now.getMinutes();
@@ -1373,8 +3136,20 @@ function updateClock(){
         );
 
 
+    $("quickTime").textContent =
+        now.toLocaleTimeString(
+            [],
+            {
+                hour:"2-digit",
+                minute:"2-digit",
+                second:"2-digit",
+                hour12:true
+            }
+        );
+
+
     $("second").style.transform =
-        `translateX(-50%) rotate(${seconds*6}deg)`;
+        `translateX(-50%) rotate(${seconds*6 + milliseconds*.006}deg)`;
 
 
     $("minute").style.transform =
@@ -1409,18 +3184,29 @@ function saveData(){
 }
 
 
-function addStudyData(zone,seconds){
+function addStudyData(
+    zone,
+    seconds
+){
 
-    const date = today();
+    if(seconds <= 0){
+        return;
+    }
+
+
+    const date =
+        today();
 
 
     if(!zoneData[date]){
 
         zoneData[date] = {
+
             normal:0,
             music:0,
             youtube:0,
             deep:0
+
         };
 
     }
@@ -1436,9 +3222,51 @@ function addStudyData(zone,seconds){
     }
 
 
-    zoneData[date][zone] += seconds;
+    zoneData[date][zone] +=
+        seconds;
+
 
     saveData();
+
+}
+
+
+/* ==================================================
+   TODAY TOTAL
+================================================== */
+
+function getTodayTotal(){
+
+    const data =
+        zoneData[today()] || {};
+
+    return (
+
+        (data.normal || 0) +
+
+        (data.music || 0) +
+
+        (data.youtube || 0) +
+
+        (data.deep || 0)
+
+    );
+
+}
+
+
+function updateTodayTotal(){
+
+    const total =
+        getTodayTotal();
+
+    $("todayQuickTotal")
+        .textContent =
+        formatShortTime(total);
+
+    $("analyticsToday")
+        .textContent =
+        formatTime(total);
 
 }
 
@@ -1456,11 +3284,127 @@ let musicRunning = false;
 let youtubeTime = 0;
 let youtubeRunning = false;
 
-let deepTime = 50 * 60;
+let deepDefault =
+    Number(
+        localStorage.getItem(
+            "agrimDeepDuration"
+        ) || 50
+    );
+
+let deepTime =
+    deepDefault * 60;
+
 let deepRunning = false;
 
-let pomodoro = 25 * 60;
+let pomodoro =
+    25 * 60;
+
 let pomRunning = false;
+
+
+/* ==================================================
+   ACTIVE TIMER
+================================================== */
+
+let activeTimer = null;
+
+
+function setActiveTimer(name){
+
+    activeTimer = name;
+
+    updateStatusBar();
+
+}
+
+
+function clearActiveTimer(name){
+
+    if(activeTimer === name){
+
+        activeTimer = null;
+
+    }
+
+    updateStatusBar();
+
+}
+
+
+function canStartTimer(name){
+
+    if(
+        activeTimer &&
+        activeTimer !== name
+    ){
+
+        showToast(
+            "⏸ Another study timer is already running. Pause it first."
+        );
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+
+/* ==================================================
+   STATUS BAR
+================================================== */
+
+function updateStatusBar(){
+
+    const dot =
+        $("systemStatusDot");
+
+    const status =
+        $("systemStatus");
+
+
+    if(activeTimer){
+
+        dot.className =
+            "status-dot active";
+
+        const names = {
+
+            normal:
+                "Normal Study running",
+
+            music:
+                "Music + Study running",
+
+            youtube:
+                "YouTube Study running",
+
+            deep:
+                "🔥 Deep Focus running",
+
+            pomodoro:
+                "🍅 Pomodoro running"
+
+        };
+
+        status.textContent =
+            names[activeTimer]
+            || "Study timer running";
+
+    }
+
+    else{
+
+        dot.className =
+            "status-dot";
+
+        status.textContent =
+            "Ready to study";
+
+    }
+
+}
 
 
 /* ==================================================
@@ -1482,7 +3426,9 @@ function renderTimers(){
 
 
     const pm =
-        Math.floor(pomodoro / 60);
+        Math.floor(
+            pomodoro / 60
+        );
 
     const ps =
         pomodoro % 60;
@@ -1496,7 +3442,9 @@ function renderTimers(){
 
 
     const dm =
-        Math.floor(deepTime / 60);
+        Math.floor(
+            deepTime / 60
+        );
 
     const ds =
         deepTime % 60;
@@ -1508,6 +3456,78 @@ function renderTimers(){
         +
         String(ds).padStart(2,"0");
 
+
+    $("normalStatus").textContent =
+        normalRunning
+        ? "● Studying"
+        : "Ready";
+
+
+    $("musicStatus").textContent =
+        musicRunning
+        ? "● Studying with music"
+        : "Ready";
+
+
+    $("youtubeStatus").textContent =
+        youtubeRunning
+        ? "● Studying with YouTube"
+        : "Ready";
+
+
+    $("deepStatus").textContent =
+        deepRunning
+        ? "🔥 Deep Focus in progress..."
+        : deepTime === 0
+            ? "Session complete"
+            : "Ready for deep work";
+
+
+    $("pomStatus").textContent =
+        pomRunning
+        ? "🍅 Pomodoro running"
+        : pomodoro === 0
+            ? "Break time"
+            : "Ready";
+
+
+    $("normalStatus")
+        .classList.toggle(
+            "running",
+            normalRunning
+        );
+
+    $("musicStatus")
+        .classList.toggle(
+            "running",
+            musicRunning
+        );
+
+    $("youtubeStatus")
+        .classList.toggle(
+            "running",
+            youtubeRunning
+        );
+
+    $("deepStatus")
+        .classList.toggle(
+            "running",
+            deepRunning
+        );
+
+    $("pomStatus")
+        .classList.toggle(
+            "running",
+            pomRunning
+        );
+
+
+    $("deepTimer")
+        .classList.toggle(
+            "deep-running",
+            deepRunning
+        );
+
 }
 
 
@@ -1518,14 +3538,49 @@ function renderTimers(){
 $("mainStart").onclick =
 function(){
 
-    normalRunning =
-        !normalRunning;
+    if(!normalRunning){
 
+        if(
+            !canStartTimer(
+                "normal"
+            )
+        ){
 
-    this.textContent =
-        normalRunning
-        ? "⏸ PAUSE"
-        : "▶ START STUDY";
+            return;
+
+        }
+
+        normalRunning = true;
+
+        setActiveTimer(
+            "normal"
+        );
+
+        this.textContent =
+            "⏸ PAUSE STUDY";
+
+        showToast(
+            "🧠 Normal Study started."
+        );
+
+    }
+
+    else{
+
+        normalRunning = false;
+
+        clearActiveTimer(
+            "normal"
+        );
+
+        this.textContent =
+            "▶ START STUDY";
+
+        showToast(
+            "⏸ Normal Study paused."
+        );
+
+    }
 
 };
 
@@ -1538,6 +3593,10 @@ function(){
     normalTime = 0;
 
     normalRunning = false;
+
+    clearActiveTimer(
+        "normal"
+    );
 
     $("mainStart").textContent =
         "▶ START STUDY";
@@ -1554,14 +3613,45 @@ function(){
 $("musicStart").onclick =
 function(){
 
-    musicRunning =
-        !musicRunning;
+    if(!musicRunning){
 
+        if(
+            !canStartTimer(
+                "music"
+            )
+        ){
 
-    this.textContent =
-        musicRunning
-        ? "⏸ PAUSE"
-        : "▶ START";
+            return;
+
+        }
+
+        musicRunning = true;
+
+        setActiveTimer(
+            "music"
+        );
+
+        this.textContent =
+            "⏸ PAUSE";
+
+        showToast(
+            "🎵 Music + Study started."
+        );
+
+    }
+
+    else{
+
+        musicRunning = false;
+
+        clearActiveTimer(
+            "music"
+        );
+
+        this.textContent =
+            "▶ START";
+
+    }
 
 };
 
@@ -1573,6 +3663,10 @@ function(){
 
     musicRunning = false;
 
+    clearActiveTimer(
+        "music"
+    );
+
     $("musicStart").textContent =
         "▶ START";
 
@@ -1582,20 +3676,51 @@ function(){
 
 
 /* ==================================================
-   YOUTUBE PODCAST + STUDY
+   YOUTUBE STUDY
 ================================================== */
 
 $("youtubeStart").onclick =
 function(){
 
-    youtubeRunning =
-        !youtubeRunning;
+    if(!youtubeRunning){
 
+        if(
+            !canStartTimer(
+                "youtube"
+            )
+        ){
 
-    this.textContent =
-        youtubeRunning
-        ? "⏸ PAUSE"
-        : "▶ START";
+            return;
+
+        }
+
+        youtubeRunning = true;
+
+        setActiveTimer(
+            "youtube"
+        );
+
+        this.textContent =
+            "⏸ PAUSE";
+
+        showToast(
+            "🎙️ YouTube Study started."
+        );
+
+    }
+
+    else{
+
+        youtubeRunning = false;
+
+        clearActiveTimer(
+            "youtube"
+        );
+
+        this.textContent =
+            "▶ START";
+
+    }
 
 };
 
@@ -1607,6 +3732,10 @@ function(){
 
     youtubeRunning = false;
 
+    clearActiveTimer(
+        "youtube"
+    );
+
     $("youtubeStart").textContent =
         "▶ START";
 
@@ -1615,7 +3744,9 @@ function(){
 };
 
 
-/* LOAD YOUTUBE PODCAST / STUDY VIDEO */
+/* ==================================================
+   LOAD YOUTUBE
+================================================== */
 
 $("loadYoutube").onclick =
 function(){
@@ -1694,8 +3825,67 @@ function(){
 
     $("youtubePlayer").src =
         "https://www.youtube.com/embed/"
-        + videoId
-        + "?autoplay=1";
+        +
+        videoId
+        +
+        "?autoplay=1";
+
+
+    showToast(
+        "🎙️ YouTube video loaded."
+    );
+
+};
+
+
+/* ==================================================
+   DEEP FOCUS DURATION
+================================================== */
+
+$("deepDuration").value =
+    String(deepDefault);
+
+
+$("deepDuration").onchange =
+function(){
+
+    if(deepRunning){
+
+        showToast(
+            "⏸ Pause Deep Focus before changing duration."
+        );
+
+        this.value =
+            String(
+                Math.ceil(
+                    deepTime / 60
+                )
+            );
+
+        return;
+
+    }
+
+
+    const minutes =
+        Number(
+            this.value
+        );
+
+    deepDefault =
+        minutes;
+
+    deepTime =
+        minutes * 60;
+
+
+    localStorage.setItem(
+        "agrimDeepDuration",
+        String(minutes)
+    );
+
+
+    renderTimers();
 
 };
 
@@ -1707,29 +3897,77 @@ function(){
 $("deepStart").onclick =
 function(){
 
-    if(deepTime <= 0){
-        deepTime = 50 * 60;
+    if(!deepRunning){
+
+        if(deepTime <= 0){
+
+            deepTime =
+                deepDefault * 60;
+
+        }
+
+
+        if(
+            !canStartTimer(
+                "deep"
+            )
+        ){
+
+            return;
+
+        }
+
+
+        deepRunning = true;
+
+        setActiveTimer(
+            "deep"
+        );
+
+
+        this.textContent =
+            "⏸ PAUSE DEEP FOCUS";
+
+
+        showToast(
+            "🔥 Deep Focus started. Lock in."
+        );
+
     }
 
+    else{
 
-    deepRunning =
-        !deepRunning;
+        deepRunning = false;
 
+        clearActiveTimer(
+            "deep"
+        );
 
-    this.textContent =
-        deepRunning
-        ? "⏸ PAUSE DEEP FOCUS"
-        : "▶ START DEEP FOCUS";
+        this.textContent =
+            "▶ START DEEP FOCUS";
+
+        showToast(
+            "⏸ Deep Focus paused."
+        );
+
+    }
 
 };
 
 
+/* RESET DEEP */
+
 $("deepReset").onclick =
 function(){
 
-    deepTime = 50 * 60;
+    deepTime =
+        deepDefault * 60;
 
     deepRunning = false;
+
+    clearActiveTimer(
+        "deep"
+    );
 
     $("deepStart").textContent =
         "▶ START DEEP FOCUS";
@@ -1746,19 +3984,48 @@ function(){
 $("pomStart").onclick =
 function(){
 
-    if(pomodoro <= 0){
-        pomodoro = 25 * 60;
+    if(!pomRunning){
+
+        if(
+            !canStartTimer(
+                "pomodoro"
+            )
+        ){
+
+            return;
+
+        }
+
+        if(pomodoro <= 0){
+
+            pomodoro =
+                25 * 60;
+
+        }
+
+        pomRunning = true;
+
+        setActiveTimer(
+            "pomodoro"
+        );
+
+        this.textContent =
+            "⏸ PAUSE";
+
     }
 
+    else{
 
-    pomRunning =
-        !pomRunning;
+        pomRunning = false;
 
+        clearActiveTimer(
+            "pomodoro"
+        );
 
-    this.textContent =
-        pomRunning
-        ? "⏸ PAUSE"
-        : "▶ START";
+        this.textContent =
+            "▶ START";
+
+    }
 
 };
 
@@ -1766,9 +4033,14 @@ function(){
 $("pomReset").onclick =
 function(){
 
-    pomodoro = 25 * 60;
+    pomodoro =
+        25 * 60;
 
     pomRunning = false;
+
+    clearActiveTimer(
+        "pomodoro"
+    );
 
     $("pomStart").textContent =
         "▶ START";
@@ -1814,19 +4086,25 @@ function renderGoals(){
         (goal,index)=>{
 
             if(goal.completed){
+
                 completed++;
+
             }
 
 
             const div =
-                document.createElement("div");
+                document.createElement(
+                    "div"
+                );
 
             div.className =
                 "goal-item";
 
 
             const checkbox =
-                document.createElement("input");
+                document.createElement(
+                    "input"
+                );
 
             checkbox.type =
                 "checkbox";
@@ -1849,7 +4127,9 @@ function renderGoals(){
 
 
             const text =
-                document.createElement("span");
+                document.createElement(
+                    "span"
+                );
 
             text.className =
                 "goal-text";
@@ -1868,7 +4148,9 @@ function renderGoals(){
 
 
             const deleteButton =
-                document.createElement("button");
+                document.createElement(
+                    "button"
+                );
 
             deleteButton.className =
                 "danger goal-delete";
@@ -1887,16 +4169,34 @@ function renderGoals(){
             );
 
 
-            div.appendChild(checkbox);
+            div.appendChild(
+                checkbox
+            );
 
-            div.appendChild(text);
+            div.appendChild(
+                text
+            );
 
-            div.appendChild(deleteButton);
+            div.appendChild(
+                deleteButton
+            );
 
-            list.appendChild(div);
+            list.appendChild(
+                div
+            );
 
         }
     );
+
+
+    if(goals.length === 0){
+
+        list.innerHTML =
+            `<div class="no-goals">
+                No goals yet. Add today's first target.
+            </div>`;
+
+    }
 
 
     const total =
@@ -1918,6 +4218,10 @@ function renderGoals(){
     $("goalProgress").style.width =
         percentage + "%";
 
+
+    $("goalMiniStatus").textContent =
+        percentage + "%";
+
 }
 
 
@@ -1928,7 +4232,6 @@ function(){
 
     const input =
         $("goalInput");
-
 
     const text =
         input.value.trim();
@@ -1965,10 +4268,15 @@ function(){
 
     input.focus();
 
+
+    showToast(
+        "🎯 Goal added."
+    );
+
 };
 
 
-/* ENTER KEY = ADD GOAL */
+/* ENTER KEY */
 
 $("goalInput").addEventListener(
     "keydown",
@@ -1984,7 +4292,7 @@ $("goalInput").addEventListener(
 );
 
 
-/* COMPLETE / UNCOMPLETE GOAL */
+/* COMPLETE */
 
 function toggleGoal(index){
 
@@ -1996,21 +4304,58 @@ function toggleGoal(index){
 
     renderGoals();
 
+
+    if(goals[index].completed){
+
+        showToast(
+            "✅ Goal completed!"
+        );
+
+    }
+
 }
 
 
-/* DELETE GOAL */
+/* DELETE */
 
 function deleteGoal(index){
 
-    goals.splice(index,1);
-
+    goals.splice(
+        index,
+        1
+    );
 
     saveGoals();
 
     renderGoals();
 
 }
+
+
+/* ==================================================
+   DAILY NOTE
+================================================== */
+
+$("dailyNote").value =
+    localStorage.getItem(
+        "agrimDailyNote_" + today()
+    ) || "";
+
+
+$("dailyNote").addEventListener(
+    "input",
+    function(){
+
+        localStorage.setItem(
+            "agrimDailyNote_" + today(),
+            this.value
+        );
+
+        $("noteSaved").textContent =
+            "✓ Saved just now";
+
+    }
+);
 
 
 /* ==================================================
@@ -2071,6 +4416,11 @@ function(){
         +
         "?utm_source=generator";
 
+
+    showToast(
+        "🎵 Spotify playlist loaded."
+    );
+
 };
 
 
@@ -2088,7 +4438,8 @@ let exams =
 
 function renderExams(){
 
-    const list = $("exams");
+    const list =
+        $("exams");
 
     list.innerHTML = "";
 
@@ -2098,11 +4449,14 @@ function renderExams(){
 
             const examDate =
                 new Date(
-                    exam.date + "T00:00:00"
+                    exam.date
+                    +
+                    "T00:00:00"
                 );
 
 
-            const now = new Date();
+            const now =
+                new Date();
 
 
             const todayDate =
@@ -2123,10 +4477,30 @@ function renderExams(){
 
 
             const div =
-                document.createElement("div");
+                document.createElement(
+                    "div"
+                );
+
+            div.className =
+                "exam";
 
 
-            div.className = "exam";
+            if(diff >= 0 && diff <= 3){
+
+                div.classList.add(
+                    "exam-near"
+                );
+
+            }
+
+
+            if(diff < 0){
+
+                div.classList.add(
+                    "exam-passed"
+                );
+
+            }
 
 
             let countdown;
@@ -2134,26 +4508,30 @@ function renderExams(){
 
             if(diff < 0){
 
-                countdown = "Passed";
+                countdown =
+                    "Passed";
 
             }
 
             else if(diff === 0){
 
-                countdown = "🔥 TODAY";
+                countdown =
+                    "🔥 TODAY";
 
             }
 
             else if(diff === 1){
 
-                countdown = "⚡ TOMORROW";
+                countdown =
+                    "⚡ TOMORROW";
 
             }
 
             else{
 
                 countdown =
-                    diff + " days left";
+                    diff +
+                    " days left";
 
             }
 
@@ -2187,10 +4565,22 @@ function renderExams(){
             `;
 
 
-            list.appendChild(div);
+            list.appendChild(
+                div
+            );
 
         }
     );
+
+
+    if(exams.length === 0){
+
+        list.innerHTML =
+            `<div class="no-goals">
+                No exams added yet.
+            </div>`;
+
+    }
 
 }
 
@@ -2198,9 +4588,12 @@ function renderExams(){
 function escapeHTML(text){
 
     const div =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
-    div.textContent = text;
+    div.textContent =
+        text;
 
     return div.innerHTML;
 
@@ -2210,7 +4603,10 @@ function escapeHTML(text){
 window.deleteExam =
 function(index){
 
-    exams.splice(index,1);
+    exams.splice(
+        index,
+        1
+    );
 
 
     localStorage.setItem(
@@ -2223,8 +4619,6 @@ function(index){
 
 };
 
-
-/* MAX 10 EXAMS */
 
 $("addExam").onclick =
 function(){
@@ -2283,6 +4677,483 @@ function(){
 
     renderExams();
 
+
+    showToast(
+        "📅 Exam added."
+    );
+
+};
+
+
+/* ==================================================
+   ALARM SYSTEM
+================================================== */
+
+let alarmEnabled =
+    localStorage.getItem(
+        "agrimAlarmEnabled"
+    ) !== "false";
+
+
+$("alarmEnabled").checked =
+    alarmEnabled;
+
+
+function updateAlarmText(){
+
+    $("alarmStateText")
+        .textContent =
+        alarmEnabled
+        ? "ON"
+        : "OFF";
+
+}
+
+
+$("alarmEnabled").onchange =
+function(){
+
+    alarmEnabled =
+        this.checked;
+
+    localStorage.setItem(
+        "agrimAlarmEnabled",
+        String(alarmEnabled)
+    );
+
+    updateAlarmText();
+
+    showToast(
+        alarmEnabled
+        ? "🔔 Deep Focus alarm enabled."
+        : "🔕 Deep Focus alarm disabled."
+    );
+
+};
+
+
+/* ==================================================
+   AUDIO ALARM
+================================================== */
+
+let audioContext = null;
+
+
+function getAudioContext(){
+
+    if(!audioContext){
+
+        const AudioCtx =
+            window.AudioContext
+            ||
+            window.webkitAudioContext;
+
+        if(!AudioCtx){
+
+            return null;
+
+        }
+
+        audioContext =
+            new AudioCtx();
+
+    }
+
+
+    if(
+        audioContext.state ===
+        "suspended"
+    ){
+
+        audioContext.resume();
+
+    }
+
+
+    return audioContext;
+
+}
+
+
+function playAlarm(){
+
+    if(!alarmEnabled){
+
+        return;
+
+    }
+
+
+    const ctx =
+        getAudioContext();
+
+
+    if(!ctx){
+
+        return;
+
+    }
+
+
+    const start =
+        ctx.currentTime;
+
+
+    /*
+       Multi-tone study completion alarm.
+       Generated locally — no audio file required.
+    */
+
+    const sequence = [
+
+        {
+            frequency:880,
+            delay:0,
+            duration:.22
+        },
+
+        {
+            frequency:1174,
+            delay:.28,
+            duration:.22
+        },
+
+        {
+            frequency:880,
+            delay:.56,
+            duration:.22
+        },
+
+        {
+            frequency:1174,
+            delay:.84,
+            duration:.30
+        }
+
+    ];
+
+
+    sequence.forEach(
+        tone => {
+
+            const osc =
+                ctx.createOscillator();
+
+            const gain =
+                ctx.createGain();
+
+
+            osc.type =
+                "sine";
+
+            osc.frequency.value =
+                tone.frequency;
+
+
+            gain.gain.setValueAtTime(
+                0,
+                start + tone.delay
+            );
+
+
+            gain.gain.linearRampToValueAtTime(
+                0.18,
+                start +
+                tone.delay +
+                .03
+            );
+
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                start +
+                tone.delay +
+                tone.duration
+            );
+
+
+            osc.connect(gain);
+
+            gain.connect(
+                ctx.destination
+            );
+
+
+            osc.start(
+                start +
+                tone.delay
+            );
+
+
+            osc.stop(
+                start +
+                tone.delay +
+                tone.duration
+            );
+
+        }
+    );
+
+}
+
+
+/* TEST ALARM */
+
+$("testAlarm").onclick =
+function(){
+
+    playAlarm();
+
+    showToast(
+        "🔊 Alarm test played."
+    );
+
+};
+
+
+/* ==================================================
+   BROWSER NOTIFICATION
+================================================== */
+
+function updateNotificationStatus(){
+
+    if(!("Notification" in window)){
+
+        $("notificationStatus")
+            .textContent =
+            "Browser notifications are not supported.";
+
+        return;
+
+    }
+
+
+    $("notificationStatus")
+        .textContent =
+        "Permission: "
+        +
+        Notification.permission;
+
+}
+
+
+$("notificationPermission").onclick =
+async function(){
+
+    if(!("Notification" in window)){
+
+        showToast(
+            "❌ Browser notifications are not supported."
+        );
+
+        return;
+
+    }
+
+
+    try{
+
+        const permission =
+            await Notification.requestPermission();
+
+        updateNotificationStatus();
+
+
+        if(permission === "granted"){
+
+            showToast(
+                "🔔 Browser notifications enabled."
+            );
+
+        }
+
+        else{
+
+            showToast(
+                "Notifications were not enabled."
+            );
+
+        }
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+    }
+
+};
+
+
+function sendCompletionNotification(task){
+
+    if(
+        !("Notification" in window)
+    ){
+
+        return;
+
+    }
+
+
+    if(
+        Notification.permission !==
+        "granted"
+    ){
+
+        return;
+
+    }
+
+
+    try{
+
+        new Notification(
+            "🔥 Deep Focus Complete!",
+            {
+                body:
+                    task
+                    ?
+                    `${task} — session completed.`
+                    :
+                    "Your Deep Focus session is complete.",
+                icon:"logo.png"
+            }
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+    }
+
+}
+
+
+/* ==================================================
+   SHOW COMPLETION ALARM
+================================================== */
+
+function showDeepCompletion(){
+
+    const task =
+        $("deepTask")
+        .value
+        .trim();
+
+
+    $("alarmTask").textContent =
+        task
+        ? `Task: ${task}`
+        : "Your Deep Focus session is complete.";
+
+
+    $("alarmOverlay")
+        .classList.add(
+            "show"
+        );
+
+
+    playAlarm();
+
+    sendCompletionNotification(
+        task
+    );
+
+
+    document.title =
+        "🔥 DEEP FOCUS COMPLETE!";
+
+
+    let flashes = 0;
+
+
+    const originalTitle =
+        "Agrim Agarwal Study Board";
+
+
+    const titleInterval =
+        setInterval(
+            () => {
+
+                document.title =
+                    flashes % 2 === 0
+                    ? "🔥 SESSION COMPLETE!"
+                    : originalTitle;
+
+                flashes++;
+
+
+                if(flashes >= 8){
+
+                    clearInterval(
+                        titleInterval
+                    );
+
+                    document.title =
+                        originalTitle;
+
+                }
+
+            },
+            500
+        );
+
+}
+
+
+/* DISMISS */
+
+$("dismissAlarm").onclick =
+function(){
+
+    $("alarmOverlay")
+        .classList.remove(
+            "show"
+        );
+
+};
+
+
+/* START ANOTHER */
+
+$("startAnotherFocus").onclick =
+function(){
+
+    $("alarmOverlay")
+        .classList.remove(
+            "show"
+        );
+
+
+    deepTime =
+        deepDefault * 60;
+
+
+    renderTimers();
+
+
+    if(currentPage !== "deep"){
+
+        go("deep");
+
+    }
+
+
+    setTimeout(
+        () => {
+
+            $("deepStart").click();
+
+        },
+        150
+    );
+
 };
 
 
@@ -2290,7 +5161,7 @@ function(){
    ANALYTICS CHART
 ================================================== */
 
-let chart;
+let chart = null;
 
 
 function drawChart(){
@@ -2306,12 +5177,18 @@ function drawChart(){
     const youtubeHours = [];
 
 
-    for(let i=6;i>=0;i--){
+    for(
+        let i = 6;
+        i >= 0;
+        i--
+    ){
 
-        const d = new Date();
+        const d =
+            new Date();
+
 
         d.setDate(
-            d.getDate()-i
+            d.getDate() - i
         );
 
 
@@ -2322,13 +5199,19 @@ function drawChart(){
         const month =
             String(
                 d.getMonth()+1
-            ).padStart(2,"0");
+            ).padStart(
+                2,
+                "0"
+            );
 
 
         const day =
             String(
                 d.getDate()
-            ).padStart(2,"0");
+            ).padStart(
+                2,
+                "0"
+            );
 
 
         const key =
@@ -2336,7 +5219,8 @@ function drawChart(){
 
 
         const value =
-            zoneData[key] || {};
+            zoneData[key]
+            || {};
 
 
         labels.push(
@@ -2379,7 +5263,9 @@ function drawChart(){
 
 
     if(chart){
+
         chart.destroy();
+
     }
 
 
@@ -2398,41 +5284,53 @@ function drawChart(){
 
                         {
 
-                            label:"Normal Study",
+                            label:
+                                "Normal Study",
 
-                            data:normalHours,
+                            data:
+                                normalHours,
 
-                            backgroundColor:"#ffd700"
-
-                        },
-
-                        {
-
-                            label:"Deep Focus",
-
-                            data:deepHours,
-
-                            backgroundColor:"#ff4f81"
+                            backgroundColor:
+                                "#ffd700"
 
                         },
 
                         {
 
-                            label:"Music + Study",
+                            label:
+                                "Deep Focus",
 
-                            data:musicHours,
+                            data:
+                                deepHours,
 
-                            backgroundColor:"#00e5ff"
+                            backgroundColor:
+                                "#ff4f81"
 
                         },
 
                         {
 
-                            label:"YouTube Podcast + Study",
+                            label:
+                                "Music + Study",
 
-                            data:youtubeHours,
+                            data:
+                                musicHours,
 
-                            backgroundColor:"#ff0000"
+                            backgroundColor:
+                                "#00e5ff"
+
+                        },
+
+                        {
+
+                            label:
+                                "YouTube Podcast + Study",
+
+                            data:
+                                youtubeHours,
+
+                            backgroundColor:
+                                "#ff0000"
 
                         }
 
@@ -2470,6 +5368,19 @@ function drawChart(){
                                 text:"Hours",
 
                                 color:"#fff"
+
+                            },
+
+                            ticks:{
+
+                                color:"#ddd"
+
+                            },
+
+                            grid:{
+
+                                color:
+                                    "#ffffff12"
 
                             }
 
@@ -2510,7 +5421,7 @@ function drawChart(){
 
     Object.values(zoneData)
         .forEach(
-            day=>{
+            day => {
 
                 normalTotal +=
                     day.normal || 0;
@@ -2528,23 +5439,36 @@ function drawChart(){
         );
 
 
-    $("normalTotal").textContent =
-        formatTime(normalTotal);
+    $("normalTotal")
+        .textContent =
+        formatTime(
+            normalTotal
+        );
 
 
-    $("deepTotal").textContent =
-        formatTime(deepTotal);
+    $("deepTotal")
+        .textContent =
+        formatTime(
+            deepTotal
+        );
 
 
-    $("musicTotal").textContent =
-        formatTime(musicTotal);
+    $("musicTotal")
+        .textContent =
+        formatTime(
+            musicTotal
+        );
 
 
-    $("youtubeTotal").textContent =
-        formatTime(youtubeTotal);
+    $("youtubeTotal")
+        .textContent =
+        formatTime(
+            youtubeTotal
+        );
 
 
-    $("allTotal").textContent =
+    $("allTotal")
+        .textContent =
         formatTime(
 
             normalTotal +
@@ -2553,6 +5477,9 @@ function drawChart(){
             youtubeTotal
 
         );
+
+
+    updateTodayTotal();
 
 }
 
@@ -2576,9 +5503,383 @@ function(){
 
         drawChart();
 
+        showToast(
+            "🗑️ Analytics cleared."
+        );
+
     }
 
 };
+
+
+/* ==================================================
+   THEME SYSTEM
+================================================== */
+
+let savedTheme =
+    localStorage.getItem(
+        "agrimStudyTheme"
+    )
+    || "midnight";
+
+
+function applyTheme(theme){
+
+    document.body.classList.remove(
+        "theme-midnight",
+        "theme-ocean",
+        "theme-royal",
+        "theme-forest"
+    );
+
+
+    document.body.classList.add(
+        "theme-" + theme
+    );
+
+
+    localStorage.setItem(
+        "agrimStudyTheme",
+        theme
+    );
+
+
+    document
+        .querySelectorAll(
+            ".theme-btn"
+        )
+        .forEach(
+            button => {
+
+                button.classList.toggle(
+                    "selected",
+                    button.dataset.theme ===
+                    theme
+                );
+
+            }
+        );
+
+}
+
+
+document
+    .querySelectorAll(
+        ".theme-btn"
+    )
+    .forEach(
+        button => {
+
+            button.onclick =
+                () =>
+                applyTheme(
+                    button.dataset.theme
+                );
+
+        }
+    );
+
+
+applyTheme(
+    savedTheme
+);
+
+
+/* ==================================================
+   EXPORT DATA
+================================================== */
+
+$("exportData").onclick =
+function(){
+
+    const exportObject = {
+
+        exportedAt:
+            new Date().toISOString(),
+
+        analytics:
+            zoneData,
+
+        goals:
+            goals,
+
+        exams:
+            exams,
+
+        deepTask:
+            localStorage.getItem(
+                "agrimDeepTask"
+            ) || "",
+
+        dailyNote:
+            localStorage.getItem(
+                "agrimDailyNote_" + today()
+            ) || "",
+
+        theme:
+            savedTheme,
+
+        alarmEnabled:
+            alarmEnabled
+
+    };
+
+
+    const blob =
+        new Blob(
+            [
+                JSON.stringify(
+                    exportObject,
+                    null,
+                    2
+                )
+            ],
+            {
+                type:
+                    "application/json"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(
+            blob
+        );
+
+
+    const a =
+        document.createElement(
+            "a"
+        );
+
+
+    a.href =
+        url;
+
+    a.download =
+        "agrim-study-board-backup.json";
+
+
+    a.click();
+
+
+    URL.revokeObjectURL(
+        url
+    );
+
+
+    showToast(
+        "📦 Study Board data exported."
+    );
+
+};
+
+
+/* ==================================================
+   RESET EVERYTHING
+================================================== */
+
+$("resetEverything").onclick =
+function(){
+
+    const confirmed =
+        confirm(
+            "This will reset goals, exams, notes, analytics, timers and Study Board settings. Continue?"
+        );
+
+
+    if(!confirmed){
+
+        return;
+
+    }
+
+
+    localStorage.removeItem(
+        "agrimZoneData"
+    );
+
+    localStorage.removeItem(
+        "agrimTodaysGoals"
+    );
+
+    localStorage.removeItem(
+        "agrimExams"
+    );
+
+    localStorage.removeItem(
+        "agrimDeepTask"
+    );
+
+    localStorage.removeItem(
+        "agrimDeepDuration"
+    );
+
+    localStorage.removeItem(
+        "agrimAlarmEnabled"
+    );
+
+    localStorage.removeItem(
+        "agrimStudyTheme"
+    );
+
+
+    Object.keys(
+        localStorage
+    )
+    .forEach(
+        key => {
+
+            if(
+                key.startsWith(
+                    "agrimDailyNote_"
+                )
+            ){
+
+                localStorage.removeItem(
+                    key
+                );
+
+            }
+
+        }
+    );
+
+
+    location.reload();
+
+};
+
+
+/* ==================================================
+   KEYBOARD SHORTCUTS
+================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        const tag =
+            document.activeElement
+                ?.tagName
+                ?.toLowerCase();
+
+
+        /*
+           Never hijack Space while typing.
+        */
+
+        if(
+            event.key === " "
+            &&
+            (
+                tag === "input"
+                ||
+                tag === "textarea"
+                ||
+                tag === "select"
+            )
+        ){
+
+            return;
+
+        }
+
+
+        if(
+            event.key === " "
+        ){
+
+            event.preventDefault();
+
+
+            if(currentPage === "study"){
+
+                $("mainStart").click();
+
+            }
+
+            else if(
+                currentPage === "music"
+            ){
+
+                $("musicStart").click();
+
+            }
+
+            else if(
+                currentPage === "youtube"
+            ){
+
+                $("youtubeStart").click();
+
+            }
+
+            else if(
+                currentPage === "deep"
+            ){
+
+                $("deepStart").click();
+
+            }
+
+            else if(
+                currentPage === "analytics"
+            ){
+
+                go("study");
+
+            }
+
+            return;
+
+        }
+
+
+        const key =
+            event.key;
+
+
+        if(key === "1"){
+
+            go("study");
+
+        }
+
+        else if(key === "2"){
+
+            go("music");
+
+        }
+
+        else if(key === "3"){
+
+            go("youtube");
+
+        }
+
+        else if(key === "4"){
+
+            go("deep");
+
+        }
+
+        else if(key === "5"){
+
+            go("analytics");
+
+        }
+
+        else if(
+            key === "6"
+        ){
+
+            go("settings");
+
+        }
+
+    }
+);
 
 
 /* ==================================================
@@ -2590,173 +5891,295 @@ let lastUpdate =
 
 
 setInterval(
-function(){
+    function(){
 
-    updateClock();
-
-
-    const now =
-        Date.now();
+        updateClock();
 
 
-    /*
-       IMPORTANT:
-       Calculate elapsed time from the
-       previous loop instead of relying
-       on exactly 250ms intervals.
-    */
-
-    const elapsed =
-        Math.floor(
-            (
-                now -
-                lastUpdate
-            ) / 1000
-        );
+        const now =
+            Date.now();
 
 
-    if(elapsed <= 0){
-        return;
-    }
-
-
-    /*
-       NORMAL STUDY
-    */
-
-    if(normalRunning){
-
-        normalTime += elapsed;
-
-        addStudyData(
-            "normal",
-            elapsed
-        );
-
-    }
-
-
-    /*
-       MUSIC STUDY
-    */
-
-    if(musicRunning){
-
-        musicTime += elapsed;
-
-        addStudyData(
-            "music",
-            elapsed
-        );
-
-    }
-
-
-    /*
-       YOUTUBE PODCAST + STUDY
-    */
-
-    if(youtubeRunning){
-
-        youtubeTime += elapsed;
-
-        addStudyData(
-            "youtube",
-            elapsed
-        );
-
-    }
-
-
-    /*
-       DEEP FOCUS COUNTDOWN
-    */
-
-    if(deepRunning){
-
-        const before =
-            deepTime;
-
-
-        deepTime =
-            Math.max(
-                0,
-                deepTime -
-                elapsed
+        const elapsed =
+            Math.floor(
+                (
+                    now -
+                    lastUpdate
+                ) / 1000
             );
 
 
-        const actualDeepSeconds =
-            before -
-            deepTime;
+        if(elapsed <= 0){
+
+            return;
+
+        }
 
 
-        if(actualDeepSeconds > 0){
+        /*
+           NORMAL STUDY
+        */
+
+        if(normalRunning){
+
+            normalTime +=
+                elapsed;
 
             addStudyData(
-                "deep",
-                actualDeepSeconds
-            );
-
-        }
-
-
-        if(deepTime === 0){
-
-            deepRunning = false;
-
-            $("deepStart").textContent =
-                "▶ START DEEP FOCUS";
-
-
-            alert(
-                "🔥 DEEP FOCUS SESSION COMPLETE!"
-            );
-
-        }
-
-    }
-
-
-    /*
-       POMODORO COUNTDOWN
-    */
-
-    if(pomRunning){
-
-        pomodoro =
-            Math.max(
-                0,
-                pomodoro -
+                "normal",
                 elapsed
             );
 
-
-        if(pomodoro === 0){
-
-            pomRunning = false;
-
-            $("pomStart").textContent =
-                "▶ START";
+        }
 
 
-            alert(
-                "🍅 Pomodoro complete! Take a break."
+        /*
+           MUSIC STUDY
+        */
+
+        if(musicRunning){
+
+            musicTime +=
+                elapsed;
+
+            addStudyData(
+                "music",
+                elapsed
             );
 
         }
 
+
+        /*
+           YOUTUBE
+        */
+
+        if(youtubeRunning){
+
+            youtubeTime +=
+                elapsed;
+
+            addStudyData(
+                "youtube",
+                elapsed
+            );
+
+        }
+
+
+        /*
+           DEEP FOCUS
+        */
+
+        if(deepRunning){
+
+            const before =
+                deepTime;
+
+
+            deepTime =
+                Math.max(
+                    0,
+                    deepTime -
+                    elapsed
+                );
+
+
+            const actualDeepSeconds =
+                before -
+                deepTime;
+
+
+            if(
+                actualDeepSeconds > 0
+            ){
+
+                addStudyData(
+                    "deep",
+                    actualDeepSeconds
+                );
+
+            }
+
+
+            if(
+                deepTime === 0
+            ){
+
+                deepRunning =
+                    false;
+
+
+                clearActiveTimer(
+                    "deep"
+                );
+
+
+                $("deepStart")
+                    .textContent =
+                    "▶ START DEEP FOCUS";
+
+
+                showDeepCompletion();
+
+            }
+
+        }
+
+
+        /*
+           POMODORO
+        */
+
+        if(pomRunning){
+
+            pomodoro =
+                Math.max(
+                    0,
+                    pomodoro -
+                    elapsed
+                );
+
+
+            if(
+                pomodoro === 0
+            ){
+
+                pomRunning =
+                    false;
+
+
+                clearActiveTimer(
+                    "pomodoro"
+                );
+
+
+                $("pomStart")
+                    .textContent =
+                    "▶ START";
+
+
+                playPomodoroAlarm();
+
+
+                showToast(
+                    "🍅 Pomodoro complete! Take a break."
+                );
+
+            }
+
+        }
+
+
+        lastUpdate =
+            now;
+
+
+        renderTimers();
+
+        updateTodayTotal();
+
+
+    },
+    250
+);
+
+
+/* ==================================================
+   POMODORO ALARM
+================================================== */
+
+function playPomodoroAlarm(){
+
+    if(!alarmEnabled){
+
+        return;
+
     }
 
 
-    lastUpdate = now;
+    const ctx =
+        getAudioContext();
 
 
-    renderTimers();
+    if(!ctx){
+
+        return;
+
+    }
 
 
-},
-250
+    const start =
+        ctx.currentTime;
+
+
+    [659,784,659].forEach(
+        (frequency,index)=>{
+
+            const osc =
+                ctx.createOscillator();
+
+            const gain =
+                ctx.createGain();
+
+
+            osc.type =
+                "sine";
+
+            osc.frequency.value =
+                frequency;
+
+
+            const delay =
+                index * .35;
+
+
+            gain.gain.setValueAtTime(
+                0,
+                start + delay
+            );
+
+
+            gain.gain.linearRampToValueAtTime(
+                .15,
+                start + delay + .03
+            );
+
+
+            gain.gain.exponentialRampToValueAtTime(
+                .001,
+                start + delay + .28
+            );
+
+
+            osc.connect(gain);
+
+            gain.connect(
+                ctx.destination
+            );
+
+
+            osc.start(
+                start + delay
+            );
+
+            osc.stop(
+                start + delay + .3
+            );
+
+        }
+    );
+
+}
+
+
+/* ==================================================
+   EXAM REFRESH
+================================================== */
+
+setInterval(
+    renderExams,
+    60000
 );
 
 
@@ -2772,16 +6195,30 @@ renderGoals();
 
 renderExams();
 
+updateTodayTotal();
+
+updateAlarmText();
+
+updateNotificationStatus();
+
+updateStatusBar();
+
 go(currentPage);
 
 
-/*
-   Refresh exam countdown every minute
-*/
+/* ==================================================
+   KEEP CLOCK / TODAY DISPLAY ALIVE
+================================================== */
 
 setInterval(
-    renderExams,
-    60000
+    function(){
+
+        updateClock();
+
+        updateTodayTotal();
+
+    },
+    1000
 );
 
 </script>
