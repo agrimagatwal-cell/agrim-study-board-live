@@ -931,6 +931,128 @@ textarea{
 }
 
 
+
+/* ==================================================
+   DEEP FOCUS FULL SCREEN LOCK
+================================================== */
+
+.deep-lock-overlay{
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    background:
+        radial-gradient(
+            circle at center,
+            #07152df5,
+            #02040bf9
+        );
+    backdrop-filter:blur(14px);
+    z-index:20000;
+    user-select:none;
+}
+
+.deep-lock-overlay.show{
+    display:flex;
+}
+
+.deep-lock-box{
+    width:min(760px,92vw);
+    text-align:center;
+    padding:45px 25px;
+    border-radius:30px;
+    border:1px solid #00e5ff55;
+    background:
+        linear-gradient(
+            145deg,
+            #07101df5,
+            #11142df5
+        );
+    box-shadow:
+        0 0 80px #00e5ff22,
+        0 25px 100px #000;
+}
+
+.deep-lock-icon{
+    font-size:70px;
+    margin-bottom:8px;
+}
+
+.deep-lock-box h2{
+    margin:5px 0 8px;
+    font-size:32px;
+}
+
+.deep-lock-status{
+    color:#00ff99;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:12px;
+}
+
+.deep-lock-task{
+    color:var(--gold);
+    font-weight:700;
+    font-size:18px;
+    margin:10px 0 20px;
+    word-break:break-word;
+}
+
+.deep-lock-timer{
+    font-size:75px;
+    font-weight:800;
+    font-variant-numeric:tabular-nums;
+    margin:10px 0 25px;
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan),
+            #fff,
+            var(--pink),
+            var(--gold)
+        );
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.deep-lock-note{
+    font-size:12px;
+    opacity:.55;
+    margin-bottom:20px;
+}
+
+body.deep-lock-active{
+    overflow:hidden;
+    user-select:none;
+}
+
+body.deep-lock-active > .container{
+    pointer-events:none;
+}
+
+body.deep-lock-active .deep-lock-overlay{
+    pointer-events:auto;
+}
+
+@media(max-width:800px){
+
+    .deep-lock-box{
+        padding:35px 18px;
+    }
+
+    .deep-lock-timer{
+        font-size:55px;
+    }
+
+    .deep-lock-box h2{
+        font-size:25px;
+    }
+
+}
+
 /* ==================================================
    DEEP FOCUS CONTROLS
 ================================================== */
@@ -2859,6 +2981,53 @@ select:focus-visible{
 
 
 <!-- ==================================================
+     DEEP FOCUS FULL SCREEN LOCK
+================================================== -->
+
+<div
+    class="deep-lock-overlay"
+    id="deepLockOverlay">
+
+<div class="deep-lock-box">
+
+<div class="deep-lock-icon">
+    🔒
+</div>
+
+<h2>
+    DEEP FOCUS LOCKED
+</h2>
+
+<div class="deep-lock-status">
+    FOCUS SESSION IN PROGRESS
+</div>
+
+<div
+    class="deep-lock-task"
+    id="deepLockTask">
+    Deep Focus
+</div>
+
+<div
+    class="deep-lock-timer"
+    id="deepLockTimer">
+    50:00
+</div>
+
+<p class="deep-lock-note">
+    Full-screen lock is active. Study Board controls and navigation are locked until you pause Deep Focus.
+</p>
+
+<button id="deepLockPause">
+    ⏸ PAUSE DEEP FOCUS
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ==================================================
      TOAST CONTAINER
 ================================================== -->
 
@@ -3018,6 +3187,20 @@ let currentPage =
 
 
 function go(page){
+
+    if(
+        deepRunning
+        &&
+        page !== "deep"
+    ){
+
+        showToast(
+            "🔒 Deep Focus is locked. Pause Deep Focus first."
+        );
+
+        return;
+
+    }
 
     const target =
         $(page);
@@ -3528,6 +3711,8 @@ function renderTimers(){
             deepRunning
         );
 
+    updateDeepLockUI();
+
 }
 
 
@@ -3891,6 +4076,131 @@ function(){
 
 
 /* ==================================================
+   DEEP FOCUS FULL SCREEN LOCK
+================================================== */
+
+function updateDeepLockUI(){
+
+    const overlay =
+        $("deepLockOverlay");
+
+    if(!overlay){
+        return;
+    }
+
+    if(deepRunning){
+
+        overlay.classList.add("show");
+
+        document.body.classList.add(
+            "deep-lock-active"
+        );
+
+        $("deepLockTimer").textContent =
+            $("deepTimer").textContent;
+
+        const task =
+            $("deepTask")
+            .value
+            .trim();
+
+        $("deepLockTask").textContent =
+            task
+            ? `Task: ${task}`
+            : "Deep Focus";
+
+    }
+
+    else{
+
+        overlay.classList.remove("show");
+
+        document.body.classList.remove(
+            "deep-lock-active"
+        );
+
+    }
+
+}
+
+
+/*
+   Fullscreen is requested directly from the
+   user's Deep Focus start action.
+*/
+async function enterDeepFullscreen(){
+
+    try{
+
+        if(
+            !document.fullscreenElement
+            &&
+            document.documentElement.requestFullscreen
+        ){
+
+            await document.documentElement.requestFullscreen();
+
+        }
+
+    }
+    catch(error){
+
+        console.warn(
+            "Fullscreen request was not available:",
+            error
+        );
+
+        showToast(
+            "⚠️ Browser fullscreen was not available. Deep Focus lock is still active."
+        );
+
+    }
+
+}
+
+
+/*
+   Browser security requires Esc/F11 to be allowed
+   to leave fullscreen. The Study Board itself
+   remains locked until Deep Focus is paused.
+*/
+document.addEventListener(
+    "fullscreenchange",
+    function(){
+
+        updateDeepLockUI();
+
+    }
+);
+
+
+/* Pause button inside the locked fullscreen view. */
+$("deepLockPause").onclick =
+function(){
+
+    $("deepStart").click();
+
+};
+
+
+/* Warn before browser/tab close or reload while
+   Deep Focus is actively running. */
+window.addEventListener(
+    "beforeunload",
+    function(event){
+
+        if(deepRunning){
+
+            event.preventDefault();
+            event.returnValue = "";
+
+        }
+
+    }
+);
+
+
+/* ==================================================
    DEEP FOCUS
 ================================================== */
 
@@ -3924,6 +4234,10 @@ function(){
             "deep"
         );
 
+        updateDeepLockUI();
+
+        enterDeepFullscreen();
+
 
         this.textContent =
             "⏸ PAUSE DEEP FOCUS";
@@ -3942,6 +4256,21 @@ function(){
         clearActiveTimer(
             "deep"
         );
+
+        updateDeepLockUI();
+
+        if(document.fullscreenElement){
+
+            document.exitFullscreen()
+                .catch(
+                    error =>
+                    console.warn(
+                        "Could not exit fullscreen:",
+                        error
+                    )
+                );
+
+        }
 
         this.textContent =
             "▶ START DEEP FOCUS";
@@ -3968,6 +4297,21 @@ function(){
     clearActiveTimer(
         "deep"
     );
+
+    updateDeepLockUI();
+
+    if(document.fullscreenElement){
+
+        document.exitFullscreen()
+            .catch(
+                error =>
+                console.warn(
+                    "Could not exit fullscreen:",
+                    error
+                )
+            );
+
+    }
 
     $("deepStart").textContent =
         "▶ START DEEP FOCUS";
@@ -4375,6 +4719,8 @@ function(){
         "agrimDeepTask",
         this.value
     );
+
+    updateDeepLockUI();
 
 };
 
@@ -5759,6 +6105,18 @@ document.addEventListener(
     "keydown",
     function(event){
 
+        if(
+            deepRunning
+            &&
+            event.key !== " "
+        ){
+
+            event.preventDefault();
+
+            return;
+
+        }
+
         const tag =
             document.activeElement
                 ?.tagName
@@ -6013,6 +6371,21 @@ setInterval(
                 clearActiveTimer(
                     "deep"
                 );
+
+                updateDeepLockUI();
+
+                if(document.fullscreenElement){
+
+                    document.exitFullscreen()
+                        .catch(
+                            error =>
+                            console.warn(
+                                "Could not exit fullscreen:",
+                                error
+                            )
+                        );
+
+                }
 
 
                 $("deepStart")
