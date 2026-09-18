@@ -785,23 +785,853 @@ document.addEventListener("keydown",e=>{
 /* ---------- Main timing engine ---------- */
 let lastTick=performance.now();
 setInterval(()=>{
- const now=performance.now(),elapsed=Math.min(3,Math.max(0,(now-lastTick)/1000));lastTick=now;
- updateClock();
- if(elapsed<=0)return;
+  const now=performance.now(),elapsed=Math.min(3,Math.max(0,(now-lastTick)/1000));lastTick=now;
+  updateClock();
+  if(elapsed<=0)return;
 
- ["normal","music","youtube"].forEach(z=>{
-   if(timers[z].running){const s=Math.floor(elapsed);timers[z].seconds+=s;addAnalytics(z,s)}
+  // Fixed count-up timers (Normal / Music / YouTube)
+  ["normal","music","youtube"].forEach(z=>{
+    if(timers[z].running){
+      const prev = Math.floor(timers[z].seconds);
+      timers[z].seconds += elapsed;
+      const added = Math.floor(timers[z].seconds) - prev;
+      if(added > 0) addAnalytics(z, added);
+    }
+  });
+
+  if(timers.pom.running){
+    timers.pom.seconds=Math.max(0,timers.pom.seconds-elapsed);
+    if(timers.pom.seconds<=0){timers.pom.seconds=0;setRunning("pom",false);playPomAlarm();showToast("🍅 Pomodoro complete!")}
+  }
+  if(timers.deep.running){
+    const before=timers.deep.seconds;timers.deep.seconds=Math.max(0,timers.deep.seconds-elapsed);
+    const spent=before-timers.deep.seconds;if(spent>0)addAnalytics("deep",spent);
+    if(timers.deep.seconds<=0)completeDeep();<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Agrim Agarwal Study Board — focus, discipline, analytics and productivity.">
+<title>Agrim Agarwal Study Board</title>
+<link rel="icon" type="image/png" href="logo.png">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --accent:#ffd166;--accent2:#ff8c42;--cyan:#00e5ff;--pink:#ff4f81;--purple:#9d4edd;--green:#00e599;
+  --bg1:#050816;--bg2:#10152d;--bg3:#160b2d;--card:rgba(7,16,29,.78);--text:#fff;--muted:#aeb8cc;
+  --border:rgba(255,255,255,.12);--danger:#ff5277;--shadow:rgba(0,0,0,.48);
+}
+body{
+  margin:0;min-height:100vh;color:var(--text);font-family:Inter,system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 8% 12%,color-mix(in srgb,var(--cyan) 20%,transparent),transparent 25%),
+    radial-gradient(circle at 92% 12%,color-mix(in srgb,var(--purple) 22%,transparent),transparent 27%),
+    radial-gradient(circle at 15% 90%,color-mix(in srgb,var(--pink) 16%,transparent),transparent 28%),
+    linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+  background-size:180% 180%;animation:bgMove 22s ease-in-out infinite alternate;overflow-x:hidden;
+}
+body.reduce-motion *,body.reduce-motion{animation-duration:.001ms!important;transition-duration:.001ms!important}
+@keyframes bgMove{0%{background-position:0 0}50%{background-position:100% 50%}100%{background-position:0 100%}}
+
+body.theme-midnight{--accent:#ffd166;--accent2:#ff8c42;--cyan:#00e5ff;--pink:#ff4f81;--purple:#9d4edd;--bg1:#050816;--bg2:#10152d;--bg3:#160b2d}
+body.theme-ocean{--accent:#ffe66d;--accent2:#00b4d8;--cyan:#00f5ff;--pink:#48cae4;--purple:#4361ee;--bg1:#001219;--bg2:#003049;--bg3:#001f2d}
+body.theme-royal{--accent:#ffd166;--accent2:#ff70a6;--cyan:#8ecae6;--pink:#ff70a6;--purple:#8338ec;--bg1:#10002b;--bg2:#240046;--bg3:#3c096c}
+body.theme-forest{--accent:#d9ed92;--accent2:#76c893;--cyan:#52b788;--pink:#95d5b2;--purple:#40916c;--bg1:#081c15;--bg2:#1b4332;--bg3:#2d6a4f}
+body.theme-sunset{--accent:#ffcf56;--accent2:#ff7b54;--cyan:#ff9f1c;--pink:#ff4d6d;--purple:#c9184a;--bg1:#210000;--bg2:#451952;--bg3:#7f1d1d}
+body.theme-cyber{--accent:#b6ff00;--accent2:#00ff99;--cyan:#00ffff;--pink:#ff00e5;--purple:#6c00ff;--bg1:#02040a;--bg2:#06131a;--bg3:#160022}
+body.theme-arctic{--accent:#e8f7ff;--accent2:#78c6ff;--cyan:#00d9ff;--pink:#b388ff;--purple:#6f8cff;--bg1:#07131d;--bg2:#12324a;--bg3:#1d3557}
+
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#0006}::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),var(--purple),var(--pink));border-radius:20px}
+button,input,textarea,select{font:inherit}
+button{border:0;cursor:pointer;color:#06101a;font-weight:800;border-radius:12px;padding:11px 16px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--pink));transition:.2s;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+button:hover{transform:translateY(-2px);filter:brightness(1.07)}button:active{transform:translateY(0)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button.secondary{background:#ffffff12;color:#fff;border:1px solid var(--border);box-shadow:none}
+button.success{background:#00e59920;color:#fff;border:1px solid #00e59955;box-shadow:none}
+button.danger{background:#ff527718;color:#fff;border:1px solid #ff527755;box-shadow:none}
+button.ghost{background:transparent;color:var(--muted);border:1px solid var(--border);box-shadow:none}
+input,textarea,select{
+  width:100%;border:1px solid var(--border);border-radius:12px;background:#0005;color:#fff;padding:12px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00e5ff12}
+input::placeholder,textarea::placeholder{color:#8791a7}textarea{resize:vertical;min-height:120px}
+.container{width:min(1250px,96vw);margin:auto;padding:18px 0 10px}
+.header{text-align:center;margin-bottom:12px}.logo{width:82px;height:82px;object-fit:contain;display:block;margin:auto;filter:drop-shadow(0 0 12px var(--accent)) drop-shadow(0 0 25px var(--pink))}
+.title{
+  font-family:"Great Vibes",cursive;font-size:clamp(48px,7vw,78px);line-height:1;margin:4px 0;
+  background:linear-gradient(90deg,#fff,var(--accent),#fff,var(--accent2));background-size:300%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:titleMove 5s linear infinite;
+}
+@keyframes titleMove{to{background-position:300% center}}
+.subtitle{font-size:11px;letter-spacing:3px;color:var(--muted)}
+.statusbar{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:14px auto}
+.pill{display:flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--border);background:#ffffff0b;border-radius:999px;font-size:12px;backdrop-filter:blur(10px)}
+.dot{width:9px;height:9px;border-radius:50%;background:#777}.dot.active{background:var(--green);box-shadow:0 0 12px var(--green)}.dot.warn{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 20px;position:sticky;top:8px;z-index:50}
+.nav button{background:#07101ddd;color:#fff;border:1px solid var(--border);box-shadow:0 10px 30px #0005;backdrop-filter:blur(14px);font-size:12px}
+.nav button.active{background:linear-gradient(135deg,var(--accent),var(--pink));color:#06101a}
+.page{display:none;animation:pageIn .25s ease}.page.active{display:block}@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:24px;padding:22px;
+  backdrop-filter:blur(18px);box-shadow:0 22px 70px var(--shadow),inset 0 1px #fff1;min-width:0;
+}
+.card.full{grid-column:1/-1}.center{text-align:center}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.section-head h2,.section-head h3{margin:0}.muted,.small{color:var(--muted);font-size:12px}.small{opacity:.82}
+.badge{width:max-content;max-width:100%;margin:8px auto 16px;padding:7px 13px;border:1px solid #00e5ff55;border-radius:999px;background:#00e5ff0e;font-size:11px;font-weight:800;letter-spacing:.7px}
+.buttons{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:13px}
+.clock{
+  width:min(300px,76vw);aspect-ratio:1;margin:8px auto 15px;border-radius:50%;position:relative;
+  background:radial-gradient(circle,#111b34 0 64%,#070c19 65%);border:7px solid var(--accent);
+  box-shadow:0 0 16px var(--accent),0 0 45px #ff00aa35,inset 0 0 30px #000;
+}
+.clock:before{content:"";position:absolute;inset:-3px;border:2px solid var(--cyan);border-radius:50%;animation:clockGlow 3s ease-in-out infinite alternate}
+@keyframes clockGlow{from{opacity:.35}to{opacity:1}}
+.number{position:absolute;width:30px;text-align:center;font-size:16px;font-weight:800;transform:translate(-50%,-50%)}
+.n12{left:50%;top:8%}.n1{left:71%;top:13%}.n2{left:86%;top:28%}.n3{left:92%;top:50%}.n4{left:86%;top:72%}.n5{left:71%;top:87%}.n6{left:50%;top:92%}.n7{left:29%;top:87%}.n8{left:14%;top:72%}.n9{left:8%;top:50%}.n10{left:14%;top:28%}.n11{left:29%;top:13%}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;transform:translateX(-50%);border-radius:10px;z-index:5}.hour{width:9px;height:68px;background:#fff}.minute{width:6px;height:98px;background:#dce8ff}.second{width:3px;height:112px;background:var(--pink)}
+.clock .dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;background:var(--accent);z-index:10;box-shadow:0 0 14px var(--accent)}
+.digital{font-family:"JetBrains Mono",monospace;text-align:center;font-size:32px;font-weight:700}.label{text-align:center;font-size:10px;letter-spacing:3px;color:var(--muted)}
+.timer,.focus-timer,.lock-timer{font-family:"JetBrains Mono",monospace;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.timer{font-size:48px;margin:4px 0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.focus-timer{font-size:82px;margin:18px 0;background:linear-gradient(90deg,var(--cyan),#fff,var(--pink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.running{color:var(--green)!important}.pulse{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{opacity:.65}}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row .grow{flex:1}
+.progress{height:12px;border-radius:999px;background:#fff1;border:1px solid #fff2;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink),var(--accent));transition:.35s}
+.goal{display:flex;align-items:center;gap:10px;padding:10px;margin-top:8px;border-radius:12px;background:#fff0b;border:1px solid #fff2}.goal span{flex:1;word-break:break-word}.goal.done span{text-decoration:line-through;opacity:.5}.goal input{width:18px;height:18px;accent-color:var(--accent);padding:0}.mini-btn{padding:7px 9px;font-size:11px}
+.exam{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;margin-top:8px;border-radius:12px;background:#fff0b;border:1px solid #fff2}.exam.near{border-color:#ffd16677;background:#ffd1660c}.exam.passed{opacity:.5}
+.embed{width:100%;height:370px;border:0;border-radius:16px;background:#000}
+.hero-note{text-align:center;color:var(--muted);font-size:12px;max-width:650px;margin:10px auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:18px;border:1px solid #fff2;border-radius:17px;background:#fff0b;text-align:center}.stat b{display:block;font:700 23px "JetBrains Mono";margin-top:7px}
+.chart-wrap{height:390px;margin-top:22px}.settings{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.setting{padding:17px;border:1px solid #fff2;border-radius:17px;background:#fff0a}
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.theme-btn{background:#fff1;color:#fff;border:1px solid #fff2;box-shadow:none;text-align:left}.theme-btn.selected{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;border-color:transparent}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.shortcut{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #fff1;font-size:12px}.shortcut kbd{padding:3px 7px;border:1px solid #fff3;border-radius:5px;background:#fff1;font-family:monospace}
+.ambient-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ambient-btn{background:#fff1;color:#fff;border:1px solid #fff2;box-shadow:none}.ambient-btn.active{border-color:var(--cyan);box-shadow:0 0 18px #00e5ff25}
+.range{accent-color:var(--cyan)}
+.footer{text-align:center;color:var(--muted);font-size:10px;letter-spacing:1px;margin:25px 0 10px}
+.toast-wrap{position:fixed;right:18px;bottom:18px;z-index:40000;display:flex;flex-direction:column;gap:8px;max-width:360px}.toast{padding:12px 15px;border-radius:13px;background:#07101df5;border:1px solid #fff2;box-shadow:0 15px 45px #0008;font-size:12px;animation:toastIn .25s ease}@keyframes toastIn{from{opacity:0;transform:translateX(25px)}to{opacity:1;transform:none}}
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:#000c;backdrop-filter:blur(14px);z-index:30000}.overlay.show{display:flex}
+.modal{width:min(620px,94vw);padding:32px 24px;text-align:center;border-radius:28px;background:linear-gradient(145deg,#07101df7,#11142df7);border:1px solid var(--accent);box-shadow:0 0 90px #ffd16625,0 25px 100px #000}
+.alarm-icon{font-size:62px;animation:shake .5s infinite}@keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.lock-box{width:min(760px,92vw);text-align:center;padding:44px 24px;border-radius:30px;background:linear-gradient(145deg,#06111ef7,#11152ff7);border:1px solid var(--cyan);box-shadow:0 0 90px #00e5ff20,0 25px 100px #000}
+.lock-icon{font-size:68px}.lock-timer{font-size:76px;margin:12px 0;background:linear-gradient(90deg,var(--cyan),#fff,var(--pink),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+body.deep-lock{overflow:hidden;user-select:none}body.deep-lock>.container{pointer-events:none}body.deep-lock .lock-overlay{pointer-events:auto}
+.hidden{display:none!important}
+@media(max-width:900px){.grid,.settings{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.ambient-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.container{padding-top:10px}.nav{position:static}.clock{width:min(270px,78vw)}.focus-timer{font-size:55px}.timer{font-size:40px}.stats{grid-template-columns:1fr}.theme-grid{grid-template-columns:1fr}.embed{height:300px}.row.stack-mobile{flex-direction:column;align-items:stretch}.lock-timer{font-size:54px}.toast-wrap{left:12px;right:12px;max-width:none}}
+@media(max-width:430px){button{padding:10px 12px}.title{font-size:50px}.clock{width:245px}.ambient-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="theme-midnight">
+
+<div class="container">
+<header class="header">
+  <img src="logo.png" class="logo" alt="Agrim Agarwal logo" onerror="this.style.display='none'">
+  <h1 class="title">Agrim Agarwal</h1>
+  <div class="subtitle">STUDY BOARD • FOCUS • DISCIPLINE • ACHIEVE</div>
+</header>
+
+<div class="statusbar">
+  <div class="pill"><span class="dot" id="statusDot"></span><span id="statusText">Ready to study</span></div>
+  <div class="pill">🕐 <span id="quickTime">--:--:--</span></div>
+  <div class="pill">📚 Today: <b id="todayTotal">0m</b></div>
+  <div class="pill">🔥 Streak: <b id="streak">0d</b></div>
+</div>
+
+<nav class="nav" id="nav">
+  <button data-page="study">🧠 Study Zone</button>
+  <button data-page="music">🎵 Music + Study</button>
+  <button data-page="youtube">🎙️ YouTube + Study</button>
+  <button data-page="deep">🔥 Deep Focus</button>
+  <button data-page="analytics">📊 Analytics</button>
+  <button data-page="settings">⚙️ Settings</button>
+</nav>
+
+<section class="page" id="study">
+<div class="grid">
+  <div class="card center">
+    <div class="badge">🧠 NORMAL STUDY ZONE</div>
+    <div class="clock">
+      <div class="number n12">12</div><div class="number n1">1</div><div class="number n2">2</div><div class="number n3">3</div>
+      <div class="number n4">4</div><div class="number n5">5</div><div class="number n6">6</div><div class="number n7">7</div>
+      <div class="number n8">8</div><div class="number n9">9</div><div class="number n10">10</div><div class="number n11">11</div>
+      <div class="hand hour" id="hour"></div><div class="hand minute" id="minute"></div><div class="hand second" id="second"></div><div class="dot"></div>
+    </div>
+    <div class="digital" id="digital">--:--:--</div><div class="label">CURRENT TIME</div>
+    <div class="small" style="margin-top:18px">NORMAL STUDY TIME</div>
+    <div class="timer" id="normalTimer">00:00:00</div>
+    <div class="small" id="normalStatus">Ready</div>
+    <div class="buttons"><button id="normalStart">▶ START STUDY</button><button class="secondary" id="normalReset">↻ RESET</button></div>
+  </div>
+
+  <div class="card">
+    <div class="section-head"><h2>🎯 Today's Goals</h2><span class="small" id="goalPercent">0%</span></div>
+    <div class="row" style="margin-top:12px"><input id="goalInput" placeholder="Enter today's goal..." class="grow"><button id="addGoal">＋ ADD</button></div>
+    <div class="row" style="justify-content:space-between;margin:16px 0 7px;font-size:12px"><span>Goal Completion</span><span id="goalCount">0 / 0</span></div>
+    <div class="progress"><div id="goalProgress"></div></div>
+    <div id="goalsList" style="margin-top:10px"></div>
+
+    <h3 style="margin:22px 0 5px">🍅 Pomodoro</h3>
+    <div class="timer" id="pomTimer">25:00</div>
+    <div class="small center" id="pomStatus">Ready</div>
+    <div class="buttons"><button id="pomStart">▶ START</button><button class="secondary" id="pomReset">↻ RESET</button></div>
+
+    <h3 style="margin:22px 0 8px">📝 Exam Countdown</h3>
+    <div class="row stack-mobile"><input id="examName" placeholder="Exam name" class="grow"><input id="examDate" type="date"><button id="addExam">＋</button></div>
+    <div id="examList"></div>
+  </div>
+
+  <div class="card full">
+    <div class="section-head"><h3>📓 Today's Study Note</h3><span class="small" id="noteSaved">Auto-saved locally</span></div>
+    <textarea id="dailyNote" placeholder="Write today's progress, problems, tomorrow's targets, or a quick diary entry..."></textarea>
+  </div>
+</div>
+<div class="buttons">
+  <button data-go="music">🎵 MUSIC + STUDY →</button><button data-go="youtube">🎙️ YOUTUBE + STUDY →</button><button data-go="deep">🔥 DEEP FOCUS →</button>
+</div>
+</section>
+
+<section class="page" id="music">
+<div class="grid">
+  <div class="card">
+    <div class="badge">🎵 MUSIC + STUDY ZONE</div><h2 class="center">Study Music</h2>
+    <iframe id="spotify" class="embed" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M5?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    <div class="row" style="margin-top:10px"><input id="spotifyLink" placeholder="Paste Spotify playlist link" class="grow"><button id="loadSpotify">🎵 LOAD</button></div>
+  </div>
+  <div class="card center">
+    <h2>🎵 Music Study Timer</h2><div class="timer" id="musicTimer">00:00:00</div><div class="small" id="musicStatus">Ready</div>
+    <div class="buttons"><button id="musicStart">▶ START</button><button class="secondary" id="musicReset">↻ RESET</button></div>
+    <p class="small">Music + Study time is tracked separately in Analytics.</p>
+  </div>
+</div>
+<div class="buttons"><button data-go="study">← STUDY ZONE</button><button data-go="youtube">🎙️ YOUTUBE + STUDY →</button><button data-go="deep">🔥 DEEP FOCUS →</button></div>
+</section>
+
+<section class="page" id="youtube">
+<div class="grid">
+  <div class="card">
+    <div class="badge">🎙️ YOUTUBE PODCAST + STUDY ZONE</div><h2 class="center">YouTube Podcast / Study</h2>
+    <iframe id="youtubePlayer" class="embed" src="https://www.youtube.com/embed/jfKfPfyJRdk" title="YouTube study video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    <div class="row" style="margin-top:10px"><input id="youtubeLink" placeholder="Paste YouTube video / podcast link" class="grow"><button id="loadYoutube">🎙️ LOAD</button></div>
+    <p class="small center">Supports youtube.com/watch, youtu.be, shorts and embed links.</p>
+  </div>
+  <div class="card center">
+    <h2>🎙️ YouTube Study Timer</h2><div class="timer" id="youtubeTimer">00:00:00</div><div class="small" id="youtubeStatus">Ready</div>
+    <div class="buttons"><button id="youtubeStart">▶ START</button><button class="secondary" id="youtubeReset">↻ RESET</button></div>
+    <p class="small">YouTube + Study time is tracked separately in Analytics.</p>
+  </div>
+</div>
+<div class="buttons"><button data-go="study">← STUDY ZONE</button><button data-go="music">← MUSIC + STUDY</button><button data-go="deep">🔥 DEEP FOCUS →</button></div>
+</section>
+
+<section class="page" id="deep">
+<div class="card center" style="max-width:850px;margin:auto;padding:38px 22px">
+  <div class="badge">🔥 DEEP FOCUSED STUDY ZONE</div>
+  <div class="small">CURRENT TASK</div>
+  <input id="deepTask" placeholder="What are you focusing on?" style="max-width:650px;margin:10px auto">
+  <div class="focus-timer" id="deepTimer">50:00</div>
+  <div class="small" id="deepStatus">Ready for deep work</div>
+  <div class="buttons"><button id="deepStart">▶ START DEEP FOCUS</button><button class="secondary" id="deepReset">↻ RESET</button></div>
+  <div class="row" style="max-width:310px;margin:16px auto 0"><span class="small" style="white-space:nowrap">⏱️ Duration</span><select id="deepDuration" class="grow"><option value="15">15 min</option><option value="25">25 min</option><option value="40">40 min</option><option value="50">50 min</option><option value="60">60 min</option><option value="90">90 min</option></select></div>
+  <p class="hero-note">Distraction-free mode • Deep Focus is tracked separately • fullscreen lock activates when the session starts.</p>
+  <div class="small">🔔 Completion alarm: <b id="alarmState">ON</b> • 🔒 Lock: <b>ON</b></div>
+</div>
+<div class="buttons"><button data-go="analytics">📊 VIEW ANALYTICS →</button><button data-go="study">← STUDY ZONE</button></div>
+</section>
+
+<section class="page" id="analytics">
+<div class="card">
+  <h2 class="center">📊 Study Analytics</h2>
+  <div class="stats">
+    <div class="stat">🧠 Normal Study<b id="normalTotal">0m</b></div>
+    <div class="stat">🔥 Deep Focus<b id="deepTotal">0m</b></div>
+    <div class="stat">🎵 Music + Study<b id="musicTotal">0m</b></div>
+    <div class="stat">🎙️ YouTube + Study<b id="youtubeTotal">0m</b></div>
+  </div>
+  <div class="stats" style="margin-top:12px">
+    <div class="stat">📅 TODAY<b id="analyticsToday">0m</b></div><div class="stat">📚 ALL-TIME<b id="allTotal">0m</b></div>
+    <div class="stat">🔥 STREAK<b id="analyticsStreak">0d</b></div><div class="stat">🎯 GOALS<b id="analyticsGoals">0%</b></div>
+  </div>
+  <div class="chart-wrap"><canvas id="studyChart"></canvas></div>
+  <p class="small">Last 7 days • all tracked study zones • stored locally in this browser.</p>
+  <div class="buttons"><button class="danger" id="clearAnalytics">⚠ CLEAR ANALYTICS</button></div>
+</div>
+<div class="buttons"><button data-go="study">← STUDY ZONE</button><button data-go="deep">🔥 DEEP FOCUS</button></div>
+</section>
+
+<section class="page" id="settings">
+<div class="card">
+  <h2 class="center">⚙️ Study Board Settings</h2>
+  <div class="settings">
+    <div class="setting">
+      <h3>🎨 7 Theme Modes</h3><p class="small">Choose the atmosphere you want for your Study Board.</p>
+      <div class="theme-grid">
+        <button class="theme-btn" data-theme="midnight"><span class="swatch" style="background:#9d4edd"></span>🌌 Midnight</button>
+        <button class="theme-btn" data-theme="ocean"><span class="swatch" style="background:#00f5ff"></span>🌊 Ocean</button>
+        <button class="theme-btn" data-theme="royal"><span class="swatch" style="background:#8338ec"></span>👑 Royal</button>
+        <button class="theme-btn" data-theme="forest"><span class="swatch" style="background:#52b788"></span>🌲 Forest</button>
+        <button class="theme-btn" data-theme="sunset"><span class="swatch" style="background:#ff4d6d"></span>🌅 Sunset</button>
+        <button class="theme-btn" data-theme="cyber"><span class="swatch" style="background:#b6ff00"></span>💻 Cyber</button>
+        <button class="theme-btn" data-theme="arctic"><span class="swatch" style="background:#78c6ff"></span>❄️ Arctic</button>
+      </div>
+    </div>
+
+    <div class="setting">
+      <h3>🔔 Completion Alarm</h3><p class="small">Deep Focus and Pomodoro completion sounds are generated locally with Web Audio.</p>
+      <label class="row"><input type="checkbox" id="alarmEnabled" style="width:18px"> <span>Enable completion alarm</span></label>
+      <div class="buttons"><button id="testAlarm">🔊 TEST ALARM</button></div>
+    </div>
+
+    <div class="setting">
+      <h3>🔔 Browser Notifications</h3><p class="small">Optional desktop notification when Deep Focus finishes.</p>
+      <button id="notificationPermission">🔔 ENABLE NOTIFICATIONS</button>
+      <p class="small" id="notificationStatus">Permission not requested</p>
+    </div>
+
+    <div class="setting">
+      <h3>🎧 Ambient Synth</h3><p class="small">Built-in focus sounds. Start audio from this page after a user click.</p>
+      <div class="ambient-grid">
+        <button class="ambient-btn" data-ambient="white">White</button>
+        <button class="ambient-btn" data-ambient="brown">Brown</button>
+        <button class="ambient-btn" data-ambient="rain">Rain</button>
+        <button class="ambient-btn" data-ambient="binaural">40Hz</button>
+      </div>
+      <div class="row" style="margin-top:12px"><span class="small">Volume</span><input class="range grow" type="range" id="ambientVolume" min="0" max="100" value="25"></div>
+      <div class="buttons"><button id="ambientToggle">▶ START AMBIENT</button><button class="secondary" id="ambientStop">■ STOP</button></div>
+    </div>
+
+    <div class="setting">
+      <h3>⌨️ Keyboard Shortcuts</h3>
+      <div class="shortcut"><span>Space — start/pause current timer</span><kbd>Space</kbd></div>
+      <div class="shortcut"><span>Study Zone</span><kbd>1</kbd></div><div class="shortcut"><span>Music Zone</span><kbd>2</kbd></div>
+      <div class="shortcut"><span>YouTube Zone</span><kbd>3</kbd></div><div class="shortcut"><span>Deep Focus</span><kbd>4</kbd></div>
+      <div class="shortcut"><span>Analytics</span><kbd>5</kbd></div><div class="shortcut"><span>Settings</span><kbd>6</kbd></div>
+    </div>
+
+    <div class="setting">
+      <h3>💾 Data & Backup</h3><p class="small">Goals, exams, notes, analytics, theme and settings stay in localStorage on this browser.</p>
+      <div class="buttons"><button class="secondary" id="exportData">📦 EXPORT BACKUP</button><button class="secondary" id="importDataBtn">📥 IMPORT BACKUP</button><button class="danger" id="resetEverything">⚠ RESET EVERYTHING</button></div>
+      <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+    </div>
+
+    <div class="setting">
+      <h3>🧭 Interface</h3>
+      <label class="row"><input type="checkbox" id="reduceMotion" style="width:18px"><span>Reduce animations</span></label>
+      <p class="small">Useful on lower-power hardware.</p>
+      <button class="ghost" id="clearPage">↻ Return to Study Zone</button>
+    </div>
+
+    <div class="setting">
+      <h3>🧠 Focus Philosophy</h3>
+      <p class="small">“Work hard for perfection, not for greed. Study by your heart, not for showing.”</p>
+      <p class="small">“Change comes slowly, but in a positive way — positive attitude, not overconfidence.”</p>
+    </div>
+  </div>
+</div>
+<div class="buttons"><button data-go="study">← STUDY ZONE</button><button data-go="deep">🔥 DEEP FOCUS</button></div>
+</section>
+
+<div class="footer">AGRIM AGARWAL STUDY BOARD • LOCAL • PRIVATE • BUILT FOR FOCUS • vFINAL</div>
+</div>
+
+<div class="overlay" id="alarmOverlay">
+  <div class="modal">
+    <div class="alarm-icon">🔥</div><h2>DEEP FOCUS COMPLETE!</h2>
+    <div id="alarmTask" style="color:var(--accent);font-weight:800">Session completed.</div>
+    <p class="small">Your Deep Focus session has been recorded.</p>
+    <div class="buttons"><button id="dismissAlarm">✅ I'M DONE</button><button class="secondary" id="startAnother">🔥 START ANOTHER</button></div>
+  </div>
+</div>
+
+<div class="overlay lock-overlay" id="lockOverlay">
+  <div class="lock-box">
+    <div class="lock-icon">🔒</div><h2>DEEP FOCUS LOCKED</h2>
+    <div style="color:var(--green);font-weight:800;letter-spacing:1px">FOCUS SESSION IN PROGRESS</div>
+    <div id="lockTask" style="margin:12px 0;color:var(--accent);font-weight:800">Deep Focus</div>
+    <div class="lock-timer" id="lockTimer">50:00</div>
+    <p class="small">The Study Board is locked until you pause Deep Focus. Browser security may still allow Esc/F11 to leave fullscreen; the Study Board remains locked.</p>
+    <button id="lockPause">⏸ PAUSE DEEP FOCUS</button>
+  </div>
+</div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   AGRIM AGARWAL STUDY BOARD — FINAL
+   No backend required. Data is stored locally in the browser.
+========================================================= */
+const $ = id => document.getElementById(id);
+const STORAGE = "agrimStudyBoardFinal_v1";
+const THEMES = ["midnight","ocean","royal","forest","sunset","cyber","arctic"];
+const ZONES = ["normal","music","youtube","deep"];
+
+const defaultState = {
+  theme:"midnight", page:"study", deepDuration:50, deepTask:"",
+  alarmEnabled:true, reduceMotion:false, ambientVolume:25,
+  goals:[], exams:[], notes:{}, analytics:{},
+  streak:0, lastActiveDate:null
+};
+
+let state = loadState();
+let activeTimer = null;
+let chart = null;
+let audioCtx = null;
+let ambientNodes = [];
+let ambientPlaying = false;
+let ambientType = "white";
+
+const timers = {
+  normal:{seconds:0,running:false},
+  music:{seconds:0,running:false},
+  youtube:{seconds:0,running:false},
+  pom:{seconds:25*60,running:false},
+  deep:{seconds:state.deepDuration*60,running:false}
+};
+
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE);
+    if(!raw) return structuredClone(defaultState);
+    const saved=JSON.parse(raw);
+    return {
+      ...structuredClone(defaultState), ...saved,
+      goals:Array.isArray(saved.goals)?saved.goals:[],
+      exams:Array.isArray(saved.exams)?saved.exams:[],
+      notes:saved.notes&&typeof saved.notes==="object"?saved.notes:{},
+      analytics:saved.analytics&&typeof saved.analytics==="object"?saved.analytics:{}
+    };
+  }catch(e){ console.warn("State load failed",e); return structuredClone(defaultState); }
+}
+function saveState(){try{localStorage.setItem(STORAGE,JSON.stringify(state))}catch(e){showToast("⚠️ Could not save local data.")}}
+function todayKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function escapeHTML(s){const d=document.createElement("div");d.textContent=String(s??"");return d.innerHTML}
+function fmt(sec,short=false){
+  sec=Math.max(0,Math.floor(sec));
+  const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  if(short) return h?`${h}h ${m}m`:`${m}m`;
+  return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+function fmtCountdown(sec){
+  sec=Math.max(0,Math.floor(sec)); return `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
+}
+function showToast(msg){
+  const t=document.createElement("div");t.className="toast";t.textContent=msg;$("toastWrap").appendChild(t);
+  setTimeout(()=>{t.style.opacity="0";t.style.transform="translateX(20px)";setTimeout(()=>t.remove(),250)},3000);
+}
+
+/* ---------- Theme ---------- */
+function applyTheme(theme,notify=false){
+  if(!THEMES.includes(theme)) theme="midnight";
+  document.body.classList.remove(...THEMES.map(x=>"theme-"+x));
+  document.body.classList.add("theme-"+theme);
+  state.theme=theme; saveState();
+  document.querySelectorAll(".theme-btn").forEach(b=>b.classList.toggle("selected",b.dataset.theme===theme));
+  if(notify) showToast("🎨 "+theme.charAt(0).toUpperCase()+theme.slice(1)+" theme applied.");
+}
+document.querySelectorAll(".theme-btn").forEach(b=>b.addEventListener("click",()=>applyTheme(b.dataset.theme,true)));
+applyTheme(state.theme);
+
+/* ---------- Navigation ---------- */
+function go(page){
+  if(!$(page)) page="study";
+  if(timers.deep.running && page!=="deep"){showToast("🔒 Deep Focus is locked. Pause it first.");return}
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
+  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  state.page=page;saveState();
+  if(page==="analytics") renderAnalytics();
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+$("clearPage").onclick=()=>go("study");
+
+/* ---------- Clock ---------- */
+function updateClock(){
+  const n=new Date(), ms=n.getMilliseconds(), sec=n.getSeconds(), min=n.getMinutes(), hr=n.getHours()%12;
+  const time=n.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+  $("digital").textContent=time;$("quickTime").textContent=time;
+  $("second").style.transform=`translateX(-50%) rotate(${sec*6+ms*.006}deg)`;
+  $("minute").style.transform=`translateX(-50%) rotate(${min*6+sec*.1}deg)`;
+  $("hour").style.transform=`translateX(-50%) rotate(${hr*30+min*.5}deg)`;
+}
+
+/* ---------- Streak ---------- */
+function updateStreak(){
+  const t=todayKey(), y=todayKey(new Date(Date.now()-86400000));
+  if(!state.lastActiveDate){state.lastActiveDate=t;state.streak=0;saveState();return}
+  if(state.lastActiveDate===t)return;
+  if(state.lastActiveDate===y) state.streak=Math.max(0,state.streak)+1;
+  else state.streak=0;
+  state.lastActiveDate=t;saveState();
+}
+function markActivity(){const t=todayKey();if(state.lastActiveDate!==t){updateStreak()}}
+
+/* ---------- Analytics ---------- */
+function addAnalytics(zone,sec){
+  if(sec<=0)return; markActivity();
+  const d=todayKey(); if(!state.analytics[d])state.analytics[d]={normal:0,music:0,youtube:0,deep:0};
+  state.analytics[d][zone]=(state.analytics[d][zone]||0)+sec; saveState();
+}
+function todaySeconds(){
+  const d=state.analytics[todayKey()]||{}; return ZONES.reduce((a,z)=>a+(d[z]||0),0);
+}
+function totals(){
+  const out={normal:0,music:0,youtube:0,deep:0};
+  Object.values(state.analytics).forEach(d=>ZONES.forEach(z=>out[z]+=Number(d[z]||0)));
+  return out;
+}
+
+/* ---------- Timer control ---------- */
+function canStart(name){
+  if(activeTimer && activeTimer!==name){showToast("⏸ Another timer is already running. Pause it first.");return false}
+  return true;
+}
+function setRunning(name,on){
+  timers[name].running=on;
+  activeTimer=on?name:(activeTimer===name?null:activeTimer);
+  updateStatus();
+}
+function updateStatus(){
+  const names={normal:"Normal Study running",music:"Music + Study running",youtube:"YouTube Study running",pom:"🍅 Pomodoro running",deep:"🔥 Deep Focus running"};
+  $("statusText").textContent=activeTimer?names[activeTimer]:"Ready to study";
+  $("statusDot").className="dot "+(activeTimer?"active":"");
+}
+function renderTimers(){
+  $("normalTimer").textContent=fmt(timers.normal.seconds);
+  $("musicTimer").textContent=fmt(timers.music.seconds);
+  $("youtubeTimer").textContent=fmt(timers.youtube.seconds);
+  $("pomTimer").textContent=fmtCountdown(timers.pom.seconds);
+  $("deepTimer").textContent=fmtCountdown(timers.deep.seconds);
+  $("lockTimer").textContent=fmtCountdown(timers.deep.seconds);
+  $("normalStatus").textContent=timers.normal.running?"● Studying":"Ready";
+  $("musicStatus").textContent=timers.music.running?"● Studying with music":"Ready";
+  $("youtubeStatus").textContent=timers.youtube.running?"● Studying with YouTube":"Ready";
+  $("pomStatus").textContent=timers.pom.running?"🍅 Pomodoro running":timers.pom.seconds===0?"Break time":"Ready";
+  $("deepStatus").textContent=timers.deep.running?"🔥 Deep Focus in progress...":timers.deep.seconds===0?"Session complete":"Ready for deep work";
+  ["normalStatus","musicStatus","youtubeStatus","pomStatus","deepStatus"].forEach(id=>$(id).classList.toggle("running",Boolean(timers[id==="normalStatus"?"normal":id==="musicStatus"?"music":id==="youtubeStatus"?"youtube":id==="pomStatus"?"pom":"deep"].running)));
+  $("deepTimer").classList.toggle("pulse",timers.deep.running);
+  updateStatus();
+}
+function toggleCountUp(name,startText,pauseText){
+  const t=timers[name];
+  if(!t.running){
+    if(!canStart(name))return;
+    setRunning(name,true); showToast(startText);
+  }else{setRunning(name,false);showToast(pauseText)}
+  renderTimers();
+}
+$("normalStart").onclick=()=>toggleCountUp("normal","🧠 Normal Study started.","⏸ Normal Study paused.");
+$("musicStart").onclick=()=>toggleCountUp("music","🎵 Music + Study started.","⏸ Music + Study paused.");
+$("youtubeStart").onclick=()=>toggleCountUp("youtube","🎙️ YouTube Study started.","⏸ YouTube Study paused.");
+$("normalReset").onclick=()=>{timers.normal.seconds=0;setRunning("normal",false);$("normalStart").textContent="▶ START STUDY";renderTimers()};
+$("musicReset").onclick=()=>{timers.music.seconds=0;setRunning("music",false);renderTimers()};
+$("youtubeReset").onclick=()=>{timers.youtube.seconds=0;setRunning("youtube",false);renderTimers()};
+
+/* ---------- Pomodoro ---------- */
+$("pomStart").onclick=()=>{
+ const t=timers.pom;
+ if(!t.running){if(!canStart("pom"))return;if(t.seconds<=0)t.seconds=25*60;setRunning("pom",true);showToast("🍅 Pomodoro started.")}
+ else setRunning("pom",false);
+ renderTimers();
+};
+$("pomReset").onclick=()=>{timers.pom.seconds=25*60;setRunning("pom",false);renderTimers()};
+
+/* ---------- Deep Focus fullscreen + lock ---------- */
+function updateLock(){
+  const on=timers.deep.running;
+  $("lockOverlay").classList.toggle("show",on);
+  document.body.classList.toggle("deep-lock",on);
+  const task=$("deepTask").value.trim();
+  $("lockTask").textContent=task?`Task: ${task}`:"Deep Focus";
+}
+async function enterFullscreen(){
+  try{
+    if(!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+  }catch(e){showToast("⚠️ Browser fullscreen was unavailable. Deep Focus lock is still active.")}
+}
+async function exitFullscreen(){
+  try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}
+}
+function startDeep(){
+  const t=timers.deep;
+  if(!t.running){
+    if(t.seconds<=0)t.seconds=state.deepDuration*60;
+    if(!canStart("deep"))return;
+    setRunning("deep",true);updateLock();enterFullscreen();$("deepStart").textContent="⏸ PAUSE DEEP FOCUS";showToast("🔥 Deep Focus started. Lock in.");
+  }else{
+    setRunning("deep",false);updateLock();exitFullscreen();$("deepStart").textContent="▶ START DEEP FOCUS";showToast("⏸ Deep Focus paused.");
+  }
+  renderTimers();
+}
+$("deepStart").onclick=startDeep;$("lockPause").onclick=startDeep;
+$("deepReset").onclick=()=>{timers.deep.seconds=state.deepDuration*60;setRunning("deep",false);updateLock();exitFullscreen();$("deepStart").textContent="▶ START DEEP FOCUS";renderTimers()};
+$("deepDuration").value=String(state.deepDuration);
+$("deepDuration").onchange=function(){
+  if(timers.deep.running){this.value=String(state.deepDuration);showToast("⏸ Pause Deep Focus before changing duration.");return}
+  const n=Number(this.value);if(![15,25,40,50,60,90].includes(n))return;
+  state.deepDuration=n;timers.deep.seconds=n*60;saveState();renderTimers();
+};
+$("deepTask").value=state.deepTask;
+$("deepTask").oninput=()=>{state.deepTask=$("deepTask").value;saveState();updateLock()};
+document.addEventListener("fullscreenchange",updateLock);
+window.addEventListener("beforeunload",e=>{if(timers.deep.running){e.preventDefault();e.returnValue=""}});
+
+/* ---------- Completion audio ---------- */
+function getAudio(){
+  if(!audioCtx){
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;audioCtx=new C();
+  }
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq,delay,duration,type="sine",volume=.15){
+  const ctx=getAudio();if(!ctx)return;
+  const now=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(volume,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+duration+.02);
+}
+function playAlarm(){
+  if(!state.alarmEnabled)return;
+  [[880,0,.22],[1174,.28,.22],[880,.56,.22],[1174,.84,.3]].forEach(x=>tone(...x));
+}
+function playPomAlarm(){if(state.alarmEnabled)[[659,0,.25],[784,.3,.25],[988,.6,.35]].forEach(x=>tone(...x))}
+$("alarmEnabled").checked=state.alarmEnabled;
+$("alarmEnabled").onchange=function(){state.alarmEnabled=this.checked;saveState();updateAlarmText();showToast(this.checked?"🔔 Alarm enabled.":"🔕 Alarm disabled.")};
+function updateAlarmText(){$("alarmState").textContent=state.alarmEnabled?"ON":"OFF"}
+$("testAlarm").onclick=()=>{playAlarm();showToast("🔊 Alarm test played.")};
+
+/* ---------- Notifications ---------- */
+function updateNotificationStatus(){
+ if(!("Notification" in window)){$("notificationStatus").textContent="Not supported in this browser.";return}
+ $("notificationStatus").textContent="Permission: "+Notification.permission;
+}
+$("notificationPermission").onclick=async()=>{
+ if(!("Notification" in window)){showToast("❌ Notifications are not supported.");return}
+ try{await Notification.requestPermission();updateNotificationStatus();showToast(Notification.permission==="granted"?"🔔 Notifications enabled.":"Notifications not enabled.")}catch(e){}
+};
+function notifyComplete(task){
+ if("Notification" in window && Notification.permission==="granted"){
+   try{new Notification("🔥 Deep Focus Complete!",{body:task?`${task} — session completed.`:"Your Deep Focus session is complete.",icon:"logo.png"})}catch(e){}
+ }
+}
+
+/* ---------- Completion overlay ---------- */
+function completeDeep(){
+  timers.deep.running=false;activeTimer=null;updateStatus();updateLock();exitFullscreen();$("deepStart").textContent="▶ START DEEP FOCUS";
+  const task=state.deepTask.trim();$("alarmTask").textContent=task?`Task: ${task}`:"Your Deep Focus session is complete.";
+  $("alarmOverlay").classList.add("show");playAlarm();notifyComplete(task);
+  document.title="🔥 DEEP FOCUS COMPLETE!";
+  setTimeout(()=>document.title="Agrim Agarwal Study Board",4000);
+}
+$("dismissAlarm").onclick=()=>$("alarmOverlay").classList.remove("show");
+$("startAnother").onclick=()=>{$("alarmOverlay").classList.remove("show");timers.deep.seconds=state.deepDuration*60;go("deep");setTimeout(startDeep,120)};
+
+/* ---------- Goals ---------- */
+function renderGoals(){
+  const list=$("goalsList");list.innerHTML="";
+  let done=0;state.goals.forEach((g,i)=>{
+    if(g.completed)done++;
+    const row=document.createElement("div");row.className="goal"+(g.completed?" done":"");
+    row.innerHTML=`<input type="checkbox" ${g.completed?"checked":""} aria-label="Complete goal"><span>${escapeHTML(g.text)}</span><button class="danger mini-btn" aria-label="Delete goal">✕</button>`;
+    row.querySelector("input").onchange=()=>{g.completed=!g.completed;saveState();renderGoals();renderAnalytics();if(g.completed)showToast("✅ Goal completed!")};
+    row.querySelector("button").onclick=()=>{state.goals.splice(i,1);saveState();renderGoals();renderAnalytics()};
+    list.appendChild(row);
+  });
+  if(!state.goals.length)list.innerHTML='<div class="small center" style="padding:12px">No goals yet. Add today’s first target.</div>';
+  const pct=state.goals.length?Math.round(done/state.goals.length*100):0;
+  $("goalCount").textContent=`${done} / ${state.goals.length}`;$("goalPercent").textContent=pct+"%";$("goalProgress").style.width=pct+"%";$("analyticsGoals").textContent=pct+"%";
+}
+$("addGoal").onclick=()=>{
+ const v=$("goalInput").value.trim();if(!v){showToast("⚠️ Enter a goal first.");$("goalInput").focus();return}
+ state.goals.push({text:v,completed:false});$("goalInput").value="";saveState();renderGoals();showToast("🎯 Goal added.");
+};
+$("goalInput").onkeydown=e=>{if(e.key==="Enter")$("addGoal").click()};
+
+/* ---------- Daily note ---------- */
+function loadNote(){return state.notes[todayKey()]||""}
+$("dailyNote").value=loadNote();
+$("dailyNote").oninput=()=>{state.notes[todayKey()]=$("dailyNote").value;saveState();$("noteSaved").textContent="✓ Saved just now"};
+
+/* ---------- Exams ---------- */
+function renderExams(){
+ const list=$("examList");list.innerHTML="";
+ const base=new Date();base.setHours(0,0,0,0);
+ state.exams.forEach((x,i)=>{
+   const d=new Date(x.date+"T00:00:00");const diff=Math.round((d-base)/86400000);
+   const row=document.createElement("div");row.className="exam"+(diff>=0&&diff<=3?" near":"")+(diff<0?" passed":"");
+   const text=diff<0?"Passed":diff===0?"🔥 TODAY":diff===1?"⚡ TOMORROW":`${diff} days left`;
+   row.innerHTML=`<span>📅 <b>${escapeHTML(x.name)}</b><br><small>${escapeHTML(x.date)} • ${text}</small></span><button class="danger mini-btn">Delete</button>`;
+   row.querySelector("button").onclick=()=>{state.exams.splice(i,1);saveState();renderExams()};
+   list.appendChild(row);
  });
- if(timers.pom.running){
-   timers.pom.seconds=Math.max(0,timers.pom.seconds-elapsed);
-   if(timers.pom.seconds<=0){timers.pom.seconds=0;setRunning("pom",false);playPomAlarm();showToast("🍅 Pomodoro complete!")}
+ if(!state.exams.length)list.innerHTML='<div class="small center" style="padding:10px">No exams added yet.</div>';
+}
+$("addExam").onclick=()=>{
+ const name=$("examName").value.trim(),date=$("examDate").value;
+ if(!name||!date){showToast("⚠️ Enter exam name and date.");return}
+ if(state.exams.length>=20){showToast("⚠️ Maximum 20 exams.");return}
+ state.exams.push({name,date});$("examName").value="";$("examDate").value="";saveState();renderExams();showToast("📅 Exam added.");
+};
+
+/* ---------- Spotify ---------- */
+$("loadSpotify").onclick=()=>{
+ const u=$("spotifyLink").value.trim(),m=u.match(/playlist\/([A-Za-z0-9]+)/);
+ if(!m){showToast("⚠️ Please paste a valid Spotify playlist URL.");return}
+ $("spotify").src=`https://open.spotify.com/embed/playlist/${m[1]}?utm_source=generator`;showToast("🎵 Spotify playlist loaded.");
+};
+/* ---------- YouTube ---------- */
+$("loadYoutube").onclick=()=>{
+ const u=$("youtubeLink").value.trim();
+ const patterns=[/[?&]v=([A-Za-z0-9_-]{11})/,/youtu\.be\/([A-Za-z0-9_-]{11})/,/youtube\.com\/embed\/([A-Za-z0-9_-]{11})/,/youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/];
+ const m=patterns.map(p=>u.match(p)).find(Boolean);
+ if(!m){showToast("⚠️ Please paste a valid YouTube URL.");return}
+ $("youtubePlayer").src=`https://www.youtube.com/embed/${m[1]}?autoplay=1`;showToast("🎙️ YouTube video loaded.");
+};
+
+/* ---------- Ambient synth ---------- */
+function stopAmbient(){
+ ambientNodes.forEach(n=>{try{n.stop?.()}catch(e){}try{n.disconnect?.()}catch(e){}});ambientNodes=[];ambientPlaying=false;
+ $("ambientToggle").textContent="▶ START AMBIENT";document.querySelectorAll(".ambient-btn").forEach(b=>b.classList.remove("active"));
+}
+function startAmbient(type=ambientType){
+ stopAmbient();ambientType=type;const ctx=getAudio();if(!ctx)return;
+ const gain=ctx.createGain();gain.gain.value=Number($("ambientVolume").value)/100*.28;gain.connect(ctx.destination);
+ ambientNodes.push(gain);
+ if(type==="binaural"){
+   const o1=ctx.createOscillator(),o2=ctx.createOscillator();o1.frequency.value=220;o2.frequency.value=260;o1.connect(gain);o2.connect(gain);o1.start();o2.start();ambientNodes.push(o1,o2);
+ }else{
+   const buffer=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),data=buffer.getChannelData(0);
+   let last=0;
+   for(let i=0;i<data.length;i++){
+     const white=Math.random()*2-1;
+     if(type==="white")data[i]=white;
+     else if(type==="brown"){last=(last+.02*white)/1.02;data[i]=last*3.5}
+     else data[i]=white*.15+Math.sin(i/500)*.05;
+   }
+   const src=ctx.createBufferSource();src.buffer=buffer;src.loop=true;src.connect(gain);src.start();ambientNodes.push(src);
  }
+ ambientPlaying=true;$("ambientToggle").textContent="⏸ AMBIENT RUNNING";document.querySelectorAll(".ambient-btn").forEach(b=>b.classList.toggle("active",b.dataset.ambient===type));
+}
+document.querySelectorAll(".ambient-btn").forEach(b=>b.onclick=()=>startAmbient(b.dataset.ambient));
+$("ambientToggle").onclick=()=>ambientPlaying?stopAmbient():startAmbient();
+$("ambientStop").onclick=stopAmbient;
+$("ambientVolume").value=state.ambientVolume;
+$("ambientVolume").oninput=()=>{state.ambientVolume=Number($("ambientVolume").value);saveState();if(ambientPlaying)startAmbient(ambientType)};
+
+/* ---------- Analytics chart ---------- */
+function renderAnalytics(){
+ const t=totals();
+ $("normalTotal").textContent=fmt(t.normal,true);$("deepTotal").textContent=fmt(t.deep,true);$("musicTotal").textContent=fmt(t.music,true);$("youtubeTotal").textContent=fmt(t.youtube,true);
+ $("analyticsToday").textContent=fmt(todaySeconds(),true);$("allTotal").textContent=fmt(t.normal+t.deep+t.music+t.youtube,true);
+ $("analyticsStreak").textContent=state.streak+"d";$("streak").textContent=state.streak+"d";renderGoals();
+ const labels=[],sets={normal:[],deep:[],music:[],youtube:[]};
+ for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=todayKey(d),v=state.analytics[key]||{};labels.push(`${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}`);ZONES.forEach(z=>sets[z].push(((v[z]||0)/3600).toFixed(2)))}
+ if(chart)chart.destroy();
+ const ctx=$("studyChart").getContext("2d");
+ chart=new Chart(ctx,{type:"bar",data:{labels,datasets:[
+   {label:"Normal Study",data:sets.normal,backgroundColor:"#ffd166"},
+   {label:"Deep Focus",data:sets.deep,backgroundColor:"#ff4f81"},
+   {label:"Music + Study",data:sets.music,backgroundColor:"#00e5ff"},
+   {label:"YouTube + Study",data:sets.youtube,backgroundColor:"#ff5555"}]},
+   options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,ticks:{color:"#ddd"},grid:{color:"#ffffff10"}},y:{stacked:true,beginAtZero:true,ticks:{color:"#ddd"},grid:{color:"#ffffff12"},title:{display:true,text:"Hours",color:"#fff"}}},plugins:{legend:{labels:{color:"#fff"}}}}
+ });
+}
+$("clearAnalytics").onclick=()=>{
+ if(!confirm("Clear all study analytics data? Goals, exams and notes will remain."))return;
+ state.analytics={};saveState();renderAnalytics();showToast("🗑️ Analytics cleared.");
+};
+
+/* ---------- Export / Import ---------- */
+$("exportData").onclick=()=>{
+ const backup={app:"Agrim Agarwal Study Board",version:1,exportedAt:new Date().toISOString(),state};
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="agrim-study-board-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),500);showToast("📦 Backup exported.");
+};
+$("importDataBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async()=>{
+ const f=$("importFile").files[0];if(!f)return;
+ try{
+   const obj=JSON.parse(await f.text());if(!obj.state||typeof obj.state!=="object")throw new Error("Invalid backup");
+   state={...structuredClone(defaultState),...obj.state};saveState();location.reload();
+ }catch(e){showToast("❌ Invalid backup file.");}
+ $("importFile").value="";
+};
+$("resetEverything").onclick=()=>{
+ if(!confirm("Reset ALL Study Board data, settings, goals, exams, notes and analytics?"))return;
+ localStorage.removeItem(STORAGE);location.reload();
+};
+
+/* ---------- Reduced motion ---------- */
+$("reduceMotion").checked=state.reduceMotion;
+document.body.classList.toggle("reduce-motion",state.reduceMotion);
+$("reduceMotion").onchange=function(){state.reduceMotion=this.checked;saveState();document.body.classList.toggle("reduce-motion",this.checked)};
+
+/* ---------- Keyboard shortcuts ---------- */
+document.addEventListener("keydown",e=>{
  if(timers.deep.running){
-   const before=timers.deep.seconds;timers.deep.seconds=Math.max(0,timers.deep.seconds-elapsed);
-   const spent=before-timers.deep.seconds;if(spent>0)addAnalytics("deep",spent);
-   if(timers.deep.seconds<=0)completeDeep();
+   if(e.key!==" " && e.key!=="Escape" && e.key!=="F11"){e.preventDefault();return}
  }
- renderTimers();$("todayTotal").textContent=fmt(todaySeconds(),true);
+ const tag=document.activeElement?.tagName?.toLowerCase();
+ if(e.key===" " && !["input","textarea","select"].includes(tag)){
+   e.preventDefault();
+   const map={study:"normal",music:"music",youtube:"youtube",deep:"deep"};
+   const n=map[state.page];if(n){if(n==="deep")startDeep();else $(`${n}Start`).click()}
+   return;
+ }
+ if(["input","textarea","select"].includes(tag))return;
+ const pages={1:"study",2:"music",3:"youtube",4:"deep",5:"analytics",6:"settings"};
+ if(pages[e.key])go(pages[e.key]);
+});
+
+/* ---------- Main timing engine ---------- */
+let lastTick=performance.now();
+setInterval(()=>{
+  const now=performance.now(),elapsed=Math.min(3,Math.max(0,(now-lastTick)/1000));lastTick=now;
+  updateClock();
+  if(elapsed<=0)return;
+
+  // Fixed count-up timers (Normal / Music / YouTube)
+  ["normal","music","youtube"].forEach(z=>{
+    if(timers[z].running){
+      const prev = Math.floor(timers[z].seconds);
+      timers[z].seconds += elapsed;
+      const added = Math.floor(timers[z].seconds) - prev;
+      if(added > 0) addAnalytics(z, added);
+    }
+  });
+
+  if(timers.pom.running){
+    timers.pom.seconds=Math.max(0,timers.pom.seconds-elapsed);
+    if(timers.pom.seconds<=0){timers.pom.seconds=0;setRunning("pom",false);playPomAlarm();showToast("🍅 Pomodoro complete!")}
+  }
+  if(timers.deep.running){
+    const before=timers.deep.seconds;timers.deep.seconds=Math.max(0,timers.deep.seconds-elapsed);
+    const spent=before-timers.deep.seconds;if(spent>0)addAnalytics("deep",spent);
+    if(timers.deep.seconds<=0)completeDeep();
+  }
+  renderTimers();$("todayTotal").textContent=fmt(todaySeconds(),true);
+},250);
+
+/* ---------- Periodic UI ---------- */
+setInterval(()=>{updateClock();renderExams();$("todayTotal").textContent=fmt(todaySeconds(),true)},1000);
+setInterval(()=>{if(state.page==="analytics")renderAnalytics()},10000);
+
+/* ---------- Initialisation ---------- */
+updateStreak();
+$("examDate").min=todayKey();
+renderGoals();renderExams();renderTimers();updateClock();updateNotificationStatus();updateAlarmText();go(state.page||"study");
+</script>
+</body>
+</html>
+  }
+  renderTimers();$("todayTotal").textContent=fmt(todaySeconds(),true);
 },250);
 
 /* ---------- Periodic UI ---------- */
